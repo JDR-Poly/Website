@@ -185,7 +185,8 @@
 			class="max-w-md"
 			placeholder="Filtrer par email..."
 			type="text"
-			oninput={(event) => table.setGlobalFilter(event.currentTarget.value)}
+			oninput={(event: Event) =>
+				table.setGlobalFilter((event.currentTarget as HTMLInputElement).value)}
 		/>
 	</div>
 	<div>

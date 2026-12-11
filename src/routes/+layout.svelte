@@ -1,6 +1,6 @@
 <!-- @format -->
 <script lang="ts">
-	import "../app.pcss";
+	import "../app.css";
     import AlertDisplay from "$lib/components/AlertDisplay.svelte";
     import Navbar from "./_layout/Navbar.svelte";
     import Footer from "./_layout/Footer.svelte";
