@@ -6,10 +6,7 @@
 	import Icon from "@iconify/svelte";
 	import { Textarea } from "#lib/components/ui/textarea/index.js";
 	import Input from "#components/ui/input/input.svelte";
-	import {
-		PUBLIC_TURNSTILE_KEY,
-		PUBLIC_WEBSITE_VERSION,
-	} from '$env/static/public';
+	import { PUBLIC_TURNSTILE_KEY, PUBLIC_WEBSITE_VERSION } from "$app/env/public";
 
 	export let discord_link: string = "";
 	export let telegram_link: string = "";

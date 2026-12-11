@@ -3,7 +3,7 @@
 import { db } from "./postgresClient";
 import pgPromise from "pg-promise";
 import { type GlobalSettings } from "#gtypes";
-import { building } from "$app/environment";
+import { building } from "$app/env";
 import { logger } from "./logger";
 
 const pgp = pgPromise();

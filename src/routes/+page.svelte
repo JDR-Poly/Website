@@ -8,7 +8,7 @@
 	import type { Event } from "#gtypes";
 	import { error, info, warning } from "#lib/stores.js";
 	import { onMount } from "svelte";
-	import { goto, invalidateAll, replaceState } from "$app/navigation";
+	import { goto, refreshAll } from "$app/navigation";
 
 	async function loadEvents() {
 		return fetch("/api/events?limit=4")
@@ -57,12 +57,12 @@
 	}
 
 	onMount(() => {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		const code = url.searchParams.get("code");
 		if (code) {
 			validate_code(code);
 			url.searchParams.delete("code");
-			replaceState(url, {});
+			goto(url, { shallow: true, replace: true, state: {} });
 		}
 	})
 </script>

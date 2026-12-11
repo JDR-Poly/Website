@@ -26,7 +26,7 @@
 	import { ArrowUpDown, RotateCw, Trash } from "@lucide/svelte";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import { error, info } from "#lib/stores.js";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 	import { tableStateVersion, withDependencies } from "#lib/tableState.js";
 
 	export let codes: MembershipCode[];
@@ -130,7 +130,7 @@
 				$error = `Erreur: ${errorData.message || "Échec de l'envoi"}`;
 			} else {
 				// Reload the page to show updated email_sent date
-				invalidateAll();
+				refreshAll();
 				$info = "Code renvoyé avec succès!";
 			}
 		} catch (err) {
@@ -165,7 +165,7 @@
 				$error = `Erreur: ${errorData.message || "Échec de la suppression"}`;
 			} else {
 				// Reload the page
-				invalidateAll();
+				refreshAll();
 				$info = "Code supprimé avec succès!";
 			}
 		} catch (err) {

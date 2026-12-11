@@ -1,6 +1,6 @@
 <!-- @format -->
 <script lang="ts">
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 	import { page } from "$app/state";
 	import { onMount } from "svelte";
 	import type { PageData } from "./$types";
@@ -16,7 +16,7 @@
 				$info = data.message;
 			}
 			setTimeout(() => {
-				invalidateAll();
+				refreshAll();
 			}, 3000);
 		}
 	});

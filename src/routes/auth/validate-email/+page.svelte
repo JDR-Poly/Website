@@ -4,7 +4,7 @@
 	import { enhance } from "$app/forms";
 	import type { PageData } from "./$types";
 	import { page } from "$app/state";
-	import type { ActionResult } from "@sveltejs/kit";
+	import type { ActionResult } from "$app/forms";
 	import { Button } from "#lib/components/ui/button/index.js";
 
 	function getUserEmail(): string {

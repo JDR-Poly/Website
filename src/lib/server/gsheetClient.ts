@@ -1,8 +1,8 @@
 /** @format */
 
-import { env } from "$env/dynamic/private";
+import { GSHEETS_EMAIL, GSHEETS_KEY } from "$app/env/private";
 import cron from "node-cron";
-import { building } from "$app/environment";
+import { building } from "$app/env";
 import { google } from "googleapis";
 import { send_or_extend_membership } from "./membership";
 import { logger } from "./logger";
@@ -11,8 +11,8 @@ import { global_settings } from "./settings";
 //The !building trick prevent call to env ($env/dynamic/private) while doing prerendering, thus preventing a crash.
 const auth_options = !building
     ? {
-            email: env.GSHEETS_EMAIL,
-            key: env.GSHEETS_KEY,
+            email: GSHEETS_EMAIL,
+            key: GSHEETS_KEY,
             scopes: ["https://www.googleapis.com/auth/spreadsheets"]
         }
     : {
@@ -90,7 +90,7 @@ async function send_member_codes() {
 
 async function preloadGSheet() {
     if (building) return;
-    if (!env.GSHEETS_EMAIL){
+    if (!GSHEETS_EMAIL){
         logger.info("/!\\ gsheet sync not set up");
         return;
     }

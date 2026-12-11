@@ -3,7 +3,7 @@
 	import Icon from "@iconify/svelte";
 	import Dropdown from "./Dropdown.svelte";
 	import IconButton from "#components/IconButton.svelte";
-	import { goto, invalidateAll } from "$app/navigation";
+	import { goto, refreshAll } from "$app/navigation";
 	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "../$types";
 
@@ -14,7 +14,7 @@
 	async function logout() {
 		await fetch("/api/auth/logout", { method: "POST" });
 		await goto("/");
-		invalidateAll();
+		refreshAll();
 	}
 
 	function closeNavBar() {

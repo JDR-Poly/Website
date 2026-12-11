@@ -5,10 +5,10 @@ import type { Id } from "#gtypes";
 import { v4 as uuid } from "uuid";
 import { db } from "./postgresClient";
 import { readFile } from "fs";
-import { env } from "$env/dynamic/private";
+import { MAIL_HOST, MAIL_PASSWORD, MAIL_PORT, MAIL_USER } from "$app/env/private";
 import { __envDir } from "#lib/utils.js";
 import { logger } from "./logger";
-import { building } from "$app/environment";
+import { building } from "$app/env";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
 let transporter: Transporter<SMTPTransport.SentMessageInfo>;
@@ -20,12 +20,12 @@ async function preloadTransporter() {
 
 	if (import.meta.env.PROD) {
 		const testTransporter = createTransport({
-			host: env.MAIL_HOST,
-			port: parseInt(env.MAIL_PORT || "465"),
-			secure: env.MAIL_PORT === "465" || env.MAIL_PORT === undefined,
+			host: MAIL_HOST,
+			port: parseInt(MAIL_PORT || "465"),
+			secure: MAIL_PORT === "465" || MAIL_PORT === undefined,
 			auth: {
-				user: env.MAIL_USER,
-				pass: env.MAIL_PASSWORD,
+				user: MAIL_USER,
+				pass: MAIL_PASSWORD,
 			},
 		});
 		testTransporter.verify(async (error) => {

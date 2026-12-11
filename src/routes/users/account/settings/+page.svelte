@@ -3,7 +3,7 @@
 	import { info, error } from "#lib/stores.js";
 	import { page } from "$app/state";
 	import { enhance } from "$app/forms";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import { Label } from "#lib/components/ui/label/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
@@ -62,7 +62,7 @@
 				} else if (result.type == "failure") {
 					$error = (result.data as { message?: string } | undefined)?.message;
 				}
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>
@@ -82,7 +82,7 @@
 				} else if (result.type == "failure") {
 					$error = (result.data as { message?: string } | undefined)?.message;
 				}
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>
@@ -104,7 +104,7 @@
 				} else if (result.type == "failure") {
 					$error = (result.data as { message?: string } | undefined)?.message;
 				}
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>
@@ -143,7 +143,7 @@
 				} else if (result.type == "failure") {
 					$error = (result.data as { message?: string } | undefined)?.message;
 				}
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>
@@ -170,7 +170,7 @@
 				} else if (result.type == "failure") {
 					$error = (result.data as { message?: string } | undefined)?.message;
 				}
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>
@@ -205,7 +205,7 @@
 		action="?/deleteAccount"
 		use:enhance={({}) => {
 			return async ({ result }) => {
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>

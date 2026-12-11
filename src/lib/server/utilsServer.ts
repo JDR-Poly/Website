@@ -1,6 +1,6 @@
 /** @format */
 
-import { env } from "$env/dynamic/private";
+import { TURNSTILE_SECRET } from "$app/env/private";
 
 interface TokenValidateResponse {
 	"error-codes": string[];
@@ -28,7 +28,7 @@ async function validateToken(token: string, svelteFetch: typeof fetch): Promise<
 		},
 		body: JSON.stringify({
 			response: token,
-			secret: env.TURNSTILE_SECRET,
+			secret: TURNSTILE_SECRET,
 		}),
 	});
 

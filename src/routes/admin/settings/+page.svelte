@@ -7,7 +7,7 @@
 	import { Button } from "#lib/components/ui/button/index.js";
 	import { Switch } from "#lib/components/ui/switch/index.js";
 	import type { PageData } from "./$types";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 
 	export let data: PageData;
 
@@ -45,7 +45,7 @@
 					$error = "Failed to update settings.";
 				}
 				await applyAction(result);
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>

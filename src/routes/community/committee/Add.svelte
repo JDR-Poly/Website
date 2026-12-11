@@ -5,7 +5,7 @@
 	import { enhance } from "$app/forms";
 	import Compressor from "compressorjs";
 	import * as Dialog from "#lib/components/ui/dialog/index.js";
-	import type { ActionResult } from "@sveltejs/kit";
+	import type { ActionResult } from "$app/forms";
 	import { Label } from "#lib/components/ui/label/index.js";
 	import * as Select from "#lib/components/ui/select/index.js";
 	import { Input } from "#lib/components/ui/input/index.js";

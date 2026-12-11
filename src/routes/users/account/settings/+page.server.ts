@@ -5,7 +5,10 @@ import type { Actions } from "./$types";
 import { compare, hash } from "bcrypt";
 import { fail, redirect } from "@sveltejs/kit";
 import { sendMailValidationToken } from "#lib/server/mailClient.js";
-import { env as envpub } from "$env/dynamic/public";
+import {
+	PUBLIC_DISCORD_CLIENT_ID,
+	PUBLIC_DISCORD_REDIRECT_URI,
+} from "$app/env/public";
 import { v4 as uuid } from "uuid";
 
 export const actions = {
@@ -110,9 +113,9 @@ export const actions = {
 		if (!locals.authenticated) return fail(401, { message: "L'utilisateur n'est pas authentifié." });
 
 		const state = uuid();
-		const discord_url = `https://discord.com/oauth2/authorize?client_id=${envpub.PUBLIC_DISCORD_CLIENT_ID}&state=${state}&redirect_uri=${encodeURIComponent(envpub.PUBLIC_DISCORD_REDIRECT_URI)}&response_type=code&scope=identify`;
+		const discord_url = `https://discord.com/oauth2/authorize?client_id=${PUBLIC_DISCORD_CLIENT_ID}&state=${state}&redirect_uri=${encodeURIComponent(PUBLIC_DISCORD_REDIRECT_URI)}&response_type=code&scope=identify`;
 		cookies.set("oauth2_state", state, { path: "/api/auth/discord-callback" });
-		return redirect(303, discord_url);
+		return redirect(303, discord_url, { external: true });
 	},
 	/**
 	 * UnLink discord

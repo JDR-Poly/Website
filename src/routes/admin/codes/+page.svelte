@@ -10,7 +10,7 @@
 	import { Input } from "#lib/components/ui/input/index.js";
 	import { Label } from "#lib/components/ui/label/index.js";
 	import { error, info, warning } from "#lib/stores.js";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 	import { validateEmail } from "#lib/validate.js";
 	import { Period, periodFromYearSemesters } from "#lib/publicMemberPeriod.js";
 
@@ -88,7 +88,7 @@
 			} else {
 				dialogOpen = false;
 				// Reload the page to show the new code
-				invalidateAll();
+				refreshAll();
 				if (response.status === 201)
 					$info = "Code envoyé avec succès!";
 				else

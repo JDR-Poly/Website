@@ -2,15 +2,13 @@
 <script lang="ts">
 	import { applyAction, enhance } from "$app/forms";
 	import { warning, info, error } from "#lib/stores.js";
-	import { goto, invalidateAll } from "$app/navigation";
+	import { goto, refreshAll } from "$app/navigation";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import { Turnstile } from "svelte-turnstile";
 	import { page } from "$app/state";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import InfiniteProgress from "#components/InfiniteProgress.svelte";
-	import {
-		PUBLIC_TURNSTILE_KEY,
-	} from '$env/static/public';
+	import { PUBLIC_TURNSTILE_KEY } from "$app/env/public";
 
 	let lastName = "";
 	let firstName = "";
@@ -72,9 +70,9 @@
 								} else if (result.type == "success") {
 									const code = page.url.searchParams.get("code");
 									if (code)
-										goto(`/?code=${code}`, { invalidateAll: true });
+										goto(`/?code=${code}`, { refreshAll: true });
 									else
-										goto("/", { invalidateAll: true });
+										goto("/", { refreshAll: true });
 								}
 							};
 						}}
@@ -127,9 +125,9 @@
 								} else if (result.type == "success") {
 									const code = page.url.searchParams.get("code");
 									if (code)
-										goto(`/?code=${code}`, { invalidateAll: true });
+										goto(`/?code=${code}`, { refreshAll: true });
 									else
-										goto("/", { invalidateAll: true });
+										goto("/", { refreshAll: true });
 								}
 							};
 						}}
