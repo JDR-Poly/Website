@@ -40,7 +40,6 @@
 	},
 	"type": "module",
 	"imports": {
-		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*",
 		"#components/*": "./src/lib/components/*",
 		"#gtypes": "./src/types.ts",
