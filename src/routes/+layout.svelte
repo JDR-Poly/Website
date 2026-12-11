@@ -24,5 +24,5 @@
 <AlertDisplay></AlertDisplay>
 
 <style lang="scss" global>
-	@import "static/sass/layout";
+	@use "../../static/sass/layout" as *;
 </style>
