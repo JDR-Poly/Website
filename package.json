@@ -34,7 +34,6 @@
 		"sass": "^1.109.0",
 		"svelte": "^5.60.2",
 		"svelte-check": "^4.7.9",
-		"svelte-headless-table": "^0.18.2",
 		"svelte-turnstile": "^0.11.0",
 		"tailwindcss": "^3.3.6",
 		"tailwindcss-animate": "^1.0.7",
@@ -46,6 +45,7 @@
 	"dependencies": {
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^0.482.0",
+		"@tanstack/svelte-table": "^9.3.2",
 		"@types/bcrypt": "^5.0.0",
 		"@types/cookie": "^0.5.1",
 		"@types/nodemailer": "^6.4.15",

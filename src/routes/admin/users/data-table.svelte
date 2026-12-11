@@ -1,17 +1,23 @@
 <!-- @format -->
 
 <!--
-    Looks complicated but you only need to follow this : 
-    https://www.shadcn-svelte.com/docs/components/data-table
+    Data table for admin users using TanStack Table v9.
+    Pagination and sorting are handled by the API, so the table only renders
+    the current page.
 -->
 <script lang="ts">
 	import type { User } from "$gtypes";
-	import { createTable, Render, Subscribe } from "svelte-headless-table";
-	import { writable } from "svelte/store";
+	import {
+		createColumnHelper,
+		createTable,
+		FlexRender,
+		tableFeatures,
+	} from "@tanstack/svelte-table";
 	import * as Table from "$lib/components/ui/table";
 	import { Button } from "$lib/components/ui/button";
 	import { ArrowUpDown } from "@lucide/svelte";
 	import { getTranslatedRoleName } from "$utils";
+	import { withDependencies } from "$lib/tableState";
 
 	export let users: User[];
 	export let pageSize: number;
@@ -19,7 +25,7 @@
 	let page = 0;
 	let sortOrder: "asc" | "desc" = "desc";
 	let lastPage = users.length <= pageSize;
-	let userWritable = writable(lastPage ? users : users.slice(0, -1));
+	let displayedUsers = lastPage ? users : users.slice(0, -1);
 
 	async function updateUsers() {
 		fetch(`/api/users/search?number=${pageSize + 1}&sort=${sortOrder}&index=${page * pageSize}`) //always request one more to know if it's the last page.
@@ -28,91 +34,87 @@
 			})
 			.then((users: User[]) => {
 				lastPage = users.length <= pageSize;
-				userWritable.set(lastPage ? users : users.slice(0, -1));
+				displayedUsers = lastPage ? users : users.slice(0, -1);
 			});
 	}
 
-	const table = createTable(userWritable);
+	const features = tableFeatures({});
 
-	const columns = table.createColumns([
-		table.column({
-			accessor: "id",
+	const column = createColumnHelper<typeof features, User>();
+
+	const columns = column.columns([
+		column.accessor("id", {
 			header: "Id",
 		}),
-		table.column({
-			accessor: "name",
+		column.accessor("name", {
 			header: "Nom",
 		}),
-		table.column({
-			accessor: "role",
-			cell: ({ value }) => getTranslatedRoleName(value.name),
+		column.accessor("role", {
 			header: "Rôle",
+			cell: ({ getValue }) => getTranslatedRoleName(getValue().name),
 		}),
-		table.column({
-			accessor: "email",
+		column.accessor("email", {
 			header: "Email",
 		}),
 	]);
 
-	const { headerRows, pageRows, tableAttrs, tableBodyAttrs, pluginStates } = table.createViewModel(columns);
+	const table = createTable({
+		features,
+		columns,
+		get data() {
+			return displayedUsers;
+		},
+	});
+
+	$: headerGroups = table.getHeaderGroups();
+	$: rows = withDependencies([displayedUsers], table.getRowModel().rows);
 </script>
 
 <div class="rounded-md border">
-	<Table.Root {...$tableAttrs}>
+	<Table.Root>
 		<Table.Header>
-			{#each $headerRows as headerRow}
-				<Subscribe rowAttrs={headerRow.attrs()}>
-					<Table.Row>
-						{#each headerRow.cells as cell (cell.id)}
-							<Subscribe attrs={cell.attrs()} let:attrs props={cell.props()} let:props>
-								<Table.Head {...attrs}>
-									{#if cell.id === "id"}
-										<Button
-											variant="ghost"
-											onclick={() => {
-												if (sortOrder === "asc") {
-													sortOrder = "desc";
-												} else {
-													sortOrder = "asc";
-												}
-												updateUsers();
-											}}
-										>
-											<Render of={cell.render()} />
-											<ArrowUpDown class={"ml-2 h-4 w-4"} />
-										</Button>
-									{:else}
-										<Render of={cell.render()} />
-									{/if}
-								</Table.Head>
-							</Subscribe>
-						{/each}
-					</Table.Row>
-				</Subscribe>
+			{#each headerGroups as headerGroup (headerGroup.id)}
+				<Table.Row>
+					{#each headerGroup.headers as header (header.id)}
+						<Table.Head>
+							{#if header.column.id === "id"}
+								<Button
+									variant="ghost"
+									onclick={() => {
+										if (sortOrder === "asc") {
+											sortOrder = "desc";
+										} else {
+											sortOrder = "asc";
+										}
+										updateUsers();
+									}}
+								>
+									<FlexRender {header} />
+									<ArrowUpDown class={"ml-2 h-4 w-4"} />
+								</Button>
+							{:else}
+								<FlexRender {header} />
+							{/if}
+						</Table.Head>
+					{/each}
+				</Table.Row>
 			{/each}
 		</Table.Header>
-		<Table.Body {...$tableBodyAttrs}>
-			{#each $pageRows as row (row.id)}
-				<Subscribe rowAttrs={row.attrs()} let:rowAttrs>
-					<Table.Row {...rowAttrs}>
-						{#each row.cells as cell (cell.id)}
-							<Subscribe attrs={cell.attrs()} let:attrs>
-								<Table.Cell {...attrs}>
-									<!--
-											I have yet to found a way to put a link on the whole row instead of the individual
-											cells. Doing this on the whole row leads to display issues.
-										-->
-									<a
-										href={`/users/profile/${row.cells[0].render()}`}
-										class="text-black block"
-									>
-										<Render of={cell.render()} />
-									</a>
-								</Table.Cell>
-							</Subscribe>
-						{/each}
-					</Table.Row>
-				</Subscribe>
+		<Table.Body>
+			{#each rows as row (row.id)}
+				<Table.Row>
+					{#each row.getAllCells() as cell (cell.id)}
+						<Table.Cell>
+							<!--
+								I have yet to found a way to put a link on the whole row instead of the individual
+								cells. Doing this on the whole row leads to display issues.
+							-->
+							<a href={`/users/profile/${row.original.id}`} class="text-black block">
+								<FlexRender {cell} />
+							</a>
+						</Table.Cell>
+					{/each}
+				</Table.Row>
 			{/each}
 		</Table.Body>
 	</Table.Root>
@@ -122,7 +124,7 @@
 		variant="outline"
 		size="sm"
 		onclick={() => {
-			location.hash = "#page-start"
+			location.hash = "#page-start";
 			page--;
 			updateUsers();
 		}}
@@ -135,7 +137,7 @@
 		onclick={() => {
 			page++;
 			updateUsers();
-			location.hash = "#page-start"
+			location.hash = "#page-start";
 		}}>Next</Button
 	>
 </div>

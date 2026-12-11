@@ -1,45 +1,52 @@
 <!-- @format -->
 
 <!--
-    Data table for membership codes following the shadcn-svelte pattern.
-    See: https://www.shadcn-svelte.com/docs/components/data-table
+    Data table for membership codes using TanStack Table v9.
+    See: https://tanstack.com/table/latest/docs/framework/svelte/svelte-table
 -->
 <script lang="ts">
 	import type { MembershipCode } from "$gtypes";
-	import { createTable, Render, Subscribe } from "svelte-headless-table";
-	import { readable, writable } from "svelte/store";
+	import {
+		createColumnHelper,
+		createFilteredRowModel,
+		createPaginatedRowModel,
+		createSortedRowModel,
+		createTable,
+		columnFilteringFeature,
+		FlexRender,
+		globalFilteringFeature,
+		rowPaginationFeature,
+		rowSortingFeature,
+		sortFn_datetime,
+		tableFeatures,
+	} from "@tanstack/svelte-table";
+	import { writable } from "svelte/store";
 	import * as Table from "$lib/components/ui/table";
-	import { addPagination, addSortBy, addTableFilter } from "svelte-headless-table/plugins";
 	import { Button } from "$lib/components/ui/button";
 	import { ArrowUpDown, RotateCw, Trash } from "@lucide/svelte";
 	import { Input } from "$lib/components/ui/input";
 	import { error, info } from "$lib/stores";
 	import { invalidateAll } from "$app/navigation";
+	import { tableStateVersion, withDependencies } from "$lib/tableState";
 
 	export let codes: MembershipCode[];
 
 	// Track which tokens are currently being resent
 	let resendingTokens = writable<Set<number>>(new Set());
 
-	const table = createTable(readable(codes), {
-		page: addPagination({ initialPageSize: 15 }),
-		sort: addSortBy({
-			toggleOrder: ["asc", "desc"],
-			initialSortKeys: [
-				{
-					id: "email_sent",
-					order: "desc",
-				},
-			],
-		}),
-		filter: addTableFilter({
-			fn: ({ filterValue, value }) => value.toLowerCase().includes(filterValue.toLowerCase().trim()),
-		}),
+	const features = tableFeatures({
+		rowSortingFeature,
+		columnFilteringFeature,
+		globalFilteringFeature,
+		rowPaginationFeature,
+		sortedRowModel: createSortedRowModel(),
+		filteredRowModel: createFilteredRowModel(),
+		paginatedRowModel: createPaginatedRowModel(),
 	});
 
 	const dateFormater = new Intl.DateTimeFormat("fr-FR", {
 		dateStyle: "long",
-    	timeStyle: "short",
+		timeStyle: "short",
 		timeZone: "Europe/Paris",
 	});
 
@@ -49,76 +56,63 @@
 		all: "Année complète",
 	};
 
-	const columns = table.createColumns([
-		table.column({
-			accessor: "email",
+	const column = createColumnHelper<typeof features, MembershipCode>();
+
+	const columns = column.columns([
+		column.accessor("email", {
 			header: "Email",
-			plugins: {
-				sort: {
-					disable: true,
-				},
-			},
+			enableSorting: false,
 		}),
-		table.column({
-			accessor: "semesters",
+		column.accessor("semesters", {
 			header: "Semestres",
-			cell: ({ value }) => semestersLabels[value] || value,
-			plugins: {
-				sort: {
-					disable: true,
-				},
-				filter: {
-					exclude: true,
-				},
-			},
+			cell: ({ getValue }) => semestersLabels[getValue()] || getValue(),
+			enableSorting: false,
+			enableGlobalFilter: false,
 		}),
-		table.column({
-			accessor: "year",
+		column.accessor("year", {
 			header: "Année",
-			plugins: {
-				filter: {
-					exclude: true,
-				},
-				sort: {
-					disable: true,
-				},
-			},
+			enableSorting: false,
+			enableGlobalFilter: false,
 		}),
-		table.column({
-			accessor: "email_sent",
+		column.accessor("email_sent", {
 			header: "Date d'envoi",
-			cell: ({ value }) => dateFormater.format(value),
-			plugins: {
-				filter: {
-					exclude: true,
-				},
-			},
+			cell: ({ getValue }) => dateFormater.format(getValue()),
+			sortFn: sortFn_datetime,
+			enableGlobalFilter: false,
 		}),
-		table.column({
-			accessor: "id",
+		column.display({
 			id: "actions",
 			header: "Actions",
-			plugins: {
-				sort: {
-					disable: true,
-				},
-				filter: {
-					exclude: true,
-				},
-			},
+			enableSorting: false,
+			enableGlobalFilter: false,
 		}),
 	]);
 
-	const { headerRows, pageRows, tableAttrs, tableBodyAttrs, pluginStates } = table.createViewModel(columns);
-	const { hasNextPage, hasPreviousPage, pageIndex } = pluginStates.page;
-	const { filterValue } = pluginStates.filter;
+	const table = createTable({
+		features,
+		columns,
+		get data() {
+			return codes;
+		},
+		initialState: {
+			sorting: [{ id: "email_sent", desc: true }],
+			pagination: { pageIndex: 0, pageSize: 15 },
+		},
+		enableSortingRemoval: false,
+	});
+
+	const version = tableStateVersion(table);
+
+	$: headerGroups = withDependencies([$version], table.getHeaderGroups());
+	$: rows = withDependencies([$version, codes], table.getRowModel().rows);
+	$: canPreviousPage = withDependencies([$version], table.getCanPreviousPage());
+	$: canNextPage = withDependencies([$version], table.getCanNextPage());
 
 	async function handleResend(id: number) {
 		resendingTokens.update((set) => {
 			set.add(id);
 			return new Set(set);
 		});
-		
 
 		try {
 			const response = await fetch(`/api/codes/resend`, {
@@ -154,7 +148,6 @@
 			set.add(id);
 			return new Set(set);
 		});
-		
 
 		try {
 			const response = await fetch(`/api/codes`, {
@@ -188,71 +181,68 @@
 
 <div class="flex items-center py-4 justify-between">
 	<div class="flex items-center">
-		<Input class="max-w-md" placeholder="Filtrer par email..." type="text" bind:value={$filterValue} />
+		<Input
+			class="max-w-md"
+			placeholder="Filtrer par email..."
+			type="text"
+			oninput={(event) => table.setGlobalFilter(event.currentTarget.value)}
+		/>
 	</div>
 	<div>
 		<slot name="actions"></slot>
 	</div>
 </div>
 <div class="rounded-md border">
-	<Table.Root {...$tableAttrs}>
+	<Table.Root>
 		<Table.Header>
-			{#each $headerRows as headerRow}
-				<Subscribe rowAttrs={headerRow.attrs()}>
-					<Table.Row>
-						{#each headerRow.cells as cell (cell.id)}
-							<Subscribe attrs={cell.attrs()} let:attrs props={cell.props()} let:props>
-								<Table.Head {...attrs}>
-									{#if cell.id === "email_sent"}
-										<Button variant="ghost" onclick={props.sort.toggle}>
-											<Render of={cell.render()} />
-											<ArrowUpDown class={"ml-2 h-4 w-4"} />
-										</Button>
-									{:else}
-										<Render of={cell.render()} />
-									{/if}
-								</Table.Head>
-							</Subscribe>
-						{/each}
-					</Table.Row>
-				</Subscribe>
+			{#each headerGroups as headerGroup (headerGroup.id)}
+				<Table.Row>
+					{#each headerGroup.headers as header (header.id)}
+						<Table.Head>
+							{#if header.column.id === "email_sent"}
+								<Button variant="ghost" onclick={header.column.getToggleSortingHandler()}>
+									<FlexRender {header} />
+									<ArrowUpDown class={"ml-2 h-4 w-4"} />
+								</Button>
+							{:else}
+								<FlexRender {header} />
+							{/if}
+						</Table.Head>
+					{/each}
+				</Table.Row>
 			{/each}
 		</Table.Header>
-		<Table.Body {...$tableBodyAttrs}>
-			{#each $pageRows as row (row.id)}
-				<Subscribe rowAttrs={row.attrs()} let:rowAttrs>
-					<Table.Row {...rowAttrs}>
-						{#each row.cells as cell (cell.id)}
-							<Subscribe attrs={cell.attrs()} let:attrs>
-								<Table.Cell {...attrs}>
-									{#if cell.id === "actions"}
-										{@const id = cell.render()}
-										<Button
-											variant="outline"
-											size="sm"
-											disabled={$resendingTokens.has(Number(id))}
-											onclick={() => handleResend(Number(id))}
-										>
-											<RotateCw class={`mr-2 h-4 w-4 ${$resendingTokens.has(Number(id)) ? "animate-spin" : ""}`} />
-											Renvoyer
-										</Button>
-										<Button
-											variant="destructive"
-											size="sm"
-											disabled={$resendingTokens.has(Number(id))}
-											onclick={() => handleDelete(Number(id))}
-										>
-											<Trash class={`mr-2 h-4 w-4 ${$resendingTokens.has(Number(id)) ? "animate-spin" : ""}`} />
-											Supprimer
-										</Button>
-									{:else}
-										<Render of={cell.render()} />
-									{/if}
-								</Table.Cell>
-							</Subscribe>
-						{/each}
-					</Table.Row>
-				</Subscribe>
+		<Table.Body>
+			{#each rows as row (row.id)}
+				<Table.Row>
+					{#each row.getAllCells() as cell (cell.id)}
+						<Table.Cell>
+							{#if cell.column.id === "actions"}
+								{@const id = Number(row.original.id)}
+								<Button
+									variant="outline"
+									size="sm"
+									disabled={$resendingTokens.has(id)}
+									onclick={() => handleResend(id)}
+								>
+									<RotateCw class={`mr-2 h-4 w-4 ${$resendingTokens.has(id) ? "animate-spin" : ""}`} />
+									Renvoyer
+								</Button>
+								<Button
+									variant="destructive"
+									size="sm"
+									disabled={$resendingTokens.has(id)}
+									onclick={() => handleDelete(id)}
+								>
+									<Trash class={`mr-2 h-4 w-4 ${$resendingTokens.has(id) ? "animate-spin" : ""}`} />
+									Supprimer
+								</Button>
+							{:else}
+								<FlexRender {cell} />
+							{/if}
+						</Table.Cell>
+					{/each}
+				</Table.Row>
 			{/each}
 		</Table.Body>
 	</Table.Root>
@@ -261,13 +251,13 @@
 	<Button
 		variant="outline"
 		size="sm"
-		onclick={() => ($pageIndex = $pageIndex - 1)}
-		disabled={!$hasPreviousPage}>Précédent</Button
+		onclick={() => table.previousPage()}
+		disabled={!canPreviousPage}>Précédent</Button
 	>
 	<Button
 		variant="outline"
 		size="sm"
-		disabled={!$hasNextPage}
-		onclick={() => ($pageIndex = $pageIndex + 1)}>Suivant</Button
+		onclick={() => table.nextPage()}
+		disabled={!canNextPage}>Suivant</Button
 	>
 </div>
