@@ -1,7 +1,7 @@
 <!-- @format -->
 <script lang="ts">
 	import { info, error } from "#lib/stores.js";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { enhance } from "$app/forms";
 	import { invalidateAll } from "$app/navigation";
 	import { Input } from "#lib/components/ui/input/index.js";
@@ -33,7 +33,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Paramètres | JDR-Poly" />
 	<meta property="og:description" content="Changer ses paramètres." />
 </svelte:head>

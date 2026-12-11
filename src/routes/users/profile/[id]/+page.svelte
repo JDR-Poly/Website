@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import { getTranslatedRoleName } from "#utils";
 	import type { PageData } from "./$types";
 
-	const { id } = $page.params;
+	const { id } = page.params;
 
 	export let data: PageData;
 

@@ -2,7 +2,7 @@
 <script lang="ts">
 	import type { User } from "#gtypes";
 	import { error } from "#lib/stores.js";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "./$types";
 	import DataTable from "./data-table.svelte";
@@ -53,7 +53,7 @@
 	async function search(number: number, index: number): Promise<User[]> {
 		try {
 			loaded = false;
-			let userListURL = new URL($page.url.origin + "/api/users/search");
+			let userListURL = new URL(page.url.origin + "/api/users/search");
 			userListURL.searchParams.append("number", number as any);
 			userListURL.searchParams.append("index", index as any);
 			userListURL.searchParams.append("searchText", searchText);

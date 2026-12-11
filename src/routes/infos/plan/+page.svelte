@@ -1,6 +1,6 @@
 <!-- @format -->
 <script lang="ts">
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 </script>
 <!-- @format -->
 <svelte:head>
@@ -11,7 +11,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Accès | JDR-Poly" />
 	<meta property="og:description" content="Instruction accèder aux salles des événéments." />
 </svelte:head>

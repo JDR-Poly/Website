@@ -1,12 +1,12 @@
 <!-- @format -->
 <script lang="ts">
 	import { invalidateAll } from "$app/navigation";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { onMount } from "svelte";
 	import type { PageData } from "./$types";
 	import { info } from "#lib/stores.js";
 
-	const { uuid } = $page.params;
+	const { uuid } = page.params;
 
 	export let data: PageData;
 
@@ -30,7 +30,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Valider email | JDR-Poly" />
 	<meta property="og:description" content="Valider son mail d'utilisateur" />
 </svelte:head>

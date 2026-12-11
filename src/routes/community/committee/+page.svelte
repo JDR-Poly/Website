@@ -5,7 +5,7 @@
 	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "./$types";
 	import IconButton from "#components/IconButton.svelte";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import * as Accordion from "#lib/components/ui/accordion/index.js";
 	import Add from './Add.svelte'
 
@@ -24,7 +24,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Comité | JDR-Poly" />
 	<meta property="og:description" content="Comité de JDR-Poly, commission de l'Agepoly." />
 </svelte:head>

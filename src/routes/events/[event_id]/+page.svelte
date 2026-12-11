@@ -1,7 +1,7 @@
 <!-- @format -->
 <script lang="ts">
 	import { error, warning, info } from "#lib/stores.js";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { hasRolePermission, Role, Roles, UserPermission } from "#lib/userPermissions.js";
 	import { goto } from "$app/navigation";
 	import { error as messageError } from "#lib/stores.js";
@@ -19,7 +19,7 @@
 
 	let openDeleteConfirmDialog = writable(false);
 	const openEditDialog = writable(false);
-	const { event_id } = $page.params;
+	const { event_id } = page.params;
 
 	function translateRole(role?: Role) {
 		if (!role?.name) return "ERROR";
@@ -105,7 +105,7 @@
 	 */
 	async function search(number: number, index: number): Promise<User[]> {
 		try {
-			let userListURL = new URL($page.url.origin + "/api/users/search");
+			let userListURL = new URL(page.url.origin + "/api/users/search");
 			userListURL.searchParams.append("number", number as any);
 			userListURL.searchParams.append("index", index as any);
 			userListURL.searchParams.append("searchText", searchUserToAdd);
@@ -147,7 +147,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content={`${data.event.title} | JDR-Poly`} />
 	<meta
 		property="og:description"
@@ -234,7 +234,7 @@
 									icon="material-symbols:close"
 									action={() => {
 										let urlForceDeleteSubscribedUser = new URL(
-											$page.url.origin + "/api/admin/events/" + event_id + "/subscribe",
+											page.url.origin + "/api/admin/events/" + event_id + "/subscribe",
 										);
 										urlForceDeleteSubscribedUser.searchParams.append(
 											"userId",
@@ -276,7 +276,7 @@
 									<button
 										onclick={() => {
 											let urlForceAddUser = new URL(
-												$page.url.origin +
+												page.url.origin +
 													"/api/admin/events/" +
 													event_id +
 													"/subscribe",

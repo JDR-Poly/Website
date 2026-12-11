@@ -4,7 +4,7 @@
 	import { categories, returnJoinEventRoles } from "#lib/evenementsUtils.js";
 	import Compressor from "compressorjs";
 	import { getBase64, getTranslatedRoleName } from "#lib/utils.js";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { goto } from "$app/navigation";
 	import * as Select from "#lib/components/ui/select/index.js";
 	import Label from "#components/ui/label/label.svelte"; 
@@ -105,7 +105,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Créer un événement | JDR-Poly" />
 	<meta property="og:description" content="Créer un événement." />
 </svelte:head>

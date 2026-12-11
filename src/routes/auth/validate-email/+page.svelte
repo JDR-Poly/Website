@@ -3,7 +3,7 @@
 	import { info, error } from "#lib/stores.js";
 	import { enhance } from "$app/forms";
 	import type { PageData } from "./$types";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import type { ActionResult } from "@sveltejs/kit";
 	import { Button } from "#lib/components/ui/button/index.js";
 
@@ -33,7 +33,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Valider email | JDR-Poly" />
 	<meta property="og:description" content="Valider son mail d'utilisateur" />
 </svelte:head>

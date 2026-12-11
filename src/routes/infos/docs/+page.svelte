@@ -1,7 +1,7 @@
 <!-- @format -->
 <script lang="ts">
 	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import Add from "./Add.svelte";
 	import { writable } from "svelte/store";
 	import type { HonorMember } from "#gtypes";
@@ -75,7 +75,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Documents officiels | JDR-Poly" />
 	<meta property="og:description" content="Règlement JDR-Poly, liste des membres d'honneur, organigrame." />
 </svelte:head>

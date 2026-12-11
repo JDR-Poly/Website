@@ -2,7 +2,7 @@
 <script lang="ts">
 	import EventCard from "#components/EventCard.svelte";
 	import Icon from "@iconify/svelte";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 
 	import { fade } from "svelte/transition";
 	import type { Event } from "#gtypes";
@@ -57,11 +57,12 @@
 	}
 
 	onMount(() => {
-		const code = $page.url.searchParams.get("code");
+		const url = new URL(page.url);
+		const code = url.searchParams.get("code");
 		if (code) {
 			validate_code(code);
-			$page.url.searchParams.delete("code");
-			replaceState($page.url, {})
+			url.searchParams.delete("code");
+			replaceState(url, {});
 		}
 	})
 </script>
@@ -77,7 +78,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Accueil | JDR-Poly" />
 	<meta
 		property="og:description"

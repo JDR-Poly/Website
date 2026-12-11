@@ -1,7 +1,7 @@
 <!-- @format -->
 <script lang="ts">
 	import { error, info, warning } from "#lib/stores.js";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import Label from "#components/ui/label/label.svelte"; 
 	import { Input } from "#lib/components/ui/input/index.js";
 	import Button from "#components/ui/button/button.svelte";
@@ -27,7 +27,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Entrer un code | JDR-Poly" />
 	<meta property="og:description" content="Activer son code pour devenir membre." />
 </svelte:head>

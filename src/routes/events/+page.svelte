@@ -6,7 +6,7 @@
 	import EventCard from "#components/EventCard.svelte";
 	import IconButton from "#components/IconButton.svelte";
 	import { categories } from "#lib/evenementsUtils.js";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	export let data: PageData;
 </script>
 
@@ -18,7 +18,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Événements | JDR-Poly" />
 	<meta property="og:description" content={`Liste des événements de JDR-Poly, Catégories: ${categories}`} />
 </svelte:head>

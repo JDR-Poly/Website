@@ -5,7 +5,7 @@
 	import { goto, invalidateAll } from "$app/navigation";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import { Turnstile } from "svelte-turnstile";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import InfiniteProgress from "#components/InfiniteProgress.svelte";
 	import {
@@ -38,7 +38,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content={`${formType} | JDR-Poly`} />
 	<meta property="og:description" content={formType} />
 </svelte:head>
@@ -70,7 +70,7 @@
 									$warning = `${result.data?.message}`;
 									applyAction(result);
 								} else if (result.type == "success") {
-									const code = $page.url.searchParams.get("code");
+									const code = page.url.searchParams.get("code");
 									if (code)
 										goto(`/?code=${code}`, { invalidateAll: true });
 									else
@@ -125,7 +125,7 @@
 									$warning = `${result.data?.message}`;
 									applyAction(result);
 								} else if (result.type == "success") {
-									const code = $page.url.searchParams.get("code");
+									const code = page.url.searchParams.get("code");
 									if (code)
 										goto(`/?code=${code}`, { invalidateAll: true });
 									else
