@@ -46,7 +46,7 @@
 		}),
 		column.accessor("role", {
 			header: "Rôle",
-			cell: ({ getValue }) => getTranslatedRoleName(getValue().name),
+			cell: ({ getValue }) => getTranslatedRoleName(getValue()),
 		}),
 		column.accessor("email", {
 			header: "Email",
