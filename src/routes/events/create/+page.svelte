@@ -14,6 +14,13 @@
 	import { DateInput } from "date-picker-svelte";
 	import Checkbox from "#components/ui/checkbox/checkbox.svelte";
 
+	// DateInput defaults to January of 20 years ago through December 31 of the
+	// current year, and clamps (rather than rejects) values outside that range.
+	// Widen it so events and subscription windows can be planned ahead.
+	const now = new Date();
+	const pickerMin = now;
+	const pickerMax = new Date(now.getFullYear() + 5, 11, 31, 23, 59, 59, 999);
+
 	let title = "";
 	let description = "";
 	let date: Date = new Date(Date.now());
@@ -151,7 +158,8 @@
 				<Label for="date">Date</Label>
 				<DateInput
 					bind:value={date}
-					min={new Date(Date.now())}
+					min={pickerMin}
+					max={pickerMax}
 					timePrecision="minute"
 					id="date"
 					closeOnSelection
@@ -194,6 +202,7 @@
 					<Label for="inscription_start">Début d'inscription</Label>
 					<DateInput
 						bind:value={inscription_start}
+						max={pickerMax}
 						timePrecision="minute"
 						id="inscription_start"
 						closeOnSelection
@@ -252,6 +261,7 @@
 						<Label for="inscription-stop">Date de fin d'inscription</Label>
 						<DateInput
 							bind:value={inscription_stop}
+							max={pickerMax}
 							timePrecision="minute"
 							id="inscription-stop"
 							closeOnSelection

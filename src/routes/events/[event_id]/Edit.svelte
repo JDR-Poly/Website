@@ -23,6 +23,12 @@
 	});
 	export let open: Writable<boolean>;
 
+	// DateInput clamps the bound value to min/max, and its default max is
+	// December 31 of the current year. Keep a fixed floor so opening an older
+	// event does not rewrite its date, and widen the ceiling for future plans.
+	const pickerMin = new Date(2000, 0, 1);
+	const pickerMax = new Date(new Date().getFullYear() + 5, 11, 31, 23, 59, 59, 999);
+
 	let image: File | Blob | undefined;
 	let isImageProcessing = false;
 
@@ -164,7 +170,8 @@
 					<Label for="date">Date</Label>
 					<DateInput
 						bind:value={internal_date}
-						min={new Date(Date.now())}
+						min={pickerMin}
+						max={pickerMax}
 						timePrecision="minute"
 						id="date"
 						closeOnSelection
@@ -207,6 +214,7 @@
 						<Label for="inscription_start">Début d'inscription</Label>
 						<DateInput
 							bind:value={internal_inscription_start}
+							max={pickerMax}
 							timePrecision="minute"
 							id="inscription_start"
 							closeOnSelection
@@ -271,6 +279,7 @@
 							<Label for="inscription-stop">Date de fin d'inscription</Label>
 							<DateInput
 								bind:value={internal_inscription_stop}
+								max={pickerMax}
 								timePrecision="minute"
 								id="inscription-stop"
 								closeOnSelection
