@@ -1,5 +1,6 @@
 .env
-dev/
+.env.example
+compose.yml
 build/
 logs/
 node_modules/
