@@ -6,5 +6,5 @@
 		"sourceMap": true,
 		"strict": true
 	},
-	"include": ["src", "vite.config.js"]
+	"include": ["src", "e2e", "vite.config.js", "playwright.config.ts"]
 }

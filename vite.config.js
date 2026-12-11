@@ -27,6 +27,13 @@ const config = {
 			},
 		},
 	},
+	server: {
+		watch: {
+			// Playwright writes its reports while the dev server runs; without
+			// this, every screenshot or saved session reloads the app mid-test.
+			ignored: ["**/e2e/**", "**/test-results/**", "**/playwright-report/**", "**/blob-report/**"],
+		},
+	},
 };
 
 export default config;

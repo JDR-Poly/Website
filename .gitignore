@@ -110,6 +110,12 @@ dist
 #SvelteKit
 .svelte-kit/
 
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/e2e/.auth/
+
 #VsCode/Idea
 .vscode/
 .idea/
