@@ -10,35 +10,30 @@ This website works using Sveltekit (an application framework powered by Svelte a
 
 The main language used is TypeScript, and the database is a **Postgresql database**
 
+## Requirements
+
+- Node.js 22 or newer
+- Docker, for the local development database
+
 ## How to help
 
 1. Clone the project and run `npm install`
-2. Create .env file with all the appropriates settings
+2. Copy the environment file: `cp .env.example .env`
+3. Start the database with `make db` (or `npm run db:up && npm run db:migrate`)
 
-```
-BODY_SIZE_LIMIT=Infinity
-DB_IP=
-DB_PORT=
-DB_NAME=
-DB_USER=
-DB_PASSWORD=
-MAIL_HOST=
-MAIL_PORT=
-MAIL_USER=
-MAIL_PASSWORD=
-TURNSTILE_SECRET="1x0000000000000000000000000000000AA"
-PUBLIC_DISCORD_CLIENT_ID=
-DISCORD_CLIENT_SECRET=
-PUBLIC_DISCORD_REDIRECT_URI=
-```
+   This runs Postgres 18 in Docker (`compose.yml`), waits until it is healthy,
+   creates the `jdrpoly_dev` database, and applies the migrations. Stop it with
+   `make db_down` (or `npm run db:down`).
 
-`In a DEV environment, MAIL_HOST, MAIL_PORT, MAIL_USER and MAIL_PASSWORD are optional`
-`TURNSTILE_SECRET is the secret for cloudflare turnstile`
+4. Populate it with the development fixtures using `npm run db:seed`
+5. Run using `npm run dev`
 
-3. Create a postgresql database named `jdrpoly_dev` (can be done with though docker with `make db` and stopped with `make db_down`)
-4. Manually run the migration using `npm run migrator up`
-5. Populate it with the development fixtures using `npm run db:seed`
-6. Run using `npm run dev`
+`npm run db:reset` recreates the database from scratch: it drops the volume,
+starts a fresh Postgres, migrates and seeds. `npm run db:setup` starts,
+migrates and seeds in one go.
+
+If another Postgres instance already listens on port 5432, set `DB_PORT` in
+`.env` to a free port: the app, the migrator and compose all read `.env`.
 
 The seed is idempotent and only touches the rows it owns. It refuses to run
 when `NODE_ENV=production`, and when the database name does not end in `_dev`
@@ -48,8 +43,8 @@ and can be overridden with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`.
 
 ## How to build and run
 
-1. run `npm run build`
-2. (Optional) edit .env
+1. run `npm run build` (the production build reads `build.env`, not `.env`)
+2. edit `.env` with the production values
 3. Serve with `npm run start` (or `npm run start -- --http` if you don't want https)
 
 https use express server under the hood (https://kit.svelte.dev/docs/adapter-node#custom-server),
