@@ -65,7 +65,7 @@
 		"nodemailer": "^10.6.6",
 		"pg": "^8.11.3",
 		"pg-hstore": "^2.3.4",
-		"pg-promise": "^10.11.1",
+		"pg-promise": "^12.9.0",
 		"sequelize": "^6.35.1",
 		"tailwind-merge": "^3.7.3",
 		"tailwind-variants": "^3.3.0",
