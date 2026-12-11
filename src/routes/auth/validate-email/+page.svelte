@@ -46,7 +46,7 @@
 
 	<form
 		method="POST"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			return async ({ result }) => handleRequestEmail(result);
 		}}
 	>

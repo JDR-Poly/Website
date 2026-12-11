@@ -22,7 +22,7 @@ export const actions = {
 				(a) => a.email,
 			)
 			.then((email) => {
-				sendMailValidationToken(locals.user?.id!, email, url.origin);
+				sendMailValidationToken(locals.user!.id, email, url.origin);
 				return { success: true };
 			})
 			.catch((err) => {

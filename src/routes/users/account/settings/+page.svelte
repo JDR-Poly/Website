@@ -55,7 +55,7 @@
 	<form
 		method="POST"
 		action="?/unLinkDiscord"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			return async ({ result }) => {
 				if (result.type == "redirect") {
 					window.location.href = result.location
@@ -75,7 +75,7 @@
 	<form
 		method="POST"
 		action="?/linkDiscord"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			return async ({ result }) => {
 				if (result.type == "redirect") {
 					window.location.href = result.location
@@ -96,7 +96,7 @@
 	<form
 		method="POST"
 		action="?/updateEmail"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			return async ({ result, update }) => {
 				if (result.type == "success") {
 					$info = "Votre mail a été mis à jour.";
@@ -135,7 +135,7 @@
 	<form
 		method="POST"
 		action="?/updateName"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			return async ({ result, update }) => {
 				if (result.type == "success") {
 					$info = "Votre nom a été mis à jour.";
@@ -162,7 +162,7 @@
 	<form
 		method="POST"
 		action="?/updatePassword"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			return async ({ result, update }) => {
 				if (result.type == "success") {
 					$info = "Votre mot de passe a été mis à jour.";
@@ -203,7 +203,7 @@
 	<form
 		method="POST"
 		action="?/deleteAccount"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			return async ({ result }) => {
 				refreshAll();
 			};

@@ -104,17 +104,17 @@
 	 * instead of a type Date.
 	 **/ 
 	let internal_date: Date = new Date(Date.parse(event.date))
-	$: internal_date ? event.date = internal_date.toISOString() : undefined;
+	$: if (internal_date) event.date = internal_date.toISOString();
 
 	let internal_inscription_start: Date | null = event.inscription_start
 		? new Date(Date.parse(event.inscription_start))
 		: null;
-	$: internal_inscription_start ? event.inscription_start = internal_inscription_start.toISOString() : undefined;
+	$: if (internal_inscription_start) event.inscription_start = internal_inscription_start.toISOString();
 
 	let internal_inscription_stop: Date | null = event.inscription_stop
 		? new Date(Date.parse(event.inscription_stop))
 		: null;
-	$: internal_inscription_stop ? event.inscription_stop = internal_inscription_stop.toISOString() : undefined;
+	$: if (internal_inscription_stop) event.inscription_stop = internal_inscription_stop.toISOString();
 
 	//Checkbox value
 	let hasInscriptionStop = Boolean(internal_inscription_stop);

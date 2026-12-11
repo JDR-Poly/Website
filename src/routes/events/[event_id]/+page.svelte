@@ -71,7 +71,7 @@
 			});
 	}
 
-	function eventHasUser(): Boolean {
+	function eventHasUser(): boolean {
 		if(!data.authenticated) return false
 		return data.subscribed.map((v) => v.id).includes(data.user!.id);
 	}

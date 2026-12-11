@@ -39,8 +39,8 @@ export const GET = (async ({ locals, url }) => {
 	return db
 		.one(`SELECT id, email, role, member_stop, discord_id FROM users_memberships_view WHERE $1~ = $2`, sqlMatcher)
 		.then((res) => {
-			let isMember = isRoleMember(Roles[res.role]);
-			let data: UserInformationForBot = {
+			const isMember = isRoleMember(Roles[res.role]);
+			const data: UserInformationForBot = {
 				userId: res.id,
 				member: isMember,
 				email: res.email,

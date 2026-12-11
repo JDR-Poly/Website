@@ -9,7 +9,7 @@ import type { Book } from "#gtypes";
 /**
  * Get all the books
  */
-export const GET = (async ({}) => {
+export const GET = (async () => {
 	return db
 		.any(` SELECT * FROM books`)
 		.then((res) => {
@@ -72,8 +72,8 @@ export const PATCH = (async ({ request, locals }) => {
 		.tx((t) => {
 			//Perform a list of SQL request
 
-			let queries: Promise<null>[] = [];
-			for (let book of body as Book[]) {
+			const queries: Promise<null>[] = [];
+			for (const book of body as Book[]) {
 				queries.push(
 					t.none(
 						`UPDATE books SET

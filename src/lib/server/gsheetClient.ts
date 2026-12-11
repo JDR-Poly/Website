@@ -32,7 +32,7 @@ async function send_member_codes() {
 
     const spreadsheetId = global_settings.gsheet_id;
 
-    let result = await gsheet.spreadsheets.values.get({
+    const result = await gsheet.spreadsheets.values.get({
         spreadsheetId,
         range: "C:G"
     }).catch(() => {
@@ -42,7 +42,7 @@ async function send_member_codes() {
 
     if (result instanceof Error || !result.data.values)
         return 0;
-    let update_ranges: any[] = [];
+    const update_ranges: any[] = [];
 
     for (let i = 0; i < result.data.values.length; i++) {
         if (result.data.values[i].length === 5) {

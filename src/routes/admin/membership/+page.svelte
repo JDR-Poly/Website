@@ -27,7 +27,7 @@
 	</div>
 	<form
 		method="POST"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			waitingForResult = true;
 
 			return async ({ result, update }) => {				

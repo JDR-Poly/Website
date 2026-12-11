@@ -56,7 +56,7 @@
 					<form
 						method="POST"
 						action="?/login"
-						use:enhance={({}) => {
+						use:enhance={() => {
 							loading = true;
 							const timeoutId = setTimeout(() => {
 								loading = false;
@@ -111,7 +111,7 @@
 						class="register-input"
 						method="POST"
 						action="?/register"
-						use:enhance={({}) => {
+						use:enhance={() => {
 							loading = true;
 							const timeoutId = setTimeout(() => {
 								loading = false;
@@ -192,7 +192,7 @@
 					<form
 						method="POST"
 						action="?/resetPassword"
-						use:enhance={({}) => {
+						use:enhance={() => {
 							loading = true;
 							const timeoutId = setTimeout(() => {
 								loading = false;

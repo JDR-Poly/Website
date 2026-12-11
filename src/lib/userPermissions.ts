@@ -52,12 +52,12 @@ class Role {
 		permissions: UserPermission[] | Set<UserPermission>,
 		inherits?: string[],
 	): Role {
-		let perms: Set<UserPermission> = new Set(permissions);
+		const perms: Set<UserPermission> = new Set(permissions);
 
 		if (inherits) {
 			inherits.forEach((inheritedRoleName) => {
 				//Get and add permissions of any previously created and inherited role
-				let inheritedRole = this.dataInherits[inheritedRoleName];
+				const inheritedRole = this.dataInherits[inheritedRoleName];
 				if (inheritedRole) {
 					inheritedRole.forEach((perm) => perms.add(perm));
 				} else {

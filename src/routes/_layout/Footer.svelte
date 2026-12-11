@@ -34,7 +34,7 @@
 			<form
 				method="POST"
 				action="/contact?/sendMail"
-				use:enhance={({}) => {
+				use:enhance={() => {
 					return async ({ result, update }) => {
 						if (result.type == "success") {
 							$info = "Le mail a correctement été envoyé.";

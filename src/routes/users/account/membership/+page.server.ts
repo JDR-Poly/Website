@@ -47,7 +47,7 @@ export const actions = {
 			await db.none("DELETE FROM members_code WHERE validation_token=$1", [tokenResult.validation_token]); //Delete now invalid token
 
 			//Calculate new member period
-			let period = new Period(user?.member_start, user?.member_stop);
+			const period = new Period(user?.member_start, user?.member_stop);
 			period.addSemesters(tokenResult.periods);
 			updateMemberPeriod({id: user.id, email: user.email, role: user.role}, period);
 

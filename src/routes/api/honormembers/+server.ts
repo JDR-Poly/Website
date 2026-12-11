@@ -9,7 +9,7 @@ import type { HonorMember } from "#gtypes";
 /**
  * Get all the members of honor for /docs/
  */
-export const GET = (async ({}) => {
+export const GET = (async () => {
 	return db
 		.any("SELECT * FROM honor_members")
 		.then((res) => {
@@ -69,8 +69,8 @@ export const PATCH = (async ({ request, locals }) => {
 		.tx((t) => {
 			//Perform a list of SQL request
 
-			let queries: Promise<null>[] = [];
-			for (let member of body as HonorMember[]) {
+			const queries: Promise<null>[] = [];
+			for (const member of body as HonorMember[]) {
 				queries.push(
 					t.none(
 						`UPDATE honor_members SET

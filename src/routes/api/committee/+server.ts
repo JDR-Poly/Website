@@ -24,8 +24,8 @@ export const PATCH = (async ({ request, locals }) => {
 		.tx((t) => {
 			//Perform a list of SQL request
 
-			let queries: Promise<null>[] = [];
-			for (let committee of body as Committee[]) {
+			const queries: Promise<null>[] = [];
+			for (const committee of body as Committee[]) {
 				queries.push(
 					t.none(
 						`UPDATE committee_info SET

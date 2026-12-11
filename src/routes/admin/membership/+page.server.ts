@@ -61,7 +61,7 @@ export const actions = {
 
 		//Add periods to users with account
 		users.forEach((user) => {
-			let period = new Period(user.member_start, user.member_stop);
+			const period = new Period(user.member_start, user.member_stop);
 			period.addSemesters(periodsNumber);
 
 			user.role = Roles[user.role];
@@ -85,7 +85,7 @@ export const actions = {
 async function createAndSendMemberCodes(emails: string[], periodsNumber: number): Promise<string[]> {
 	const mailsError: string[] = [];
 	const promises: Promise<string>[] = [];
-	let mailContent = await readFile(__envDir + "mails/memberCode.html", { encoding: "utf8" });
+	const mailContent = await readFile(__envDir + "mails/memberCode.html", { encoding: "utf8" });
 	emails.forEach((email) => {
 		try {
 			const code = uuid();
@@ -99,7 +99,7 @@ async function createAndSendMemberCodes(emails: string[], periodsNumber: number)
 			);
 
 			const promise = (async () => {
-				let userContent = mailContent.replace("%CODE%", code);
+				const userContent = mailContent.replace("%CODE%", code);
 				const res = await sendMail(email, "JDR-Poly: Code de membre", userContent);
 				if (res instanceof Error) return email;
 				else return "";

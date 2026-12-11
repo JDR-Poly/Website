@@ -39,15 +39,15 @@ async function resortItemOrder(category: string) {
 		.then(async (res) => {
 			res = res.sort((a: any, b: any) => (a.item_order >= b.item_order ? 1 : -1));
 			let i = 0;
-			let newOrder: [number, number][] = [];
-			for (let value of res) {
+			const newOrder: [number, number][] = [];
+			for (const value of res) {
 				newOrder.push([value.id, i]);
 				i++;
 			}
 			await db.tx((t) => {
 				//Perform a list of SQL request
-				let queries: Promise<null>[] = [];
-				for (let value of newOrder) {
+				const queries: Promise<null>[] = [];
+				for (const value of newOrder) {
 					queries.push(
 						t.none(
 							`UPDATE committee_info SET
