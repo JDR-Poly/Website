@@ -1,12 +1,12 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, Roles, UserPermission } from "$lib/userPermissions";
-import { __envDir, getByteArrayFromBase64 } from "$lib/utils";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, Roles, UserPermission } from "#lib/userPermissions.js";
+import { __envDir, getByteArrayFromBase64 } from "#lib/utils.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { logger } from "$lib/server/logger";
-import type { DateString } from "$gtypes";
+import { logger } from "#lib/server/logger.js";
+import type { DateString } from "#gtypes";
 import pgPromise from "pg-promise";
 
 /**

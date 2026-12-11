@@ -1,12 +1,12 @@
 <!-- @format -->
 <script lang="ts">
-	import * as Accordion from "$lib/components/ui/accordion/index.js";
-	import { error } from "$lib/stores";
-	import type { Committee } from "$gtypes";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import * as Accordion from "#lib/components/ui/accordion/index.js";
+	import { error } from "#lib/stores.js";
+	import type { Committee } from "#gtypes";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import { onMount } from "svelte";
-	import ImageB64 from "$components/ImageB64.svelte";
-	import IconButton from "$components/IconButton.svelte";
+	import ImageB64 from "#components/ImageB64.svelte";
+	import IconButton from "#components/IconButton.svelte";
 	import type { Writable } from "svelte/store";
 	import type { PageData } from "./$types";
 	import EditCommittee from "./EditCommittee.svelte";

@@ -1,6 +1,6 @@
 <!-- @format -->
 <script lang="ts">
-	import type { Event } from "$gtypes";
+	import type { Event } from "#gtypes";
 	import ImageB64 from "./ImageB64.svelte";
 
 	export let event: Event;

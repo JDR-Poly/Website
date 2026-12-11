@@ -2,7 +2,7 @@
 
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
-import type { HonorMember } from "$gtypes";
+import type { HonorMember } from "#gtypes";
 
 export const load = (async ({ fetch }) => {
 	return {

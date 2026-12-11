@@ -5,7 +5,7 @@
     See: https://tanstack.com/table/latest/docs/framework/svelte/svelte-table
 -->
 <script lang="ts">
-	import type { MembershipCode } from "$gtypes";
+	import type { MembershipCode } from "#gtypes";
 	import {
 		createColumnHelper,
 		createFilteredRowModel,
@@ -21,13 +21,13 @@
 		tableFeatures,
 	} from "@tanstack/svelte-table";
 	import { writable } from "svelte/store";
-	import * as Table from "$lib/components/ui/table";
-	import { Button } from "$lib/components/ui/button";
+	import * as Table from "#lib/components/ui/table/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
 	import { ArrowUpDown, RotateCw, Trash } from "@lucide/svelte";
-	import { Input } from "$lib/components/ui/input";
-	import { error, info } from "$lib/stores";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { error, info } from "#lib/stores.js";
 	import { invalidateAll } from "$app/navigation";
-	import { tableStateVersion, withDependencies } from "$lib/tableState";
+	import { tableStateVersion, withDependencies } from "#lib/tableState.js";
 
 	export let codes: MembershipCode[];
 

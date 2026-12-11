@@ -40,6 +40,13 @@
 		"vite": "^7.3.8"
 	},
 	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*",
+		"#components/*": "./src/lib/components/*",
+		"#gtypes": "./src/types.ts",
+		"#utils": "./src/lib/utils.js"
+	},
 	"dependencies": {
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.89.0",

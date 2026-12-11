@@ -1,10 +1,10 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import type { Actions } from "./$types";
 import { compare, hash } from "bcrypt";
 import { fail, redirect } from "@sveltejs/kit";
-import { sendMailValidationToken } from "$lib/server/mailClient";
+import { sendMailValidationToken } from "#lib/server/mailClient.js";
 import { env as envpub } from "$env/dynamic/public";
 import { v4 as uuid } from "uuid";
 

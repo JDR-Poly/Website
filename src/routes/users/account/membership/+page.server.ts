@@ -2,12 +2,12 @@
 
 import type { RequestEvent, Actions } from "./$types";
 import { error, fail } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { updateMemberPeriod } from "$lib/server/memberPeriod";
-import { Period } from "$lib/publicMemberPeriod";
-import { Role, Roles } from "$lib/userPermissions";
-import type { Id } from "$gtypes";
-import { AlreadyMemberError, InvalidMemberCodeError, validate_code } from "$lib/server/membership";
+import { db } from "#lib/server/postgresClient.js";
+import { updateMemberPeriod } from "#lib/server/memberPeriod.js";
+import { Period } from "#lib/publicMemberPeriod.js";
+import { Role, Roles } from "#lib/userPermissions.js";
+import type { Id } from "#gtypes";
+import { AlreadyMemberError, InvalidMemberCodeError, validate_code } from "#lib/server/membership.js";
 
 type UserDb = {
 	id: Id;

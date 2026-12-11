@@ -1,7 +1,7 @@
 /** @format */
 
 import { error, redirect } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import { env } from "$env/dynamic/private";
 import { env as envpub } from "$env/dynamic/public";
 import type { RequestHandler } from "./$types";

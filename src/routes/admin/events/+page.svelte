@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
 	import type { PageData } from "./$types";
-	import type { Event } from "$gtypes";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import type { Event } from "#gtypes";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import { page } from "$app/stores";
 	import { goto } from "$app/navigation";
-	import IconButton from "$components/IconButton.svelte";
+	import IconButton from "#components/IconButton.svelte";
 	import DataTable from "./data-table.svelte";
 
 	export let data: PageData;

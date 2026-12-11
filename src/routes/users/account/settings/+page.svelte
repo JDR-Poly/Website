@@ -1,13 +1,13 @@
 <!-- @format -->
 <script lang="ts">
-	import { info, error } from "$lib/stores";
+	import { info, error } from "#lib/stores.js";
 	import { page } from "$app/stores";
 	import { enhance } from "$app/forms";
 	import { invalidateAll } from "$app/navigation";
-	import { Input } from "$lib/components/ui/input/index.js";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import { Button } from "$lib/components/ui/button";
-	import DiscordLogo from "$lib/components/DiscordLogo.svelte";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import DiscordLogo from "#lib/components/DiscordLogo.svelte";
 	import type { PageData } from "./$types";
 	
 	let emailChangeEmail1 = "";

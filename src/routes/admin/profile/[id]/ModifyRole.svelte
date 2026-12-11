@@ -1,13 +1,13 @@
 <!-- @format -->
 <script lang="ts">
-	import { error } from "$lib/stores";
-	import { Role, Roles } from "$lib/userPermissions";
-	import type { Semesters, User } from "$gtypes";
+	import { error } from "#lib/stores.js";
+	import { Role, Roles } from "#lib/userPermissions.js";
+	import type { Semesters, User } from "#gtypes";
 	import { onMount } from "svelte";
-	import { Period, periodFromYearSemesters } from "$lib/publicMemberPeriod";
-	import * as RadioGroup from "$lib/components/ui/radio-group";
-	import { Label } from "$lib/components/ui/label";
-	import { Button } from "$lib/components/ui/button";
+	import { Period, periodFromYearSemesters } from "#lib/publicMemberPeriod.js";
+	import * as RadioGroup from "#lib/components/ui/radio-group/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
 
 	export let user: User;
 

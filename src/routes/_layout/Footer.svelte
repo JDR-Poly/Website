@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
 	import { applyAction, enhance } from "$app/forms";
-	import { error, info } from "$lib/stores";
+	import { error, info } from "#lib/stores.js";
 	import { Turnstile } from "svelte-turnstile";
 	import Icon from "@iconify/svelte";
-	import { Textarea } from "$lib/components/ui/textarea";
-	import Input from "$components/ui/input/input.svelte";
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
+	import Input from "#components/ui/input/input.svelte";
 	import {
 		PUBLIC_TURNSTILE_KEY,
 		PUBLIC_WEBSITE_VERSION,

@@ -1,7 +1,7 @@
 /** @format */
 
-import { load_settings, update_settings, global_settings } from "$lib/server/settings";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { load_settings, update_settings, global_settings } from "#lib/server/settings.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { error, fail, redirect } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from "./$types";
 

@@ -2,8 +2,8 @@
 
 import type { RequestEvent, Actions } from "./$types";
 import { error, fail } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { sendMailValidationToken } from "$lib/server/mailClient";
+import { db } from "#lib/server/postgresClient.js";
+import { sendMailValidationToken } from "#lib/server/mailClient.js";
 
 export const actions = {
 	/**

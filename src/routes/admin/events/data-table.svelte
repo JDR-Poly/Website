@@ -5,7 +5,7 @@
     See: https://tanstack.com/table/latest/docs/framework/svelte/svelte-table
 -->
 <script lang="ts">
-	import type { Event } from "$gtypes";
+	import type { Event } from "#gtypes";
 	import {
 		createColumnHelper,
 		createFilteredRowModel,
@@ -19,11 +19,11 @@
 		rowSortingFeature,
 		tableFeatures,
 	} from "@tanstack/svelte-table";
-	import * as Table from "$lib/components/ui/table";
-	import { Button } from "$lib/components/ui/button";
+	import * as Table from "#lib/components/ui/table/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
 	import { ArrowUpDown } from "@lucide/svelte";
-	import { Input } from "$lib/components/ui/input";
-	import { tableStateVersion, withDependencies } from "$lib/tableState";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { tableStateVersion, withDependencies } from "#lib/tableState.js";
 
 	export let events: Event[];
 

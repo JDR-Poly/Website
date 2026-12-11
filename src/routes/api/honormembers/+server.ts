@@ -1,10 +1,10 @@
 /** @format */
 
 import { error, json } from "@sveltejs/kit";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import type { RequestHandler } from "./$types";
-import { db } from "$lib/server/postgresClient";
-import type { HonorMember } from "$gtypes";
+import { db } from "#lib/server/postgresClient.js";
+import type { HonorMember } from "#gtypes";
 
 /**
  * Get all the members of honor for /docs/

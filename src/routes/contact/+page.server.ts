@@ -3,9 +3,9 @@
 import { fail } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import { readFile } from "fs/promises";
-import { __envDir } from "$lib/utils";
-import { sendMail } from "$lib/server/mailClient";
-import { validateToken } from "$lib/server/utilsServer";
+import { __envDir } from "#lib/utils.js";
+import { sendMail } from "#lib/server/mailClient.js";
+import { validateToken } from "#lib/server/utilsServer.js";
 export const actions = {
 	/**
 	 * Send a mail from the contact form

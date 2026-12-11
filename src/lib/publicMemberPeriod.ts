@@ -1,6 +1,6 @@
 /** @format */
 
-import type { DateString, Semesters } from "$gtypes";
+import type { DateString, Semesters } from "#gtypes";
 
 /**
  * A period represent the time between which

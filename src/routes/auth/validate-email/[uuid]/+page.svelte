@@ -4,7 +4,7 @@
 	import { page } from "$app/stores";
 	import { onMount } from "svelte";
 	import type { PageData } from "./$types";
-	import { info } from "$lib/stores";
+	import { info } from "#lib/stores.js";
 
 	const { uuid } = $page.params;
 

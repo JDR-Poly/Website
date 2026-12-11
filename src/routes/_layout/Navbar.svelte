@@ -2,9 +2,9 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
 	import Dropdown from "./Dropdown.svelte";
-	import IconButton from "$components/IconButton.svelte";
+	import IconButton from "#components/IconButton.svelte";
 	import { goto, invalidateAll } from "$app/navigation";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "../$types";
 
 	export let data: PageData;

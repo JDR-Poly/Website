@@ -1,10 +1,10 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import type { RequestHandler } from "./$types";
 import { error, json } from "@sveltejs/kit";
-import { hasRolePermission, isRoleMember, Roles, UserPermission } from "$lib/userPermissions";
-import type { Id } from "$gtypes";
+import { hasRolePermission, isRoleMember, Roles, UserPermission } from "#lib/userPermissions.js";
+import type { Id } from "#gtypes";
 
 interface UserInformationForBot {
 	userId: Id;

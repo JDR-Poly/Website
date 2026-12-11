@@ -1,15 +1,15 @@
 <!-- @format -->
 <script lang="ts">
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import { page } from "$app/stores";
 	import Add from "./Add.svelte";
 	import { writable } from "svelte/store";
-	import type { HonorMember } from "$gtypes";
-	import { error, warning } from "$lib/stores";
+	import type { HonorMember } from "#gtypes";
+	import { error, warning } from "#lib/stores.js";
 	import type { PageData } from "./$types";
 	import { __sortByItemOrder } from "./+page";
 	import Edit from "./Edit.svelte";
-	import IconButton from "$components/IconButton.svelte";
+	import IconButton from "#components/IconButton.svelte";
 
 	export let data: PageData;
 	const openAddDialog = writable(false);

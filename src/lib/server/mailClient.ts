@@ -1,12 +1,12 @@
 /** @format */
 
 import { createTestAccount, createTransport, type Transporter, getTestMessageUrl } from "nodemailer";
-import type { Id } from "$gtypes";
+import type { Id } from "#gtypes";
 import { v4 as uuid } from "uuid";
 import { db } from "./postgresClient";
 import { readFile } from "fs";
 import { env } from "$env/dynamic/private";
-import { __envDir } from "$lib/utils";
+import { __envDir } from "#lib/utils.js";
 import { logger } from "./logger";
 import { building } from "$app/environment";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";

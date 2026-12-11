@@ -1,12 +1,12 @@
 <!-- @format -->
 <script lang="ts">
-	import EventCard from "$components/EventCard.svelte";
+	import EventCard from "#components/EventCard.svelte";
 	import Icon from "@iconify/svelte";
 	import { page } from "$app/stores";
 
 	import { fade } from "svelte/transition";
-	import type { Event } from "$gtypes";
-	import { error, info, warning } from "$lib/stores";
+	import type { Event } from "#gtypes";
+	import { error, info, warning } from "#lib/stores.js";
 	import { onMount } from "svelte";
 	import { goto, invalidateAll, replaceState } from "$app/navigation";
 

@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
-	import { error } from "$lib/stores";
+	import { error } from "#lib/stores.js";
 	import { applyAction, enhance } from "$app/forms";
-	import * as RadioGroup from "$lib/components/ui/radio-group";
-	import { Label } from "$lib/components/ui/label";
-	import { Textarea } from "$lib/components/ui/textarea";
-	import { Button } from "$lib/components/ui/button";
+	import * as RadioGroup from "#lib/components/ui/radio-group/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
 	import type { PageData, ActionData } from './$types';
 
 	export let form: ActionData;

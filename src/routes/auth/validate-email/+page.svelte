@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
-	import { info, error } from "$lib/stores";
+	import { info, error } from "#lib/stores.js";
 	import { enhance } from "$app/forms";
 	import type { PageData } from "./$types";
 	import { page } from "$app/stores";
 	import type { ActionResult } from "@sveltejs/kit";
-	import { Button } from "$lib/components/ui/button";
+	import { Button } from "#lib/components/ui/button/index.js";
 
 	function getUserEmail(): string {
 		if (data.user) return data.user.email!;

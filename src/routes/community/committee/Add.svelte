@@ -1,15 +1,15 @@
 <!-- @format -->
 <script lang="ts">
 	import type { Writable } from "svelte/store";
-	import { error, warning } from "$lib/stores";
+	import { error, warning } from "#lib/stores.js";
 	import { enhance } from "$app/forms";
 	import Compressor from "compressorjs";
-	import * as Dialog from "$lib/components/ui/dialog";
+	import * as Dialog from "#lib/components/ui/dialog/index.js";
 	import type { ActionResult } from "@sveltejs/kit";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import * as Select from "$lib/components/ui/select";
-	import { Input } from "$lib/components/ui/input/index.js";
-	import { Button } from "$lib/components/ui/button";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
 
 	export let open: Writable<boolean>;
 	export let categories: string[];

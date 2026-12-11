@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import { goto } from "$app/navigation";
 	import type { PageData } from "./$types";
-	import EventCard from "$components/EventCard.svelte";
-	import IconButton from "$components/IconButton.svelte";
-	import { categories } from "$lib/evenementsUtils";
+	import EventCard from "#components/EventCard.svelte";
+	import IconButton from "#components/IconButton.svelte";
+	import { categories } from "#lib/evenementsUtils.js";
 	import { page } from "$app/stores";
 	export let data: PageData;
 </script>

@@ -1,18 +1,18 @@
 <!-- @format -->
 <script lang="ts">
-	import { error, warning, info } from "$lib/stores";
+	import { error, warning, info } from "#lib/stores.js";
 	import { page } from "$app/stores";
-	import { hasRolePermission, Role, Roles, UserPermission } from "$lib/userPermissions";
+	import { hasRolePermission, Role, Roles, UserPermission } from "#lib/userPermissions.js";
 	import { goto } from "$app/navigation";
-	import { error as messageError } from "$lib/stores";
-	import type { User } from "$gtypes";
+	import { error as messageError } from "#lib/stores.js";
+	import type { User } from "#gtypes";
 	import Edit from "./Edit.svelte";
 	import { writable } from "svelte/store";
-	import ImageB64 from "$components/ImageB64.svelte";
+	import ImageB64 from "#components/ImageB64.svelte";
 	import type { PageData } from "./$types";
-	import IconButton from "$components/IconButton.svelte";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import Button from "$components/ui/button/button.svelte";
+	import IconButton from "#components/IconButton.svelte";
+	import * as Dialog from "#lib/components/ui/dialog/index.js";
+	import Button from "#components/ui/button/button.svelte";
 
 
 	export let data: PageData;

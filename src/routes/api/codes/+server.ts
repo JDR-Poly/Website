@@ -1,11 +1,11 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { v4 as uuid } from "uuid";
-import { AlreadyMemberError, delete_code, extend_membership, send_membership_code, send_or_extend_membership } from "$lib/server/membership";
+import { AlreadyMemberError, delete_code, extend_membership, send_membership_code, send_or_extend_membership } from "#lib/server/membership.js";
 
 /**
  * Get all membership codes

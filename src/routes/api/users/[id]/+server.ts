@@ -1,9 +1,9 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import type { RequestHandler } from "./$types";
 import { error, json } from "@sveltejs/kit";
-import { hasRolePermission, Roles, UserPermission } from "$lib/userPermissions";
+import { hasRolePermission, Roles, UserPermission } from "#lib/userPermissions.js";
 
 export const GET = (async ({ params, locals }) => {
 	if (!locals.authenticated) throw error(401);

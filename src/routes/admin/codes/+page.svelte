@@ -1,18 +1,18 @@
 <!-- @format -->
 <script lang="ts">
 	import type { PageData } from "./$types";
-	import type { MembershipCode, Semesters } from "$gtypes";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import type { MembershipCode, Semesters } from "#gtypes";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import DataTable from "./data-table.svelte";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import * as Select from "$lib/components/ui/select";
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Label } from "$lib/components/ui/label";
-	import { error, info, warning } from "$lib/stores";
+	import * as Dialog from "#lib/components/ui/dialog/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { error, info, warning } from "#lib/stores.js";
 	import { invalidateAll } from "$app/navigation";
-	import { validateEmail } from "$lib/validate";
-	import { Period, periodFromYearSemesters } from "$lib/publicMemberPeriod";
+	import { validateEmail } from "#lib/validate.js";
+	import { Period, periodFromYearSemesters } from "#lib/publicMemberPeriod.js";
 
 	export let data: PageData;
 

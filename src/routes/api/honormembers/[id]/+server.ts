@@ -2,8 +2,8 @@
 
 import type { RequestHandler } from "./$types";
 import { error } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 
 /**
  * Delete a member of honor from the /docs/ page

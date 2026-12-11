@@ -4,7 +4,7 @@ import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { cubicOut } from "svelte/easing";
 import type { TransitionConfig } from "svelte/transition";
-import type { DateString } from "$gtypes";
+import type { DateString } from "#gtypes";
 import { Roles } from "./userPermissions";
 
 export function cn(...inputs: ClassValue[]) {

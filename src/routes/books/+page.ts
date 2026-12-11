@@ -1,6 +1,6 @@
 /** @format */
 import type { PageLoad } from "./$types";
-import type { Book } from "$gtypes";
+import type { Book } from "#gtypes";
 
 export const load = (async ({ fetch }) => {
 	return {

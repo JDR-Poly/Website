@@ -1,12 +1,12 @@
 <!-- @format -->
 <script lang="ts">
-	import type { User } from "$gtypes";
-	import { error } from "$lib/stores";
+	import type { User } from "#gtypes";
+	import { error } from "#lib/stores.js";
 	import { page } from "$app/stores";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "./$types";
 	import DataTable from "./data-table.svelte";
-	import { Button } from "$lib/components/ui/button";
+	import { Button } from "#lib/components/ui/button/index.js";
 
 	export let data: PageData;
 

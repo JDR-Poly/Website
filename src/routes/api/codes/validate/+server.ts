@@ -1,9 +1,9 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { AlreadyMemberError, InvalidMemberCodeError, MembershipError, validate_code } from "$lib/server/membership";
+import { AlreadyMemberError, InvalidMemberCodeError, MembershipError, validate_code } from "#lib/server/membership.js";
 
 /**
  * Validate membership code

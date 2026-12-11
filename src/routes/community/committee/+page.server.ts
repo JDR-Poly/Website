@@ -2,10 +2,10 @@
 
 import type { Actions } from "./$types";
 import { fail } from "@sveltejs/kit";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
-import { db } from "$lib/server/postgresClient";
-import { __envDir } from "$lib/utils";
-import { logger } from "$lib/server/logger";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
+import { db } from "#lib/server/postgresClient.js";
+import { __envDir } from "#lib/utils.js";
+import { logger } from "#lib/server/logger.js";
 
 export const actions = {
 	/**

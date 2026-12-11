@@ -1,10 +1,10 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { send_membership_code } from "$lib/server/membership";
+import { send_membership_code } from "#lib/server/membership.js";
 
 /**
  * Resend a membership code email

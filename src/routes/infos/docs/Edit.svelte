@@ -1,13 +1,13 @@
 <!-- @format -->
 <script lang="ts">
 	import type { Writable } from "svelte/store";
-	import { error } from "$lib/stores";
-	import type { HonorMember } from "$gtypes";
-	import * as Dialog from "$components/ui/dialog";
-	import { Button } from "$lib/components/ui/button";
-	import Label from "$components/ui/label/label.svelte"; 
-	import { Input } from "$lib/components/ui/input";
-	import { Textarea } from "$lib/components/ui/textarea/index.js";
+	import { error } from "#lib/stores.js";
+	import type { HonorMember } from "#gtypes";
+	import * as Dialog from "#components/ui/dialog/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import Label from "#components/ui/label/label.svelte"; 
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
 	import Icon from "@iconify/svelte";
 
 	export let honorMember: HonorMember;

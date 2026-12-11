@@ -1,16 +1,16 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import { fail, redirect } from "@sveltejs/kit";
 import { compare } from "bcrypt";
 import { v4 as uuid } from "uuid";
 import type { RequestEvent } from "./$types";
 import { hash } from "bcrypt";
-import { sendMail, sendMailValidationToken } from "$lib/server/mailClient";
+import { sendMail, sendMailValidationToken } from "#lib/server/mailClient.js";
 import { readFile } from "fs/promises";
-import { __envDir } from "$lib/utils";
+import { __envDir } from "#lib/utils.js";
 import type { PageServerLoad } from "./$types";
-import { validateToken } from "$lib/server/utilsServer";
+import { validateToken } from "#lib/server/utilsServer.js";
 
 export const load = (({ locals, url }) => {
 	if (locals.authenticated && locals.user?.is_email_validated) {

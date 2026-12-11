@@ -1,10 +1,10 @@
 <!-- @format -->
 <script lang="ts">
-	import { error, info, warning } from "$lib/stores";
+	import { error, info, warning } from "#lib/stores.js";
 	import { page } from "$app/stores";
-	import Label from "$components/ui/label/label.svelte"; 
-	import { Input } from "$lib/components/ui/input";
-	import Button from "$components/ui/button/button.svelte";
+	import Label from "#components/ui/label/label.svelte"; 
+	import { Input } from "#lib/components/ui/input/index.js";
+	import Button from "#components/ui/button/button.svelte";
 	import type { ActionData } from "./$types";
 
 	let memberCode = "";

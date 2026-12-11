@@ -11,11 +11,6 @@ const config = {
 
 	kit: {
 		adapter: adapter(),
-		alias: {
-			$components: "src/lib/components",
-			$gtypes: "src/types.ts",
-			$utils: "src/lib/utils",
-		},
 		/*csp: {
             directives: {
                 'script-src': ['self', 'https://challenges.cloudflare.com', 'https://ajax.cloudflare.com', 'ajax.cloudflare.com'],

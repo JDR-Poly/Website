@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
-	import { info, error } from "$lib/stores";
+	import { info, error } from "#lib/stores.js";
 	import { enhance, applyAction } from "$app/forms";
-	import { Input } from "$lib/components/ui/input";
-	import { Label } from "$lib/components/ui/label";
-	import { Button } from "$lib/components/ui/button";
-	import { Switch } from "$lib/components/ui/switch";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Switch } from "#lib/components/ui/switch/index.js";
 	import type { PageData } from "./$types";
 	import { invalidateAll } from "$app/navigation";
 

@@ -1,9 +1,9 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import type { PageServerLoad } from "./$types";
-import { AlreadyMemberError, InvalidMemberCodeError, MembershipError, validate_code } from "$lib/server/membership";
-import type { Id } from "$gtypes";
+import { AlreadyMemberError, InvalidMemberCodeError, MembershipError, validate_code } from "#lib/server/membership.js";
+import type { Id } from "#gtypes";
 
 /**
  * Tries to add the user as a member if there is a code sent to this mail waiting

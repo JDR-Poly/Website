@@ -1,18 +1,18 @@
 <!-- @format -->
 <script lang="ts">
-	import { error, info, warning } from "$lib/stores";
-	import { categories, returnJoinEventRoles } from "$lib/evenementsUtils";
+	import { error, info, warning } from "#lib/stores.js";
+	import { categories, returnJoinEventRoles } from "#lib/evenementsUtils.js";
 	import Compressor from "compressorjs";
-	import { getBase64, getTranslatedRoleName } from "$lib/utils";
+	import { getBase64, getTranslatedRoleName } from "#lib/utils.js";
 	import { page } from "$app/stores";
 	import { goto } from "$app/navigation";
-	import * as Select from "$lib/components/ui/select";
-	import Label from "$components/ui/label/label.svelte"; 
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Textarea } from "$lib/components/ui/textarea/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
+	import Label from "#components/ui/label/label.svelte"; 
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
 	import { DateInput } from 'date-picker-svelte';
-	import Checkbox from "$components/ui/checkbox/checkbox.svelte";
+	import Checkbox from "#components/ui/checkbox/checkbox.svelte";
 
 	let title = "";
 	let description = "";

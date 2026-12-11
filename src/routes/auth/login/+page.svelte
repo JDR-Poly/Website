@@ -1,13 +1,13 @@
 <!-- @format -->
 <script lang="ts">
 	import { applyAction, enhance } from "$app/forms";
-	import { warning, info, error } from "$lib/stores";
+	import { warning, info, error } from "#lib/stores.js";
 	import { goto, invalidateAll } from "$app/navigation";
-	import { Input } from "$lib/components/ui/input";
+	import { Input } from "#lib/components/ui/input/index.js";
 	import { Turnstile } from "svelte-turnstile";
 	import { page } from "$app/stores";
-	import { Button } from "$lib/components/ui/button";
-	import InfiniteProgress from "$components/InfiniteProgress.svelte";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import InfiniteProgress from "#components/InfiniteProgress.svelte";
 	import {
 		PUBLIC_TURNSTILE_KEY,
 	} from '$env/static/public';

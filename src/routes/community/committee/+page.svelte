@@ -2,11 +2,11 @@
 <script lang="ts">
 	import Category from "./Category.svelte";
 	import { writable, type Readable } from "svelte/store";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "./$types";
-	import IconButton from "$components/IconButton.svelte";
+	import IconButton from "#components/IconButton.svelte";
 	import { page } from "$app/stores";
-	import * as Accordion from "$lib/components/ui/accordion/index.js";
+	import * as Accordion from "#lib/components/ui/accordion/index.js";
 	import Add from './Add.svelte'
 
 	export let data: PageData;

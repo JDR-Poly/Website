@@ -1,15 +1,15 @@
 /** @format */
 
-import { sendMail } from "$lib/server/mailClient";
-import { updateMemberPeriod } from "$lib/server/memberPeriod";
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, Roles, UserPermission } from "$lib/userPermissions";
+import { sendMail } from "#lib/server/mailClient.js";
+import { updateMemberPeriod } from "#lib/server/memberPeriod.js";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, Roles, UserPermission } from "#lib/userPermissions.js";
 import type { Actions, PageServerLoad } from "./$types";
 import { v4 as uuid } from "uuid";
 import { error, fail, redirect } from "@sveltejs/kit";
 import { readFile } from "fs/promises";
-import { Period } from "$lib/publicMemberPeriod";
-import { __envDir } from "$lib/utils";
+import { Period } from "#lib/publicMemberPeriod.js";
+import { __envDir } from "#lib/utils.js";
 
 export const load = (async ({ locals }) => {
 	if (!locals.authenticated || !hasRolePermission(UserPermission.GRANT_ROLE_MEMBER, locals.user?.role)) {

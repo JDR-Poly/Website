@@ -1,5 +1,5 @@
-import type { Id, Semesters } from "$gtypes";
-import { __envDir } from "$utils";
+import type { Id, Semesters } from "#gtypes";
+import { __envDir } from "#utils";
 import { sendMail } from "./mailClient";
 import { db } from "./postgresClient";
 import { readFile } from "fs";

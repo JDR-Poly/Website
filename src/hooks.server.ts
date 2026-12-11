@@ -1,12 +1,12 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import { error as throwError, type Handle, type HandleServerError } from "@sveltejs/kit";
-import { Roles } from "$lib/userPermissions";
-import type { User } from "$gtypes";
-import { logger } from "$lib/server/logger";
-import { preload_settings } from "$lib/server/settings";
-import { preloadGSheet } from "$lib/server/gsheetClient";
+import { Roles } from "#lib/userPermissions.js";
+import type { User } from "#gtypes";
+import { logger } from "#lib/server/logger.js";
+import { preload_settings } from "#lib/server/settings.js";
+import { preloadGSheet } from "#lib/server/gsheetClient.js";
 
 //Handle is fired before each request, it handles authentification already connected clients.
 export const handle: Handle = async function ({ event, resolve }) {

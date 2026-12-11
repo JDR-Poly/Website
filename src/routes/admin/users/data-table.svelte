@@ -6,18 +6,18 @@
     the current page.
 -->
 <script lang="ts">
-	import type { User } from "$gtypes";
+	import type { User } from "#gtypes";
 	import {
 		createColumnHelper,
 		createTable,
 		FlexRender,
 		tableFeatures,
 	} from "@tanstack/svelte-table";
-	import * as Table from "$lib/components/ui/table";
-	import { Button } from "$lib/components/ui/button";
+	import * as Table from "#lib/components/ui/table/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
 	import { ArrowUpDown } from "@lucide/svelte";
-	import { getTranslatedRoleName } from "$utils";
-	import { withDependencies } from "$lib/tableState";
+	import { getTranslatedRoleName } from "#utils";
+	import { withDependencies } from "#lib/tableState.js";
 
 	export let users: User[];
 	export let pageSize: number;

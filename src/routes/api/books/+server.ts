@@ -2,9 +2,9 @@
 
 import type { RequestHandler } from "./$types";
 import { error, json } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
-import type { Book } from "$gtypes";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
+import type { Book } from "#gtypes";
 
 /**
  * Get all the books

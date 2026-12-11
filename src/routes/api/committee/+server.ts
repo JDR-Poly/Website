@@ -1,11 +1,11 @@
 /** @format */
 
 import { error } from "@sveltejs/kit";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import type { RequestHandler } from "./$types";
-import { db } from "$lib/server/postgresClient";
-import type { Committee } from "$gtypes";
-import { __envDir } from "$lib/utils";
+import { db } from "#lib/server/postgresClient.js";
+import type { Committee } from "#gtypes";
+import { __envDir } from "#lib/utils.js";
 
 /**
  * Update one or a list of committees

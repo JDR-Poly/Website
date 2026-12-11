@@ -1,23 +1,23 @@
 <!-- @format -->
 <script lang="ts">
 	import type { Writable } from "svelte/store";
-	import { categories, returnJoinEventRoles } from "$lib/evenementsUtils";
+	import { categories, returnJoinEventRoles } from "#lib/evenementsUtils.js";
 	import {
 		getBase64,
 		getTranslatedRoleName,
-	} from "$lib/utils";
+	} from "#lib/utils.js";
 	import Compressor from "compressorjs";
-	import { error, warning } from "$lib/stores";
-	import type { Event } from "$gtypes";
-	import * as Select from "$lib/components/ui/select";
-	import * as Dialog from "$components/ui/dialog";
-	import Label from "$components/ui/label/label.svelte"; 
+	import { error, warning } from "#lib/stores.js";
+	import type { Event } from "#gtypes";
+	import * as Select from "#lib/components/ui/select/index.js";
+	import * as Dialog from "#components/ui/dialog/index.js";
+	import Label from "#components/ui/label/label.svelte"; 
 	import type { Selected } from "bits-ui";
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Textarea } from "$lib/components/ui/textarea/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
 	import { DateInput } from 'date-picker-svelte';
-	import Checkbox from "$components/ui/checkbox/checkbox.svelte";
+	import Checkbox from "#components/ui/checkbox/checkbox.svelte";
 
 	export let event: Event;
 

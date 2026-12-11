@@ -1,12 +1,12 @@
 <!-- @format -->
 <script lang="ts">
 	import type { Writable } from "svelte/store";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import { error } from "$lib/stores";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import { Input } from "$lib/components/ui/input/index.js";
-	import { Button } from "$lib/components/ui/button";
-	import * as Select from "$lib/components/ui/select";
+	import * as Dialog from "#lib/components/ui/dialog/index.js";
+	import { error } from "#lib/stores.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
 	import Icon from "@iconify/svelte";
 
 	export let open: Writable<boolean>;

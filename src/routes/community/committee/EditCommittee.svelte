@@ -1,9 +1,9 @@
 <script lang="ts">
     import { writable, type Writable } from "svelte/store";
-    import * as Dialog from "$lib/components/ui/dialog";
-    import { Input } from "$lib/components/ui/input/index.js";
-    import { Button } from "$lib/components/ui/button";
-    import type { Committee } from "$gtypes"; // Ensure you have this type
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
+    import { Input } from "#lib/components/ui/input/index.js";
+    import { Button } from "#lib/components/ui/button/index.js";
+    import type { Committee } from "#gtypes"; // Ensure you have this type
 
     export let openEditDialog: Writable<boolean>;
     export let committeeToEdit: Writable<Committee | null>;

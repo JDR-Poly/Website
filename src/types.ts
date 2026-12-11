@@ -1,6 +1,6 @@
 /** @format */
 
-import type { Role } from "$lib/userPermissions";
+import type { Role } from "#lib/userPermissions.js";
 
 /**
  * An event is a schelduled soiree

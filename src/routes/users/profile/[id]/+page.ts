@@ -1,6 +1,6 @@
 /** @format */
 
-import type { User } from "$gtypes";
+import type { User } from "#gtypes";
 import { error, redirect } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
 

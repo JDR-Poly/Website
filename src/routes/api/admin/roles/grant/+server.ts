@@ -1,13 +1,13 @@
 /** @format */
 
 import { error, json } from "@sveltejs/kit";
-import { hasRolePermission, Role, Roles, UserPermission } from "$lib/userPermissions";
-import { getUserRole } from "$lib/server/backendPermissions";
+import { hasRolePermission, Role, Roles, UserPermission } from "#lib/userPermissions.js";
+import { getUserRole } from "#lib/server/backendPermissions.js";
 import type { RequestHandler } from "./$types";
-import { db } from "$lib/server/postgresClient";
-import { Period } from "$lib/publicMemberPeriod";
-import { updateMemberPeriod } from "$lib/server/memberPeriod";
-import { extend_membership } from "$lib/server/membership";
+import { db } from "#lib/server/postgresClient.js";
+import { Period } from "#lib/publicMemberPeriod.js";
+import { updateMemberPeriod } from "#lib/server/memberPeriod.js";
+import { extend_membership } from "#lib/server/membership.js";
 
 /**
  * See all the roles that the user can grant
