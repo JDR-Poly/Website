@@ -13,7 +13,6 @@
 		dateStyle: "long",
 		timeZone: "Europe/Paris",
 	});
-
 </script>
 
 <svelte:head>

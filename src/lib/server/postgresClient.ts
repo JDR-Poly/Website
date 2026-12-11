@@ -1,13 +1,7 @@
 /** @format */
 
 import pgPromise from "pg-promise";
-import {
-	DB_IP,
-	DB_NAME,
-	DB_PASSWORD,
-	DB_PORT,
-	DB_USER,
-} from "$app/env/private";
+import { DB_IP, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER } from "$app/env/private";
 import { schedule } from "node-cron";
 import { logger } from "./logger";
 import { building } from "$app/env";

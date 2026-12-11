@@ -17,37 +17,34 @@
 	let isImageProcessing = false;
 	let category = categories[0] ?? "";
 
-
 	function submit(event: Event) {
-    event.preventDefault(); // Prevent default browser form submission
-    console.log("Submit function called!");
+		event.preventDefault(); // Prevent default browser form submission
+		console.log("Submit function called!");
 
-    const form = document.getElementById("addFormButton") as HTMLFormElement;
-    console.log("Form found:", form);
+		const form = document.getElementById("addFormButton") as HTMLFormElement;
+		console.log("Form found:", form);
 
-    if (!form) {
-        console.error("Form not found!");
-        return;
-    }
+		if (!form) {
+			console.error("Form not found!");
+			return;
+		}
 
-    const formData = new FormData(form);
-    console.log("Form Data:", [...formData.entries()]); // Log all form fields
+		const formData = new FormData(form);
+		console.log("Form Data:", [...formData.entries()]); // Log all form fields
 
-    if (!isImageProcessing) {
-        console.log("Submitting form...");
-        form.submit();  // Ensure it's only submitted once
-        $open = false;
-    } else {
-        console.warn("Image is still processing!");
-        $warning = "Image has not finished being compressed.";
-    }
-}
-
-
+		if (!isImageProcessing) {
+			console.log("Submitting form...");
+			form.submit(); // Ensure it's only submitted once
+			$open = false;
+		} else {
+			console.warn("Image is still processing!");
+			$warning = "Image has not finished being compressed.";
+		}
+	}
 
 	function postData(data: { formData: FormData }) {
 		console.log(data);
-		
+
 		return async (res: { result: ActionResult }) => {
 			if (res.result.type == "success") {
 				//location.reload();
@@ -91,9 +88,20 @@
 	}
 </script>
 
-<Dialog.Root open={$open} onOpenChange={(openBoolean) => {if(!openBoolean && $open != false) ($open = false)}}>
+<Dialog.Root
+	open={$open}
+	onOpenChange={(openBoolean) => {
+		if (!openBoolean && $open != false) $open = false;
+	}}
+>
 	<Dialog.Content>
-		<form method="POST" action="?/addCommittee" use:enhance={postData} id="addFormButton" enctype="multipart/form-data">
+		<form
+			method="POST"
+			action="?/addCommittee"
+			use:enhance={postData}
+			id="addFormButton"
+			enctype="multipart/form-data"
+		>
 			<Dialog.Header>
 				<Dialog.Title>Ajouter un comité</Dialog.Title>
 				<Dialog.Description>Ajoute une personne dans le comité d'une année.</Dialog.Description>
@@ -126,21 +134,17 @@
 				</div>
 				<div class="grid grid-cols-4 items-center gap-4">
 					<Label for="photo" class="text-right">Photo</Label>
-					<Input
-						id="photo"
-						class="col-span-3"
-						type="file"
-						name="image"
-						onchange={onFileChange}
-					/>
+					<Input id="photo" class="col-span-3" type="file" name="image" onchange={onFileChange} />
 				</div>
 			</div>
 			<Dialog.Footer>
 				<Button
 					onclick={() => {
 						$open = false;
-					}}>Annuler</Button
+					}}
 				>
+					Annuler
+				</Button>
 				<Button type="submit" onclick={submit}>Ajouter</Button>
 			</Dialog.Footer>
 		</form>

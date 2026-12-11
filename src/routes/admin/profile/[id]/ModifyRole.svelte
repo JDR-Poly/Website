@@ -21,16 +21,12 @@
 	console.log(member_stop);
 	console.log(is_first_year_half);
 	const year = member_stop.getFullYear() + (is_first_year_half ? -1 : 0);
-	const options = is_first_year_half ? [
-		"1 semestre"
-	] : [
-		"1 semestre", "2 semestres"
-	];
+	const options = is_first_year_half ? ["1 semestre"] : ["1 semestre", "2 semestres"];
 
 	let periodsNumber = "1";
 
 	let semesters: Semesters;
-	$: semesters = is_first_year_half ? 'spring' : (periodsNumber === "2" ? 'all' : 'autumn');
+	$: semesters = is_first_year_half ? "spring" : periodsNumber === "2" ? "all" : "autumn";
 	$: period_dates = periodFromYearSemesters(year, semesters).combineWith(userPeriod);
 
 	let roleList: Role[] = [];
@@ -87,20 +83,16 @@
 	{/if}
 	<br />
 	Ajouter :
-	<RadioGroup.RadioGroup 
-		bind:value={periodsNumber}
-		name="periodsNumber"
-	>
+	<RadioGroup.RadioGroup bind:value={periodsNumber} name="periodsNumber">
 		{#each options as option, i}
 			<div class="flex items-center space-x-2">
-				<RadioGroup.Item value={(i+1).toString()} id={option}/>
+				<RadioGroup.Item value={(i + 1).toString()} id={option} />
 				<Label for={option}>{option}</Label>
 			</div>
 		{/each}
 	</RadioGroup.RadioGroup>
-	
 {/if}
 
 <br />
-	
+
 <Button variant="outline" disabled={!roleName} onclick={() => submitChange()}>Changer</Button>

@@ -68,11 +68,7 @@ export const PATCH = (async ({ request, locals, url }) => {
 			// Update period of user
 			let member_start, member_stop;
 			if (body.semesters) {
-				const res = await extend_membership(
-					user.id, user.email,
-					body.semesters,
-					body.year
-				);
+				const res = await extend_membership(user.id, user.email, body.semesters, body.year);
 				member_start = res.member_start;
 				member_stop = res.member_stop;
 			}
@@ -97,7 +93,7 @@ export const PATCH = (async ({ request, locals, url }) => {
 			});
 		})
 		.catch((err) => {
-			if (err.constraint && err.constraint === 'membership_pkey')
+			if (err.constraint && err.constraint === "membership_pkey")
 				throw error(400, "invalid overlapping member period");
 			throw error(500, err.message);
 		});

@@ -5,7 +5,13 @@ import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { v4 as uuid } from "uuid";
-import { AlreadyMemberError, delete_code, extend_membership, send_membership_code, send_or_extend_membership } from "#lib/server/membership.js";
+import {
+	AlreadyMemberError,
+	delete_code,
+	extend_membership,
+	send_membership_code,
+	send_or_extend_membership,
+} from "#lib/server/membership.js";
 
 /**
  * Get all membership codes
@@ -16,7 +22,9 @@ export const GET = (async ({ locals }) => {
 	if (!hasRolePermission(UserPermission.ADMIN_PANEL, locals.user?.role)) throw error(403);
 
 	return db
-		.any(`SELECT id, email, period AS semesters, year, email_sent FROM membership_code ORDER BY email_sent DESC;`)
+		.any(
+			`SELECT id, email, period AS semesters, year, email_sent FROM membership_code ORDER BY email_sent DESC;`,
+		)
 		.then((result) => {
 			return json(result);
 		})
@@ -47,14 +55,10 @@ export const POST = (async ({ request, locals }) => {
 	}
 	data.year = Number(data.year);
 
-	return await send_or_extend_membership(
-		data.email, data.semesters, data.year
-	)
+	return await send_or_extend_membership(data.email, data.semesters, data.year)
 		.then((res) => {
-			if ('period' in res)
-				return json(res.period, {status: 200});
-			else
-				return json(res.code, {status: 201});
+			if ("period" in res) return json(res.period, { status: 200 });
+			else return json(res.code, { status: 201 });
 		})
 		.catch((err) => {
 			switch (err.constructor) {

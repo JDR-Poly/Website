@@ -6,10 +6,10 @@
 	import { Label } from "#lib/components/ui/label/index.js";
 	import { Textarea } from "#lib/components/ui/textarea/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
-	import type { PageData, ActionData } from './$types';
+	import type { PageData, ActionData } from "./$types";
 
 	export let form: ActionData;
-	
+
 	let waitingForResult = false;
 	let errorMails: undefined | string[];
 	let periodsNumber = "1";
@@ -21,20 +21,23 @@
 
 <main>
 	<h2>Envoyer des codes membres</h2>
-	<div class="bg-orange-100 border-l-4 border-orange-500 text-orange-700 p-4" role="alert">
+	<div class="border-l-4 border-orange-500 bg-orange-100 p-4 text-orange-700" role="alert">
 		<p class="font-bold">Attention!</p>
-		<p>Du aux modifications du système de membres (DB), ce form n'est plus garanti de fonctionner correctement.</p>
+		<p>
+			Du aux modifications du système de membres (DB), ce form n'est plus garanti de fonctionner
+			correctement.
+		</p>
 	</div>
 	<form
 		method="POST"
 		use:enhance={() => {
 			waitingForResult = true;
 
-			return async ({ result, update }) => {				
+			return async ({ result, update }) => {
 				waitingForResult = false;
 				if (result.type == "success") {
 					errorMails = form?.errorMails;
-										
+
 					if (errorMails == null || errorMails.length > 0) {
 						update();
 					}
@@ -44,7 +47,7 @@
 				await applyAction(result);
 			};
 		}}
-	>	
+	>
 		<RadioGroup.RadioGroup bind:value={periodsNumber} name="periodsNumber">
 			<div class="flex items-center space-x-2">
 				<RadioGroup.Item value="1" id="option-1" />

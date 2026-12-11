@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { error, info, warning } from "#lib/stores.js";
 	import { page } from "$app/state";
-	import Label from "#components/ui/label/label.svelte"; 
+	import Label from "#components/ui/label/label.svelte";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import Button from "#components/ui/button/button.svelte";
 	import type { ActionData } from "./$types";
@@ -34,14 +34,11 @@
 
 <main>
 	<h2>Valider un semestre de membre</h2>
-	<form
-		method="POST"
-		class="flex"
-	>
+	<form method="POST" class="flex">
 		<div class="flex w-full max-w-sm flex-col gap-1.5">
 			<Label for="title">Code membre</Label>
 			<div class="flex">
-				<Input type="text" id="title" bind:value={memberCode} name="validation_token"/>
+				<Input type="text" id="title" bind:value={memberCode} name="validation_token" />
 				<Button type="submit">valider</Button>
 			</div>
 		</div>

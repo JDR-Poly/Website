@@ -7,13 +7,13 @@
 	import IconButton from "#components/IconButton.svelte";
 	import { page } from "$app/state";
 	import * as Accordion from "#lib/components/ui/accordion/index.js";
-	import Add from './Add.svelte'
+	import Add from "./Add.svelte";
 
 	export let data: PageData;
 
 	const openAddDialog = writable(false);
 
-	let openAccordions = writable([data.categories[0]])
+	let openAccordions = writable([data.categories[0]]);
 </script>
 
 <svelte:head>
@@ -33,7 +33,7 @@
 	<h2>Comité :</h2>
 	<Accordion.Root type="multiple" class="w-full" value={$openAccordions}>
 		{#each data.categories as category}
-			<Category {category} {openAccordions} {data}/>
+			<Category {category} {openAccordions} {data} />
 		{/each}
 	</Accordion.Root>
 </main>

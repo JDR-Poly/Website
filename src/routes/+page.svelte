@@ -27,16 +27,15 @@
 	async function validate_code(code: string) {
 		await fetch("/api/codes/validate", {
 			method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({
-					code
-				}),
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({
+				code,
+			}),
 		})
 			.then((res) => {
-				if (res.ok)
-					$info = "Code membre validé !";
+				if (res.ok) $info = "Code membre validé !";
 				else {
 					switch (res.status) {
 						case 404:
@@ -48,12 +47,12 @@
 						default:
 							$error = "Erreur validation, veuillez valider code à la main";
 							break;
-					};
+					}
 				}
 			})
 			.catch(() => {
 				$error = "Erreur validation de code";
-			})
+			});
 	}
 
 	onMount(() => {
@@ -64,7 +63,7 @@
 			url.searchParams.delete("code");
 			goto(url, { shallow: true, replace: true, state: {} });
 		}
-	})
+	});
 </script>
 
 <svelte:head>
@@ -207,9 +206,14 @@
 	}
 
 	#main {
-		background-image: url("/images/main/dark-tl.svg"), url("/images/main/dark-tr.svg"),
-			url("/images/main/dark-bl.svg"), url("/images/main/dark-br.svg");
-		background-position: top left, top right, bottom left, bottom right;
+		background-image:
+			url("/images/main/dark-tl.svg"), url("/images/main/dark-tr.svg"), url("/images/main/dark-bl.svg"),
+			url("/images/main/dark-br.svg");
+		background-position:
+			top left,
+			top right,
+			bottom left,
+			bottom right;
 		background-repeat: no-repeat;
 		background-size: 25em;
 		padding: 7em 0 0 0;

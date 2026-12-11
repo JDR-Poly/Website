@@ -29,7 +29,12 @@
 	}
 </script>
 
-<Dialog.Root open={$open} onOpenChange={(value) => { if (!value) $open = false; }}>
+<Dialog.Root
+	open={$open}
+	onOpenChange={(value) => {
+		if (!value) $open = false;
+	}}
+>
 	<Dialog.Content>
 		<Dialog.Header>
 			<Dialog.Title>Editer un livre</Dialog.Title>
@@ -65,8 +70,10 @@
 			<Button
 				onclick={() => {
 					$open = false;
-				}}>Annuler</Button
+				}}
 			>
+				Annuler
+			</Button>
 			<Button onclick={() => editBook(book)}>Modifier</Button>
 		</Dialog.Footer>
 	</Dialog.Content>

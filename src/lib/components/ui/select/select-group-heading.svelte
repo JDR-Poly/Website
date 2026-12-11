@@ -1,3 +1,4 @@
+<!-- @format -->
 <script lang="ts">
 	import { Select as SelectPrimitive } from "bits-ui";
 	import { cn } from "#lib/utils.js";
@@ -14,7 +15,7 @@
 <SelectPrimitive.GroupHeading
 	bind:ref
 	data-slot="select-group-heading"
-	class={cn("text-muted-foreground px-1.5 py-1 text-xs", className)}
+	class={cn("px-1.5 py-1 text-xs text-muted-foreground", className)}
 	{...restProps}
 >
 	{@render children?.()}

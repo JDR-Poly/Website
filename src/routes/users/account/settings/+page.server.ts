@@ -5,10 +5,7 @@ import type { Actions } from "./$types";
 import { compare, hash } from "bcrypt";
 import { fail, redirect } from "@sveltejs/kit";
 import { sendMailValidationToken } from "#lib/server/mailClient.js";
-import {
-	PUBLIC_DISCORD_CLIENT_ID,
-	PUBLIC_DISCORD_REDIRECT_URI,
-} from "$app/env/public";
+import { PUBLIC_DISCORD_CLIENT_ID, PUBLIC_DISCORD_REDIRECT_URI } from "$app/env/public";
 import { v4 as uuid } from "uuid";
 
 export const actions = {
@@ -125,10 +122,12 @@ export const actions = {
 
 		try {
 			return await db
-			.none(`UPDATE users SET discord_id = NULL, discord_username = NULL WHERE id=$1;`, [locals.user?.id])
-			.then(() => {
-				return { sucess: true };
-			});
+				.none(`UPDATE users SET discord_id = NULL, discord_username = NULL WHERE id=$1;`, [
+					locals.user?.id,
+				])
+				.then(() => {
+					return { sucess: true };
+				});
 		} catch (err: any) {
 			return fail(500, { message: err.message });
 		}

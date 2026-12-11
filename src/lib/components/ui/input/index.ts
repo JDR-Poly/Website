@@ -1,3 +1,5 @@
+/** @format */
+
 import Root from "./input.svelte";
 
 export {

@@ -34,7 +34,7 @@
 	//Post parameters
 	const year = now.getFullYear() + (is_first_year_half ? -1 : 0);
 	let semesters: Semesters;
-	$: semesters = show_1_period ? 'spring' : (selectedPeriod === "2" ? 'all' : 'autumn');
+	$: semesters = show_1_period ? "spring" : selectedPeriod === "2" ? "all" : "autumn";
 	$: period_dates = periodFromYearSemesters(year, semesters);
 
 	const dateFormater = new Intl.DateTimeFormat("fr-FR", {
@@ -42,12 +42,12 @@
 		timeZone: "Europe/Paris",
 	});
 
-	const periodOptions = show_1_period ? [
-		{ value: "1", label: "1 Semestre" }
-	] : [
-		{ value: "1", label: "1 Semestre" },
-		{ value: "2", label: "2 Semestres" },
-	];
+	const periodOptions = show_1_period
+		? [{ value: "1", label: "1 Semestre" }]
+		: [
+				{ value: "1", label: "1 Semestre" },
+				{ value: "2", label: "2 Semestres" },
+			];
 
 	function openCreateModal() {
 		// Reset form
@@ -89,10 +89,8 @@
 				dialogOpen = false;
 				// Reload the page to show the new code
 				refreshAll();
-				if (response.status === 201)
-					$info = "Code envoyé avec succès!";
-				else
-					$info = "Statut membre octroyé directement!";
+				if (response.status === 201) $info = "Code envoyé avec succès!";
+				else $info = "Statut membre octroyé directement!";
 			}
 		} catch (err) {
 			$error = "Erreur lors de la création du code";
@@ -113,9 +111,7 @@
 			<DataTable {codes}>
 				<div slot="actions">
 					{#if hasRolePermission(UserPermission.GRANT_ROLE_MEMBER, data.user?.role)}
-						<Button onclick={openCreateModal}>
-							Envoyez un code membre
-						</Button>
+						<Button onclick={openCreateModal}>Envoyez un code membre</Button>
 					{/if}
 				</div>
 			</DataTable>
@@ -153,22 +149,22 @@
 						</Select.Trigger>
 						<Select.Content>
 							{#each periodOptions as option}
-							<Select.Item value={option.value} label={option.label}>
-								{option.label}
-							</Select.Item>
+								<Select.Item value={option.value} label={option.label}>
+									{option.label}
+								</Select.Item>
 							{/each}
 						</Select.Content>
 					</Select.Root>
 				</div>
 			</div>
 			<div class="flex items-center justify-end space-x-4 py-4">
-				<Label class="text-right">{dateFormater.format(period_dates.start)} - {dateFormater.format(period_dates.stop)}</Label>
+				<Label class="text-right">
+					{dateFormater.format(period_dates.start)} - {dateFormater.format(period_dates.stop)}
+				</Label>
 			</div>
 		</div>
 		<Dialog.Footer>
-			<Button variant="outline" onclick={() => (dialogOpen = false)}>
-				Annuler
-			</Button>
+			<Button variant="outline" onclick={() => (dialogOpen = false)}>Annuler</Button>
 			<Button onclick={handleCreateCode} disabled={isSubmitting}>
 				{isSubmitting ? "Création..." : "Créer"}
 			</Button>

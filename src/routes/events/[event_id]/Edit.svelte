@@ -2,37 +2,36 @@
 <script lang="ts">
 	import type { Writable } from "svelte/store";
 	import { categories, returnJoinEventRoles } from "#lib/evenementsUtils.js";
-	import {
-		getBase64,
-		getTranslatedRoleName,
-	} from "#lib/utils.js";
+	import { getBase64, getTranslatedRoleName } from "#lib/utils.js";
 	import Compressor from "compressorjs";
 	import { error, warning } from "#lib/stores.js";
 	import type { Event } from "#gtypes";
 	import * as Select from "#lib/components/ui/select/index.js";
 	import * as Dialog from "#components/ui/dialog/index.js";
-	import Label from "#components/ui/label/label.svelte"; 
+	import Label from "#components/ui/label/label.svelte";
 	import type { Selected } from "bits-ui";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import { Textarea } from "#lib/components/ui/textarea/index.js";
-	import { DateInput } from 'date-picker-svelte';
+	import { DateInput } from "date-picker-svelte";
 	import Checkbox from "#components/ui/checkbox/checkbox.svelte";
 
 	export let event: Event;
 
-	const selectOption: Selected<string>[] = categories.map((v) => {return {value: v, label: v}})
+	const selectOption: Selected<string>[] = categories.map((v) => {
+		return { value: v, label: v };
+	});
 	export let open: Writable<boolean>;
 
 	let image: File | Blob | undefined;
 	let isImageProcessing = false;
 
 	async function handleImageChange(value: globalThis.Event) {
-		const images = (value.target as HTMLInputElement).files
+		const images = (value.target as HTMLInputElement).files;
 		if (images && images[0]) {
 			if (images[0].size > 4e6) {
 				$warning = "Image max 4MB";
-				(value.target as HTMLInputElement).value = ""
+				(value.target as HTMLInputElement).value = "";
 				image = undefined;
 			} else {
 				isImageProcessing = true;
@@ -49,8 +48,8 @@
 						isImageProcessing = false;
 					},
 					error(err) {
-						(value.target as HTMLInputElement).value = ""
-						$error = "An error occured, see console"
+						(value.target as HTMLInputElement).value = "";
+						$error = "An error occured, see console";
 						console.error(err.message);
 					},
 				});
@@ -62,7 +61,7 @@
 		if (isImageProcessing) {
 			$warning = "L'image est en cours de traitement. Attendez 5 secondes et recommencez.";
 			return;
-		}		
+		}
 
 		fetch(`/api/events/${event.id}`, {
 			method: "PATCH",
@@ -102,8 +101,8 @@
 	/**
 	 * Internal dates are here because dates of the Event object are of type string
 	 * instead of a type Date.
-	 **/ 
-	let internal_date: Date = new Date(Date.parse(event.date))
+	 **/
+	let internal_date: Date = new Date(Date.parse(event.date));
 	$: if (internal_date) event.date = internal_date.toISOString();
 
 	let internal_inscription_start: Date | null = event.inscription_start
@@ -122,23 +121,27 @@
 </script>
 
 {#if event != undefined}
-	<Dialog.Root 
+	<Dialog.Root
 		open={$open}
-		onOpenChange={(newOpen) => {if(!newOpen && $open) {$open = false}}} 
-	> 
-	<!-- onOpenChange is here only because clicking on the 'x' button to close the dialog doesn't update the
+		onOpenChange={(newOpen) => {
+			if (!newOpen && $open) {
+				$open = false;
+			}
+		}}
+	>
+		<!-- onOpenChange is here only because clicking on the 'x' button to close the dialog doesn't update the
 		store $open 
 	-->
-		<Dialog.Content class="!max-w-4xl h-[95%]">
+		<Dialog.Content class="h-[95%] !max-w-4xl">
 			<Dialog.Header>
 				<Dialog.Title>Editer l'événement</Dialog.Title>
 			</Dialog.Header>
-			<div id="scroll-component" class="overflow-y-scroll overflow-x-clip">
-				<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
+			<div id="scroll-component" class="overflow-x-clip overflow-y-scroll">
+				<div class="dialog-input-elem flex w-full max-w-sm flex-col gap-1.5">
 					<Label for="category">Catégorie</Label>
 					<Select.Root type="single" bind:value={event.category}>
-						<Select.Trigger class="w-[180px] dialog-input-elem" id="category">
-						{event.category || "Catégorie"}
+						<Select.Trigger class="dialog-input-elem w-[180px]" id="category">
+							{event.category || "Catégorie"}
 						</Select.Trigger>
 						<Select.Content>
 							{#each selectOption as selectCategory}
@@ -147,41 +150,50 @@
 						</Select.Content>
 					</Select.Root>
 				</div>
-				<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
+				<div class="dialog-input-elem flex w-full max-w-sm flex-col gap-1.5">
 					<Label for="title">Titre</Label>
 					<Input type="text" id="title" bind:value={event.title} />
 				</div>
 
-				<div class="grid w-11/12 gap-1.5 dialog-input-elem">
+				<div class="dialog-input-elem grid w-11/12 gap-1.5">
 					<Label for="description">Description</Label>
-					<Textarea id="description" bind:value={event.description} class="min-h-64"/>
+					<Textarea id="description" bind:value={event.description} class="min-h-64" />
 				</div>
 
-				<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
+				<div class="dialog-input-elem flex w-full max-w-sm flex-col gap-1.5">
 					<Label for="date">Date</Label>
-					<DateInput bind:value={internal_date} min={new Date(Date.now())} timePrecision="minute" id="date" closeOnSelection/>
+					<DateInput
+						bind:value={internal_date}
+						min={new Date(Date.now())}
+						timePrecision="minute"
+						id="date"
+						closeOnSelection
+					/>
 				</div>
 
-				<div class="grid w-full max-w-sm items-center gap-1.5 dialog-input-elem">
+				<div class="dialog-input-elem grid w-full max-w-sm items-center gap-1.5">
 					<Label for="image">Image</Label>
-					<Input id="image" type="file" onchange={handleImageChange}/>
-				</div>
-				
-				<div class="flex items-center space-x-2 dialog-input-elem">
-					<Checkbox id="inscription-checkbox" bind:checked={event.inscription} />
-					<Label for="inscription-checkbox"
-					class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-					>Inscription</Label>
+					<Input id="image" type="file" onchange={handleImageChange} />
 				</div>
 
-				{#if event.inscription} 
-					<div class="grid w-full gap-1.5 dialog-input-elem">
+				<div class="dialog-input-elem flex items-center space-x-2">
+					<Checkbox id="inscription-checkbox" bind:checked={event.inscription} />
+					<Label
+						for="inscription-checkbox"
+						class="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+					>
+						Inscription
+					</Label>
+				</div>
+
+				{#if event.inscription}
+					<div class="dialog-input-elem grid w-full gap-1.5">
 						<Label for="inscription-group">Rôle d'inscription</Label>
 						<Select.Root type="single" bind:value={event.inscription_group}>
 							<Select.Trigger class="w-[180px]" id="inscription-group">
-							{event.inscription_group
-								? getTranslatedRoleName(event.inscription_group)
-								: "Rôle d'inscription"}
+								{event.inscription_group
+									? getTranslatedRoleName(event.inscription_group)
+									: "Rôle d'inscription"}
 							</Select.Trigger>
 							<Select.Content>
 								{#each returnJoinEventRoles() as role}
@@ -189,41 +201,55 @@
 								{/each}
 							</Select.Content>
 						</Select.Root>
-					</div>	
-
-					<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
-						<Label for="inscription_start">Début d'inscription</Label>
-						<DateInput bind:value={internal_inscription_start} timePrecision="minute" id="inscription_start" closeOnSelection/>
 					</div>
 
-					<div class="flex items-center space-x-2 dialog-input-elem">
-						<Checkbox id="inscription-limit-checkbox" 
-							bind:checked={hasInscriptionLimit} 
+					<div class="dialog-input-elem flex w-full max-w-sm flex-col gap-1.5">
+						<Label for="inscription_start">Début d'inscription</Label>
+						<DateInput
+							bind:value={internal_inscription_start}
+							timePrecision="minute"
+							id="inscription_start"
+							closeOnSelection
+						/>
+					</div>
+
+					<div class="dialog-input-elem flex items-center space-x-2">
+						<Checkbox
+							id="inscription-limit-checkbox"
+							bind:checked={hasInscriptionLimit}
 							onclick={() => {
-								const newValue = !hasInscriptionLimit
-								
+								const newValue = !hasInscriptionLimit;
+
 								if (newValue && !event.inscription_limit) {
 									event.inscription_limit = 16;
-								} else if (!newValue) {									
+								} else if (!newValue) {
 									event.inscription_limit = undefined;
 								}
 							}}
 						/>
-						<Label for="inscription-limit-checkbox"
-						class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-						>Limite d'inscriptions</Label>
+						<Label
+							for="inscription-limit-checkbox"
+							class="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+						>
+							Limite d'inscriptions
+						</Label>
 					</div>
 
 					{#if hasInscriptionLimit}
-						<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
+						<div class="dialog-input-elem flex w-full max-w-sm flex-col gap-1.5">
 							<Label for="inscription-limit">Nombre d'inscription</Label>
-							<Input type="number" id="inscription-limit" bind:value={event.inscription_limit} />
+							<Input
+								type="number"
+								id="inscription-limit"
+								bind:value={event.inscription_limit}
+							/>
 						</div>
 					{/if}
 
-					<div class="flex items-center space-x-2 dialog-input-elem">
-						<Checkbox id="inscription-stop-checkbox" 
-							bind:checked={hasInscriptionStop} 
+					<div class="dialog-input-elem flex items-center space-x-2">
+						<Checkbox
+							id="inscription-stop-checkbox"
+							bind:checked={hasInscriptionStop}
 							onclick={() => {
 								if (!hasInscriptionStop) {
 									event.inscription_stop = undefined;
@@ -232,34 +258,47 @@
 								}
 							}}
 						/>
-						<Label for="inscription-stop-checkbox"
-						class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-						>Fin d'inscription</Label>
+						<Label
+							for="inscription-stop-checkbox"
+							class="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+						>
+							Fin d'inscription
+						</Label>
 					</div>
 
 					{#if hasInscriptionStop}
-						<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
+						<div class="dialog-input-elem flex w-full max-w-sm flex-col gap-1.5">
 							<Label for="inscription-stop">Date de fin d'inscription</Label>
-							<DateInput bind:value={internal_inscription_stop} timePrecision="minute" id="inscription-stop" closeOnSelection/>
+							<DateInput
+								bind:value={internal_inscription_stop}
+								timePrecision="minute"
+								id="inscription-stop"
+								closeOnSelection
+							/>
 						</div>
 					{/if}
-
 				{/if}
 			</div>
 			<Dialog.Footer>
 				<Button
 					onclick={() => {
 						$open = false;
-					}}>Annuler</Button
+					}}
 				>
-				<Button onclick={() => {
-					$open = false;
-					submit()
-				}} disabled={submitDisabled}>Modifier</Button>
+					Annuler
+				</Button>
+				<Button
+					onclick={() => {
+						$open = false;
+						submit();
+					}}
+					disabled={submitDisabled}
+				>
+					Modifier
+				</Button>
 			</Dialog.Footer>
 		</Dialog.Content>
 	</Dialog.Root>
-
 {/if}
 
 <style lang="scss">

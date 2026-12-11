@@ -91,12 +91,7 @@
 </script>
 
 <div class="flex items-center py-4">
-	<Input
-		class="max-w-md"
-		placeholder="Filtrer par titre ou catégorie..."
-		type="text"
-		bind:value={filter}
-	/>
+	<Input class="max-w-md" placeholder="Filtrer par titre ou catégorie..." type="text" bind:value={filter} />
 </div>
 <div class="rounded-md border">
 	<Table.Root>
@@ -127,7 +122,7 @@
 								I have yet to found a way to put a link on the whole row instead of the individual
 								cells. Doing this on the whole row leads to display issues.
 							-->
-							<a href={`/events/${row.original.id}`} class="text-black block">
+							<a href={`/events/${row.original.id}`} class="block text-black">
 								<FlexRender {cell} />
 							</a>
 						</Table.Cell>
@@ -138,16 +133,8 @@
 	</Table.Root>
 </div>
 <div class="flex items-center justify-end space-x-4 py-4">
-	<Button
-		variant="outline"
-		size="sm"
-		onclick={() => table.previousPage()}
-		disabled={!canPreviousPage}>Previous</Button
-	>
-	<Button
-		variant="outline"
-		size="sm"
-		onclick={() => table.nextPage()}
-		disabled={!canNextPage}>Next</Button
-	>
+	<Button variant="outline" size="sm" onclick={() => table.previousPage()} disabled={!canPreviousPage}>
+		Previous
+	</Button>
+	<Button variant="outline" size="sm" onclick={() => table.nextPage()} disabled={!canNextPage}>Next</Button>
 </div>

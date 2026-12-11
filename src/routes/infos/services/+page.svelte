@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
 </script>
+
 <!-- @format -->
 <svelte:head>
 	<!-- Primary Meta Tags -->
@@ -25,6 +26,7 @@
 		quelques jours en avance. Les salles sont disponibles pour utilisation de 19h à 22h.
 	</p>
 </main>
+
 <style lang="scss">
 	main {
 		width: 70%;

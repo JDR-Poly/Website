@@ -1,3 +1,5 @@
+/** @format */
+
 import Body from "./table-body.svelte";
 import Caption from "./table-caption.svelte";
 import Cell from "./table-cell.svelte";

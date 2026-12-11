@@ -3,10 +3,7 @@
 import { error, redirect } from "@sveltejs/kit";
 import { db } from "#lib/server/postgresClient.js";
 import { DISCORD_CLIENT_SECRET } from "$app/env/private";
-import {
-	PUBLIC_DISCORD_CLIENT_ID,
-	PUBLIC_DISCORD_REDIRECT_URI,
-} from "$app/env/public";
+import { PUBLIC_DISCORD_CLIENT_ID, PUBLIC_DISCORD_REDIRECT_URI } from "$app/env/public";
 import type { RequestHandler } from "./$types";
 import axios from "axios";
 

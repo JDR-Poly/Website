@@ -16,7 +16,7 @@
 <main>
 	<div class="container mx-auto py-10">
 		<h2>Événements :</h2>
-		<DataTable {events}/>
+		<DataTable {events} />
 	</div>
 
 	{#if hasRolePermission(UserPermission.CREATE_EVENT, data.user?.role)}

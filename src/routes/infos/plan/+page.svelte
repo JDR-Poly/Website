@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
 </script>
+
 <!-- @format -->
 <svelte:head>
 	<!-- Primary Meta Tags -->
@@ -34,13 +35,14 @@
 		<li>Suivre la passerelle, jusqu'à arriver devant le bâtiment INM.</li>
 	</ul>
 	<p>
-		Lien de Plan EPFL de l'entrée du bâtiment: <a href="https://plan.epfl.ch//?room==INM%20194.0"
-			>Plan EPFL</a
-		>
+		Lien de Plan EPFL de l'entrée du bâtiment: <a href="https://plan.epfl.ch//?room==INM%20194.0">
+			Plan EPFL
+		</a>
 	</p>
 
 	<img src="/images/plan/plan.webp" alt="plan accès INM" width="1200" height="1700" />
 </main>
+
 <style lang="scss">
 	main {
 		width: 70%;

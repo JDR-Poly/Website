@@ -69,10 +69,8 @@
 									applyAction(result);
 								} else if (result.type == "success") {
 									const code = page.url.searchParams.get("code");
-									if (code)
-										goto(`/?code=${code}`, { refreshAll: true });
-									else
-										goto("/", { refreshAll: true });
+									if (code) goto(`/?code=${code}`, { refreshAll: true });
+									else goto("/", { refreshAll: true });
 								}
 							};
 						}}
@@ -83,7 +81,7 @@
 							type="email"
 							bind:value={email}
 							placeholder="Mail"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 						<Input
 							id="password"
@@ -91,7 +89,7 @@
 							type="password"
 							bind:value={password}
 							placeholder="Mot de Passe"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						{#if loading}
@@ -102,8 +100,10 @@
 							<Button
 								type="submit"
 								disabled={!email || !password || email.match(EMAIL_REGEX) == null}
-								class="w-full">Se connecter</Button
+								class="w-full"
 							>
+								Se connecter
+							</Button>
 						</div>
 					</form>
 				{:else if formType == form.REGISTER}
@@ -124,10 +124,8 @@
 									applyAction(result);
 								} else if (result.type == "success") {
 									const code = page.url.searchParams.get("code");
-									if (code)
-										goto(`/?code=${code}`, { refreshAll: true });
-									else
-										goto("/", { refreshAll: true });
+									if (code) goto(`/?code=${code}`, { refreshAll: true });
+									else goto("/", { refreshAll: true });
 								}
 							};
 						}}
@@ -139,7 +137,7 @@
 							bind:value={email}
 							placeholder="Mail"
 							required
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						<Input
@@ -148,7 +146,7 @@
 							type="text"
 							bind:value={lastName}
 							placeholder="Nom"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 						<Input
 							id="firstname"
@@ -157,7 +155,7 @@
 							bind:value={firstName}
 							placeholder="Prénom"
 							required
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						<Input
@@ -167,11 +165,11 @@
 							bind:value={password}
 							placeholder="Mot de Passe"
 							required
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						<Turnstile siteKey={PUBLIC_TURNSTILE_KEY} theme="light" />
-						
+
 						{#if loading}
 							<InfiniteProgress />
 						{/if}
@@ -184,7 +182,8 @@
 									!firstName ||
 									email.match(EMAIL_REGEX) == null}
 								class="w-full"
-								>S'inscrire
+							>
+								S'inscrire
 							</Button>
 						</div>
 					</form>
@@ -217,7 +216,7 @@
 							type="email"
 							bind:value={email}
 							placeholder="Mail"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 							required
 						/>
 
@@ -230,7 +229,8 @@
 								type="submit"
 								class="w-full"
 								disabled={!email || email.match(EMAIL_REGEX) == null}
-								>Demander un nouveau mot de passe
+							>
+								Demander un nouveau mot de passe
 							</Button>
 						</div>
 					</form>
@@ -239,19 +239,19 @@
 			<div id="login-divider"><span><p>ou</p></span></div>
 			<div id="other-form">
 				{#if formType != form.REGISTER}
-					<Button onclick={() => (formType = form.REGISTER)} class="w-full bg-[#031c57] my-1"
-						>S'inscrire</Button
-					>
+					<Button onclick={() => (formType = form.REGISTER)} class="my-1 w-full bg-[#031c57]">
+						S'inscrire
+					</Button>
 				{/if}
 				{#if formType != form.LOGIN}
-					<Button onclick={() => (formType = form.LOGIN)} class="w-full bg-[#031c57] my-1"
-						>Se connecter</Button
-					>
+					<Button onclick={() => (formType = form.LOGIN)} class="my-1 w-full bg-[#031c57]">
+						Se connecter
+					</Button>
 				{/if}
 				{#if formType != form.PASSWORD_LOST}
-					<a onclick={() => (formType = form.PASSWORD_LOST)} href="/auth/login"
-						>Mot de passe perdu ?</a
-					>
+					<a onclick={() => (formType = form.PASSWORD_LOST)} href="/auth/login">
+						Mot de passe perdu ?
+					</a>
 				{/if}
 			</div>
 		</div>

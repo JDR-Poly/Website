@@ -14,25 +14,21 @@
 
 	export let data: PageData;
 	export let category: string;
-	export let openAccordions: Writable<string[]>
+	export let openAccordions: Writable<string[]>;
 
 	let isAChange = false;
 	let hasFetched = false; //Prevent fetching every time the category is opened
 	let hasBeenMounted = false;
-
-	
 
 	let committees: Committee[] = [];
 
 	let openEditDialog = writable(false);
 	let committeeToEdit: Writable<Committee | null> = writable(null);
 
-
 	function editCommittee(committee: Committee) {
 		committeeToEdit.set(committee);
 		openEditDialog.set(true);
 	}
-
 
 	onMount(() => {
 		hasBeenMounted = true;
@@ -109,18 +105,17 @@
 	}
 
 	function onTrigger() {
-		if($openAccordions.includes(category)) {
-			$openAccordions = $openAccordions.filter((str) => str !== category)
+		if ($openAccordions.includes(category)) {
+			$openAccordions = $openAccordions.filter((str) => str !== category);
 		} else {
-			$openAccordions = [...$openAccordions, category]
+			$openAccordions = [...$openAccordions, category];
 		}
 	}
 </script>
 
-<Accordion.Item value={category} >
-    <Accordion.Trigger onclick={onTrigger}>{category}</Accordion.Trigger>
-    <Accordion.Content>
-		
+<Accordion.Item value={category}>
+	<Accordion.Trigger onclick={onTrigger}>{category}</Accordion.Trigger>
+	<Accordion.Content>
 		<div class="grid">
 			{#each committees as committee, i}
 				<div class="card">
@@ -166,7 +161,7 @@
 				</div>
 			{/each}
 		</div>
-		<EditCommittee openEditDialog={openEditDialog} committeeToEdit={committeeToEdit} />
+		<EditCommittee {openEditDialog} {committeeToEdit} />
 
 		{#if isAChange && hasRolePermission(UserPermission.MODIFY_COMMITTEE_PAGE, data.user?.role)}
 			<div id="save-container">
@@ -181,7 +176,6 @@
 		{/if}
 	</Accordion.Content>
 </Accordion.Item>
-
 
 <style lang="scss">
 	.grid {
@@ -244,7 +238,7 @@
 			transition: 0.5s ease;
 
 			overflow-y: scroll;
-			
+
 			.text {
 				color: white;
 				font-size: 15px;
@@ -253,7 +247,6 @@
 				text-align: center;
 				white-space: pre-line;
 			}
-			
 		}
 
 		&:hover {

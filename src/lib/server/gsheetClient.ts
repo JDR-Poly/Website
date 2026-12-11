@@ -10,104 +10,102 @@ import { global_settings } from "./settings";
 
 //The !building trick prevent call to env ($env/dynamic/private) while doing prerendering, thus preventing a crash.
 const auth_options = !building
-    ? {
-            email: GSHEETS_EMAIL,
-            key: GSHEETS_KEY,
-            scopes: ["https://www.googleapis.com/auth/spreadsheets"]
-        }
-    : {
-            email: "<placeholder>",
-            key: "<placeholder>",
-            scopes: ["https://www.googleapis.com/auth/spreadsheets"]
-        };
+	? {
+			email: GSHEETS_EMAIL,
+			key: GSHEETS_KEY,
+			scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+		}
+	: {
+			email: "<placeholder>",
+			key: "<placeholder>",
+			scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+		};
 const auth = new google.auth.JWT(auth_options);
 
-const gsheet = google.sheets({ version: "v4", auth: auth});
+const gsheet = google.sheets({ version: "v4", auth: auth });
 
 async function send_member_codes() {
-    // Are we in start or end of year
+	// Are we in start or end of year
 	const now = new Date(Date.now());
 	const is_first_year_half: boolean = now.getMonth() <= 6;
-    const year = now.getFullYear() + (is_first_year_half ? -1 : 0);
+	const year = now.getFullYear() + (is_first_year_half ? -1 : 0);
 
-    const spreadsheetId = global_settings.gsheet_id;
+	const spreadsheetId = global_settings.gsheet_id;
 
-    const result = await gsheet.spreadsheets.values.get({
-        spreadsheetId,
-        range: "C:G"
-    }).catch(() => {
-        logger.warn("Could not get code data from spreadsheet");
-        return Error("");
-    });
+	const result = await gsheet.spreadsheets.values
+		.get({
+			spreadsheetId,
+			range: "C:G",
+		})
+		.catch(() => {
+			logger.warn("Could not get code data from spreadsheet");
+			return Error("");
+		});
 
-    if (result instanceof Error || !result.data.values)
-        return 0;
-    const update_ranges: any[] = [];
+	if (result instanceof Error || !result.data.values) return 0;
+	const update_ranges: any[] = [];
 
-    for (let i = 0; i < result.data.values.length; i++) {
-        if (result.data.values[i].length === 5) {
-            const email = result.data.values[i][0];
-            const code_status = result.data.values[i][4];
-            const s1 = result.data.values[i][2] === 'oui';
-            const s2 = result.data.values[i][3] === 'oui';
-            if (!s1 && !s2)
-                continue;
-            const semester = s1 ? (s2 ? 'all' : 'autumn') : 'spring';
-            const range = `G${i+1}`
-            if (code_status === 'non') {
-                await send_or_extend_membership(email, semester, year)
-                    .then((res) => {
-                        if ('code' in res)
-                            logger.info(`Sent code to ${email} for ${semester} ${year}`);
-                        else
-                            logger.info(`Extended membership automagically for ${email}`);
-                        update_ranges.push({
-                            range: range,
-                            values: [['oui']]
-                        })
-                    })
-                    .catch((err) => {
-                        logger.warn(`Could not extend membership for ${email} over ${semester} ${year}: ${err.name}`);
-                    });
-            }
-        }
-    }
+	for (let i = 0; i < result.data.values.length; i++) {
+		if (result.data.values[i].length === 5) {
+			const email = result.data.values[i][0];
+			const code_status = result.data.values[i][4];
+			const s1 = result.data.values[i][2] === "oui";
+			const s2 = result.data.values[i][3] === "oui";
+			if (!s1 && !s2) continue;
+			const semester = s1 ? (s2 ? "all" : "autumn") : "spring";
+			const range = `G${i + 1}`;
+			if (code_status === "non") {
+				await send_or_extend_membership(email, semester, year)
+					.then((res) => {
+						if ("code" in res) logger.info(`Sent code to ${email} for ${semester} ${year}`);
+						else logger.info(`Extended membership automagically for ${email}`);
+						update_ranges.push({
+							range: range,
+							values: [["oui"]],
+						});
+					})
+					.catch((err) => {
+						logger.warn(
+							`Could not extend membership for ${email} over ${semester} ${year}: ${err.name}`,
+						);
+					});
+			}
+		}
+	}
 
-    const resource = {
-        data: update_ranges,
-        valueInputOption: 'RAW'
-    }
+	const resource = {
+		data: update_ranges,
+		valueInputOption: "RAW",
+	};
 
-    gsheet.spreadsheets.values.batchUpdate({
-        spreadsheetId,
-        requestBody: resource,
-    }).catch(() => {
-        logger.warn("Could not update codes to sent ('oui') in spreadsheet");
-    });
+	gsheet.spreadsheets.values
+		.batchUpdate({
+			spreadsheetId,
+			requestBody: resource,
+		})
+		.catch(() => {
+			logger.warn("Could not update codes to sent ('oui') in spreadsheet");
+		});
 
-    return update_ranges.length;
+	return update_ranges.length;
 }
 
 async function preloadGSheet() {
-    if (building) return;
-    if (!GSHEETS_EMAIL){
-        logger.info("/!\\ gsheet sync not set up");
-        return;
-    }
+	if (building) return;
+	if (!GSHEETS_EMAIL) {
+		logger.info("/!\\ gsheet sync not set up");
+		return;
+	}
 
-
-    logger.info("Setting up ghsheet sync");
-    cron.schedule('7 0 * * *', async () => {
-
-        if (global_settings.gsheet_sync_enabled) {
-            logger.info("Checking for new members...");
-            const sent = await send_member_codes();
-            if (sent === 0)
-                logger.info(`No codes to send at ${new Date(Date.now()).toLocaleDateString()}`)
-            else
-                logger.info(`Sent ${sent} codes at ${new Date(Date.now()).toLocaleDateString()}`);
-        }
-    });
+	logger.info("Setting up ghsheet sync");
+	cron.schedule("7 0 * * *", async () => {
+		if (global_settings.gsheet_sync_enabled) {
+			logger.info("Checking for new members...");
+			const sent = await send_member_codes();
+			if (sent === 0) logger.info(`No codes to send at ${new Date(Date.now()).toLocaleDateString()}`);
+			else logger.info(`Sent ${sent} codes at ${new Date(Date.now()).toLocaleDateString()}`);
+		}
+	});
 }
 
 export { preloadGSheet };

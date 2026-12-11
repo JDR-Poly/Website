@@ -7,12 +7,7 @@
 -->
 <script lang="ts">
 	import type { User } from "#gtypes";
-	import {
-		createColumnHelper,
-		createTable,
-		FlexRender,
-		tableFeatures,
-	} from "@tanstack/svelte-table";
+	import { createColumnHelper, createTable, FlexRender, tableFeatures } from "@tanstack/svelte-table";
 	import * as Table from "#lib/components/ui/table/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import { ArrowUpDown } from "@lucide/svelte";
@@ -109,7 +104,7 @@
 								I have yet to found a way to put a link on the whole row instead of the individual
 								cells. Doing this on the whole row leads to display issues.
 							-->
-							<a href={`/users/profile/${row.original.id}`} class="text-black block">
+							<a href={`/users/profile/${row.original.id}`} class="block text-black">
 								<FlexRender {cell} />
 							</a>
 						</Table.Cell>
@@ -128,8 +123,10 @@
 			page--;
 			updateUsers();
 		}}
-		disabled={page <= 0}>Previous</Button
+		disabled={page <= 0}
 	>
+		Previous
+	</Button>
 	<Button
 		variant="outline"
 		size="sm"
@@ -138,6 +135,8 @@
 			page++;
 			updateUsers();
 			location.hash = "#page-start";
-		}}>Next</Button
+		}}
 	>
+		Next
+	</Button>
 </div>

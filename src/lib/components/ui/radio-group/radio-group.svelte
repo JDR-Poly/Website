@@ -1,3 +1,4 @@
+<!-- @format -->
 <script lang="ts">
 	import { RadioGroup as RadioGroupPrimitive } from "bits-ui";
 	import { cn } from "#lib/utils.js";
@@ -14,6 +15,6 @@
 	bind:ref
 	bind:value
 	data-slot="radio-group"
-	class={cn("grid gap-2 w-full", className)}
+	class={cn("grid w-full gap-2", className)}
 	{...restProps}
 />

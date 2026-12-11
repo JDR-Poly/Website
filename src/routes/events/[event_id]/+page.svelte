@@ -14,7 +14,6 @@
 	import * as Dialog from "#lib/components/ui/dialog/index.js";
 	import Button from "#components/ui/button/button.svelte";
 
-
 	export let data: PageData;
 
 	let openDeleteConfirmDialog = writable(false);
@@ -72,7 +71,7 @@
 	}
 
 	function eventHasUser(): boolean {
-		if(!data.authenticated) return false
+		if (!data.authenticated) return false;
 		return data.subscribed.map((v) => v.id).includes(data.user!.id);
 	}
 
@@ -303,8 +302,10 @@
 												.catch((err) => {
 													$error = err.message;
 												});
-										}}><strong>{result.name}</strong></button
+										}}
 									>
+										<strong>{result.name}</strong>
+									</button>
 								{/each}
 							</div>
 						</div>
@@ -345,22 +346,35 @@
 			{/if}
 			<Edit event={data.event} open={openEditDialog} />
 
-			<Dialog.Root open={$openDeleteConfirmDialog} onOpenChange={(value) => { if (!value) $openDeleteConfirmDialog = false; }}>
+			<Dialog.Root
+				open={$openDeleteConfirmDialog}
+				onOpenChange={(value) => {
+					if (!value) $openDeleteConfirmDialog = false;
+				}}
+			>
 				<Dialog.Content>
 					<Dialog.Header>
 						<Dialog.Title>Supprimer ?</Dialog.Title>
-						<Dialog.Description>Êtes vous sûr de vouloir supprimer cet événement?</Dialog.Description>
+						<Dialog.Description>
+							Êtes vous sûr de vouloir supprimer cet événement?
+						</Dialog.Description>
 					</Dialog.Header>
 					<Dialog.Footer>
 						<Button
 							onclick={() => {
 								$openDeleteConfirmDialog = false;
-							}}>Annuler</Button
+							}}
 						>
-						<Button onclick={() => {
-							$openDeleteConfirmDialog = false;
-							deleteEvent(data.event.id);
-						}}>Oui</Button>
+							Annuler
+						</Button>
+						<Button
+							onclick={() => {
+								$openDeleteConfirmDialog = false;
+								deleteEvent(data.event.id);
+							}}
+						>
+							Oui
+						</Button>
 					</Dialog.Footer>
 				</Dialog.Content>
 			</Dialog.Root>

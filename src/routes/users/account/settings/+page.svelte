@@ -9,7 +9,7 @@
 	import { Button } from "#lib/components/ui/button/index.js";
 	import DiscordLogo from "#lib/components/DiscordLogo.svelte";
 	import type { PageData } from "./$types";
-	
+
 	let emailChangeEmail1 = "";
 	let emailChangeEmail2 = "";
 	let emailChangePassword = "";
@@ -49,47 +49,46 @@
 		</p>
 	{/if}
 
-
 	{#if data.user.discord_username}
-	<!-- UnLink Discord -->
-	<form
-		method="POST"
-		action="?/unLinkDiscord"
-		use:enhance={() => {
-			return async ({ result }) => {
-				if (result.type == "redirect") {
-					window.location.href = result.location
-				} else if (result.type == "failure") {
-					$error = (result.data as { message?: string } | undefined)?.message;
-				}
-				refreshAll();
-			};
-		}}
-	>
-		<Button type="submit">
-			<DiscordLogo/> &nbsp; Délier son compte discord
-		</Button>
-	</form>
+		<!-- UnLink Discord -->
+		<form
+			method="POST"
+			action="?/unLinkDiscord"
+			use:enhance={() => {
+				return async ({ result }) => {
+					if (result.type == "redirect") {
+						window.location.href = result.location;
+					} else if (result.type == "failure") {
+						$error = (result.data as { message?: string } | undefined)?.message;
+					}
+					refreshAll();
+				};
+			}}
+		>
+			<Button type="submit">
+				<DiscordLogo /> &nbsp; Délier son compte discord
+			</Button>
+		</form>
 	{:else}
-	<!-- Link Discord -->
-	<form
-		method="POST"
-		action="?/linkDiscord"
-		use:enhance={() => {
-			return async ({ result }) => {
-				if (result.type == "redirect") {
-					window.location.href = result.location
-				} else if (result.type == "failure") {
-					$error = (result.data as { message?: string } | undefined)?.message;
-				}
-				refreshAll();
-			};
-		}}
-	>
-		<Button type="submit">
-			<DiscordLogo/> &nbsp; Lier son compte discord
-		</Button>
-	</form>
+		<!-- Link Discord -->
+		<form
+			method="POST"
+			action="?/linkDiscord"
+			use:enhance={() => {
+				return async ({ result }) => {
+					if (result.type == "redirect") {
+						window.location.href = result.location;
+					} else if (result.type == "failure") {
+						$error = (result.data as { message?: string } | undefined)?.message;
+					}
+					refreshAll();
+				};
+			}}
+		>
+			<Button type="submit">
+				<DiscordLogo /> &nbsp; Lier son compte discord
+			</Button>
+		</form>
 	{/if}
 
 	<!-- Mail Update -->
@@ -119,9 +118,14 @@
 		</div>
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="email-password" class="text-right">Mot de passe</Label>
-			<Input type="password" id="email-password" name="password" bind:value={emailChangePassword} class="col-span-3" />
+			<Input
+				type="password"
+				id="email-password"
+				name="password"
+				bind:value={emailChangePassword}
+				class="col-span-3"
+			/>
 		</div>
-
 
 		<Button
 			type="submit"
@@ -153,9 +157,7 @@
 			<Input type="text" id="new-name" name="name" bind:value={nameChangeName} class="col-span-3" />
 		</div>
 
-		<Button type="submit" disabled={!nameChangeName}>
-			Changer
-		</Button>
+		<Button type="submit" disabled={!nameChangeName}>Changer</Button>
 	</form>
 
 	<!-- Password update -->
@@ -177,15 +179,32 @@
 		<h4>Changer de mot de passe</h4>
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="old-password" class="text-right">Ancien mot de passe</Label>
-			<Input type="password" id="old-password" name="oldPassword" bind:value={passwordChangeOldPassword} class="col-span-3" />
+			<Input
+				type="password"
+				id="old-password"
+				name="oldPassword"
+				bind:value={passwordChangeOldPassword}
+				class="col-span-3"
+			/>
 		</div>
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="new-password1" class="text-right">Nouveau mot de passe</Label>
-			<Input type="password" id="new-password1" name="newPassword" bind:value={passwordChangeNewPassword1} class="col-span-3" />
+			<Input
+				type="password"
+				id="new-password1"
+				name="newPassword"
+				bind:value={passwordChangeNewPassword1}
+				class="col-span-3"
+			/>
 		</div>
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="new-password2" class="text-right">Copie du nouveau mot de passe</Label>
-			<Input type="password" id="new-password2" bind:value={passwordChangeNewPassword2} class="col-span-3" />
+			<Input
+				type="password"
+				id="new-password2"
+				bind:value={passwordChangeNewPassword2}
+				class="col-span-3"
+			/>
 		</div>
 
 		<Button
@@ -197,7 +216,6 @@
 			Changer
 		</Button>
 	</form>
-	
 
 	<!-- Delete account -->
 	<form
@@ -212,12 +230,16 @@
 		<h4>Supprimer son compte</h4>
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="delete-password" class="text-right">Mot de passe</Label>
-			<Input type="password" id="delete-password" name="password" bind:value={deleteAccountPassword} class="col-span-3" />
+			<Input
+				type="password"
+				id="delete-password"
+				name="password"
+				bind:value={deleteAccountPassword}
+				class="col-span-3"
+			/>
 		</div>
 
-		<Button type="submit" disabled={!deleteAccountPassword}>
-			SUPPRIMER
-		</Button>
+		<Button type="submit" disabled={!deleteAccountPassword}>SUPPRIMER</Button>
 	</form>
 </main>
 

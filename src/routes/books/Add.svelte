@@ -37,7 +37,12 @@
 	let status = "Disponible";
 </script>
 
-<Dialog.Root open={$open} onOpenChange={(value) => { if (!value) $open = false; }}>
+<Dialog.Root
+	open={$open}
+	onOpenChange={(value) => {
+		if (!value) $open = false;
+	}}
+>
 	<Dialog.Content>
 		<Dialog.Header>
 			<Dialog.Title>Ajouter un livre</Dialog.Title>
@@ -73,8 +78,10 @@
 			<Button
 				onclick={() => {
 					$open = false;
-				}}>Annuler</Button
+				}}
 			>
+				Annuler
+			</Button>
 			<Button onclick={uploadNewBook}>Ajouter</Button>
 		</Dialog.Footer>
 	</Dialog.Content>

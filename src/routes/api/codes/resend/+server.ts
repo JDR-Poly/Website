@@ -31,11 +31,11 @@ export const POST = (async ({ request, locals }) => {
 			RETURNING validation_token, email, email_sent;`,
 			{ id },
 		)
-		.then(({validation_token, email, email_sent}) => {
-			send_membership_code(email, validation_token)
+		.then(({ validation_token, email, email_sent }) => {
+			send_membership_code(email, validation_token);
 
 			return json({
-				email_sent: email_sent
+				email_sent: email_sent,
 			});
 		})
 		.catch((err) => {

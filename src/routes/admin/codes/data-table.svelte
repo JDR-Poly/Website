@@ -121,7 +121,7 @@
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify({
-					id
+					id,
 				}),
 			});
 
@@ -156,7 +156,7 @@
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify({
-					id
+					id,
 				}),
 			});
 
@@ -179,14 +179,13 @@
 	}
 </script>
 
-<div class="flex items-center py-4 justify-between">
+<div class="flex items-center justify-between py-4">
 	<div class="flex items-center">
 		<Input
 			class="max-w-md"
 			placeholder="Filtrer par email..."
 			type="text"
-			oninput={(event: Event) =>
-				table.setGlobalFilter((event.currentTarget as HTMLInputElement).value)}
+			oninput={(event: Event) => table.setGlobalFilter((event.currentTarget as HTMLInputElement).value)}
 		/>
 	</div>
 	<div>
@@ -226,7 +225,9 @@
 									disabled={$resendingTokens.has(id)}
 									onclick={() => handleResend(id)}
 								>
-									<RotateCw class={`mr-2 h-4 w-4 ${$resendingTokens.has(id) ? "animate-spin" : ""}`} />
+									<RotateCw
+										class={`mr-2 h-4 w-4 ${$resendingTokens.has(id) ? "animate-spin" : ""}`}
+									/>
 									Renvoyer
 								</Button>
 								<Button
@@ -235,7 +236,9 @@
 									disabled={$resendingTokens.has(id)}
 									onclick={() => handleDelete(id)}
 								>
-									<Trash class={`mr-2 h-4 w-4 ${$resendingTokens.has(id) ? "animate-spin" : ""}`} />
+									<Trash
+										class={`mr-2 h-4 w-4 ${$resendingTokens.has(id) ? "animate-spin" : ""}`}
+									/>
 									Supprimer
 								</Button>
 							{:else}
@@ -249,16 +252,10 @@
 	</Table.Root>
 </div>
 <div class="flex items-center justify-end space-x-4 py-4">
-	<Button
-		variant="outline"
-		size="sm"
-		onclick={() => table.previousPage()}
-		disabled={!canPreviousPage}>Précédent</Button
-	>
-	<Button
-		variant="outline"
-		size="sm"
-		onclick={() => table.nextPage()}
-		disabled={!canNextPage}>Suivant</Button
-	>
+	<Button variant="outline" size="sm" onclick={() => table.previousPage()} disabled={!canPreviousPage}>
+		Précédent
+	</Button>
+	<Button variant="outline" size="sm" onclick={() => table.nextPage()} disabled={!canNextPage}>
+		Suivant
+	</Button>
 </div>

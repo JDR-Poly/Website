@@ -76,8 +76,7 @@
 		}
 	}
 
-	let canSeeEmail =
-		data.authenticated && hasRolePermission(UserPermission.SEE_MAIL, data.user?.role);
+	let canSeeEmail = data.authenticated && hasRolePermission(UserPermission.SEE_MAIL, data.user?.role);
 	let loaded = true;
 </script>
 
@@ -119,18 +118,18 @@
 				/>
 				<div class="searchBar-items">
 					{#each usersSearchBar as result, i}
-						<a href="/users/profile/{result.id}"
-							><div class={i == selectedIndex ? "searchBar-active" : ""}>
+						<a href="/users/profile/{result.id}">
+							<div class={i == selectedIndex ? "searchBar-active" : ""}>
 								<strong>{result.name}</strong>
-							</div></a
-						>
+							</div>
+						</a>
 					{/each}
 				</div>
 			</div>
 			<Button type="submit" variant={"outline"}>Chercher</Button>
 		</form>
 
-		<DataTable {users} pageSize={data.pageSize}/>
+		<DataTable {users} pageSize={data.pageSize} />
 	</div>
 </main>
 

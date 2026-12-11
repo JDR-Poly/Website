@@ -19,10 +19,9 @@ export const GET = (async ({ params, locals }) => {
 			? "email, "
 			: "";
 	const discordSQLText =
-		locals.authenticated && (
-			hasRolePermission(UserPermission.SEE_USER_DISCORD, locals.user?.role)
-			|| locals.user?.id === Number(id)
-		)
+		locals.authenticated &&
+		(hasRolePermission(UserPermission.SEE_USER_DISCORD, locals.user?.role) ||
+			locals.user?.id === Number(id))
 			? "discord_id, discord_username, "
 			: "";
 
