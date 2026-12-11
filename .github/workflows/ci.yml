@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Same version as the Dockerfile; Kit 3 needs at least 22.17.
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The build reads the same configuration as a developer machine.
+      - run: cp .env.example .env
+
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run build
