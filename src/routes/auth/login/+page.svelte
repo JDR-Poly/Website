@@ -15,13 +15,18 @@
 	let email = "";
 	let password = "";
 
-	enum form {
-		LOGIN = "Connexion",
-		REGISTER = "Inscription",
-		PASSWORD_LOST = "Récupération",
-	}
+	// A TS enum here is invisible to the Svelte 5 template analysis, which
+	// resolves `form` in the markup as a global and crashes at runtime with
+	// "form is not defined". A plain const object is tracked normally.
+	const form = {
+		LOGIN: "Connexion",
+		REGISTER: "Inscription",
+		PASSWORD_LOST: "Récupération",
+	} as const;
 
-	let formType = form.LOGIN;
+	type FormType = (typeof form)[keyof typeof form];
+
+	let formType: FormType = form.LOGIN;
 
 	const EMAIL_REGEX = new RegExp("^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:.[a-zA-Z0-9-]+)*$");
 
