@@ -77,7 +77,7 @@
 	}
 
 	let canSeeEmail =
-		data.authenticated && hasRolePermission(UserPermission.SEE_MAIL, data.user.role);
+		data.authenticated && hasRolePermission(UserPermission.SEE_MAIL, data.user?.role);
 	let loaded = true;
 </script>
 
@@ -90,7 +90,8 @@
 		<h2>Utilisateurs</h2>
 
 		<form
-			on:submit|preventDefault={async () => {
+			onsubmit={async (event) => {
+				event.preventDefault();
 				index = 0;
 				loaded = false;
 				users = await search(100, index);
@@ -102,7 +103,7 @@
 		>
 			<div
 				class="searchBar mr-4"
-				on:focusout={(event) => {
+				onfocusout={(event) => {
 					setTimeout(() => {
 						selectedIndex = -1;
 						usersSearchBar = [];
@@ -113,8 +114,8 @@
 					type="text"
 					placeholder="Chercher un utilisateur"
 					bind:value={searchText}
-					on:input={inputChange}
-					on:keydown={onKeypressInput}
+					oninput={inputChange}
+					onkeydown={onKeypressInput}
 				/>
 				<div class="searchBar-items">
 					{#each usersSearchBar as result, i}

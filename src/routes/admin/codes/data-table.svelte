@@ -11,7 +11,7 @@
 	import * as Table from "$lib/components/ui/table";
 	import { addPagination, addSortBy, addTableFilter } from "svelte-headless-table/plugins";
 	import { Button } from "$lib/components/ui/button";
-	import { ArrowUpDown, RotateCw, Trash } from "lucide-svelte";
+	import { ArrowUpDown, RotateCw, Trash } from "@lucide/svelte";
 	import { Input } from "$lib/components/ui/input";
 	import { error, info } from "$lib/stores";
 	import { invalidateAll } from "$app/navigation";
@@ -204,7 +204,7 @@
 							<Subscribe attrs={cell.attrs()} let:attrs props={cell.props()} let:props>
 								<Table.Head {...attrs}>
 									{#if cell.id === "email_sent"}
-										<Button variant="ghost" on:click={props.sort.toggle}>
+										<Button variant="ghost" onclick={props.sort.toggle}>
 											<Render of={cell.render()} />
 											<ArrowUpDown class={"ml-2 h-4 w-4"} />
 										</Button>
@@ -231,7 +231,7 @@
 											variant="outline"
 											size="sm"
 											disabled={$resendingTokens.has(Number(id))}
-											on:click={() => handleResend(Number(id))}
+											onclick={() => handleResend(Number(id))}
 										>
 											<RotateCw class={`mr-2 h-4 w-4 ${$resendingTokens.has(Number(id)) ? "animate-spin" : ""}`} />
 											Renvoyer
@@ -240,7 +240,7 @@
 											variant="destructive"
 											size="sm"
 											disabled={$resendingTokens.has(Number(id))}
-											on:click={() => handleDelete(Number(id))}
+											onclick={() => handleDelete(Number(id))}
 										>
 											<Trash class={`mr-2 h-4 w-4 ${$resendingTokens.has(Number(id)) ? "animate-spin" : ""}`} />
 											Supprimer
@@ -261,13 +261,13 @@
 	<Button
 		variant="outline"
 		size="sm"
-		on:click={() => ($pageIndex = $pageIndex - 1)}
+		onclick={() => ($pageIndex = $pageIndex - 1)}
 		disabled={!$hasPreviousPage}>Précédent</Button
 	>
 	<Button
 		variant="outline"
 		size="sm"
 		disabled={!$hasNextPage}
-		on:click={() => ($pageIndex = $pageIndex + 1)}>Suivant</Button
+		onclick={() => ($pageIndex = $pageIndex + 1)}>Suivant</Button
 	>
 </div>

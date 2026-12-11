@@ -118,7 +118,7 @@
 </script>
 
 <Accordion.Item value={category} >
-    <Accordion.Trigger on:click={onTrigger}>{category}</Accordion.Trigger>
+    <Accordion.Trigger onclick={onTrigger}>{category}</Accordion.Trigger>
     <Accordion.Content>
 		
 		<div class="grid">

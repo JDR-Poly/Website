@@ -241,17 +241,17 @@
 			<div id="login-divider"><span><p>ou</p></span></div>
 			<div id="other-form">
 				{#if formType != form.REGISTER}
-					<Button on:click={() => (formType = form.REGISTER)} class="w-full bg-[#031c57] my-1"
+					<Button onclick={() => (formType = form.REGISTER)} class="w-full bg-[#031c57] my-1"
 						>S'inscrire</Button
 					>
 				{/if}
 				{#if formType != form.LOGIN}
-					<Button on:click={() => (formType = form.LOGIN)} class="w-full bg-[#031c57] my-1"
+					<Button onclick={() => (formType = form.LOGIN)} class="w-full bg-[#031c57] my-1"
 						>Se connecter</Button
 					>
 				{/if}
 				{#if formType != form.PASSWORD_LOST}
-					<a on:click={() => (formType = form.PASSWORD_LOST)} href="/auth/login"
+					<a onclick={() => (formType = form.PASSWORD_LOST)} href="/auth/login"
 						>Mot de passe perdu ?</a
 					>
 				{/if}

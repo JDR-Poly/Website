@@ -259,7 +259,7 @@
 					{#if hasRolePermission(UserPermission.SUBSCRIBE_USER_TO_EVENT, data.user?.role)}
 						<div
 							id="addUser"
-							on:focusout={(event) => {
+							onfocusout={(event) => {
 								setTimeout(() => {
 									usersResult = [];
 								}, 500);
@@ -269,12 +269,12 @@
 								type="text"
 								placeholder="Utilisateur à ajouter"
 								bind:value={searchUserToAdd}
-								on:input={inputChange}
+								oninput={inputChange}
 							/>
 							<div class="searchBar-items">
 								{#each usersResult as result}
 									<button
-										on:click={() => {
+										onclick={() => {
 											let urlForceAddUser = new URL(
 												$page.url.origin +
 													"/api/admin/events/" +
@@ -345,7 +345,7 @@
 			{/if}
 			<Edit event={data.event} open={openEditDialog} />
 
-			<Dialog.Root open={$openDeleteConfirmDialog} onOutsideClick={() => ($openDeleteConfirmDialog = false)}>
+			<Dialog.Root open={$openDeleteConfirmDialog} onOpenChange={(value) => { if (!value) $openDeleteConfirmDialog = false; }}>
 				<Dialog.Content>
 					<Dialog.Header>
 						<Dialog.Title>Supprimer ?</Dialog.Title>
@@ -353,11 +353,11 @@
 					</Dialog.Header>
 					<Dialog.Footer>
 						<Button
-							on:click={() => {
+							onclick={() => {
 								$openDeleteConfirmDialog = false;
 							}}>Annuler</Button
 						>
-						<Button on:click={() => {
+						<Button onclick={() => {
 							$openDeleteConfirmDialog = false;
 							deleteEvent(data.event.id);
 						}}>Oui</Button>

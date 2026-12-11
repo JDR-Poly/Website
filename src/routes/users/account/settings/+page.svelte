@@ -60,7 +60,7 @@
 				if (result.type == "redirect") {
 					window.location.href = result.location
 				} else if (result.type == "failure") {
-					$error = result.data?.message;
+					$error = (result.data as { message?: string } | undefined)?.message;
 				}
 				invalidateAll();
 			};
@@ -80,7 +80,7 @@
 				if (result.type == "redirect") {
 					window.location.href = result.location
 				} else if (result.type == "failure") {
-					$error = result.data?.message;
+					$error = (result.data as { message?: string } | undefined)?.message;
 				}
 				invalidateAll();
 			};
@@ -102,7 +102,7 @@
 					$info = "Votre mail a été mis à jour.";
 					update();
 				} else if (result.type == "failure") {
-					$error = result.data?.message;
+					$error = (result.data as { message?: string } | undefined)?.message;
 				}
 				invalidateAll();
 			};
@@ -141,7 +141,7 @@
 					$info = "Votre nom a été mis à jour.";
 					update();
 				} else if (result.type == "failure") {
-					$error = result.data?.message;
+					$error = (result.data as { message?: string } | undefined)?.message;
 				}
 				invalidateAll();
 			};
@@ -168,7 +168,7 @@
 					$info = "Votre mot de passe a été mis à jour.";
 					update();
 				} else if (result.type == "failure") {
-					$error = result.data?.message;
+					$error = (result.data as { message?: string } | undefined)?.message;
 				}
 				invalidateAll();
 			};

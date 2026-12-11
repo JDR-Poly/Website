@@ -14,7 +14,7 @@
 	import Label from "$components/ui/label/label.svelte"; 
 	import type { Selected } from "bits-ui";
 	import { Button } from "$lib/components/ui/button";
-	import { Input, type FormInputEvent } from "$lib/components/ui/input";
+	import { Input } from "$lib/components/ui/input";
 	import { Textarea } from "$lib/components/ui/textarea/index.js";
 	import { DateInput } from 'date-picker-svelte';
 	import Checkbox from "$components/ui/checkbox/checkbox.svelte";
@@ -27,7 +27,7 @@
 	let image: File | Blob | undefined;
 	let isImageProcessing = false;
 
-	async function handleImageChange(value: FormInputEvent) {
+	async function handleImageChange(value: globalThis.Event) {
 		const images = (value.target as HTMLInputElement).files
 		if (images && images[0]) {
 			if (images[0].size > 4e6) {
@@ -124,7 +124,6 @@
 {#if event != undefined}
 	<Dialog.Root 
 		open={$open}
-		onOutsideClick={() => ($open = false)}
 		onOpenChange={(newOpen) => {if(!newOpen && $open) {$open = false}}} 
 	> 
 	<!-- onOpenChange is here only because clicking on the 'x' button to close the dialog doesn't update the
@@ -137,15 +136,9 @@
 			<div id="scroll-component" class="overflow-y-scroll overflow-x-clip">
 				<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
 					<Label for="category">Catégorie</Label>
-					<Select.Root 
-						selected={selectOption.find((v) => v.value == event.category)}
-						onSelectedChange={ (v) => {
-								if(v) {event.category = v.value}
-							}
-						}
-						>
+					<Select.Root type="single" bind:value={event.category}>
 						<Select.Trigger class="w-[180px] dialog-input-elem" id="category">
-						<Select.Value placeholder="Catégorie" />
+						{event.category || "Catégorie"}
 						</Select.Trigger>
 						<Select.Content>
 							{#each selectOption as selectCategory}
@@ -171,7 +164,7 @@
 
 				<div class="grid w-full max-w-sm items-center gap-1.5 dialog-input-elem">
 					<Label for="image">Image</Label>
-					<Input id="image" type="file" on:change={handleImageChange}/>
+					<Input id="image" type="file" onchange={handleImageChange}/>
 				</div>
 				
 				<div class="flex items-center space-x-2 dialog-input-elem">
@@ -184,14 +177,11 @@
 				{#if event.inscription} 
 					<div class="grid w-full gap-1.5 dialog-input-elem">
 						<Label for="inscription-group">Rôle d'inscription</Label>
-						<Select.Root 
-							selected={event.inscription_group ? {label: getTranslatedRoleName(event.inscription_group), value: event.inscription_group} : undefined}
-							onSelectedChange={(v) => {
-								if(v) {event.inscription_group = v.value}
-							}}
-							>
+						<Select.Root type="single" bind:value={event.inscription_group}>
 							<Select.Trigger class="w-[180px]" id="inscription-group">
-							<Select.Value placeholder="Rôle d'inscription" />
+							{event.inscription_group
+								? getTranslatedRoleName(event.inscription_group)
+								: "Rôle d'inscription"}
 							</Select.Trigger>
 							<Select.Content>
 								{#each returnJoinEventRoles() as role}
@@ -209,7 +199,7 @@
 					<div class="flex items-center space-x-2 dialog-input-elem">
 						<Checkbox id="inscription-limit-checkbox" 
 							bind:checked={hasInscriptionLimit} 
-							on:click={() => {
+							onclick={() => {
 								const newValue = !hasInscriptionLimit
 								
 								if (newValue && !event.inscription_limit) {
@@ -234,7 +224,7 @@
 					<div class="flex items-center space-x-2 dialog-input-elem">
 						<Checkbox id="inscription-stop-checkbox" 
 							bind:checked={hasInscriptionStop} 
-							on:click={() => {
+							onclick={() => {
 								if (!hasInscriptionStop) {
 									event.inscription_stop = undefined;
 								} else {
@@ -258,11 +248,11 @@
 			</div>
 			<Dialog.Footer>
 				<Button
-					on:click={() => {
+					onclick={() => {
 						$open = false;
 					}}>Annuler</Button
 				>
-				<Button on:click={() => {
+				<Button onclick={() => {
 					$open = false;
 					submit()
 				}} disabled={submitDisabled}>Modifier</Button>

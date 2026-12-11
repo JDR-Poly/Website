@@ -9,7 +9,7 @@
 	import * as Select from "$lib/components/ui/select";
 	import Label from "$components/ui/label/label.svelte"; 
 	import { Button } from "$lib/components/ui/button";
-	import { Input, type FormInputEvent } from "$lib/components/ui/input";
+	import { Input } from "$lib/components/ui/input";
 	import { Textarea } from "$lib/components/ui/textarea/index.js";
 	import { DateInput } from 'date-picker-svelte';
 	import Checkbox from "$components/ui/checkbox/checkbox.svelte";
@@ -66,7 +66,7 @@
 	}
 
 
-	function handleImageChange(value: FormInputEvent) {
+	function handleImageChange(value: Event) {
 		const images = (value.target as HTMLInputElement).files
 		if (images && images[0]) {
 			if (images[0].size > 4e6) {
@@ -114,7 +114,7 @@
 	<div id="img" />
 	<div id="wrapper">
 		<form
-			on:change={() => {
+			onchange={() => {
 				submitDisabled = (() => {
 					if (!title || !category || !date) return true;
 
@@ -127,9 +127,9 @@
 
 		<div class="flex w-full max-w-sm flex-col gap-1.5 dialog-input-elem">
 			<Label for="category">Catégorie</Label>
-			<Select.Root>
+			<Select.Root type="single" bind:value={category}>
 				<Select.Trigger class="w-[180px] dialog-input-elem" id="category">
-				<Select.Value placeholder="Catégorie" />
+				{category || "Catégorie"}
 				</Select.Trigger>
 				<Select.Content>
 					{#each categories as selectCategory}
@@ -155,7 +155,7 @@
 
 		<div class="grid w-full max-w-sm items-center gap-1.5 dialog-input-elem">
 			<Label for="image">Image</Label>
-			<Input id="image" type="file" on:change={handleImageChange}/>
+			<Input id="image" type="file" onchange={handleImageChange}/>
 		</div>
 		
 		<div class="flex items-center space-x-2 dialog-input-elem">
@@ -168,11 +168,11 @@
 		{#if inscription} 
 			<div class="grid w-full gap-1.5 dialog-input-elem">
 				<Label for="inscription-group">Rôle d'inscription</Label>
-				<Select.Root 
-					selected={{label: inscription_group, value: inscription_group}}
-					>
+				<Select.Root type="single" bind:value={inscription_group}>
 					<Select.Trigger class="w-[180px]" id="inscription-group">
-					<Select.Value placeholder="Rôle d'inscription" />
+					{inscription_group
+						? getTranslatedRoleName(inscription_group)
+						: "Rôle d'inscription"}
 					</Select.Trigger>
 					<Select.Content>
 						{#each returnJoinEventRoles() as role}
@@ -190,7 +190,7 @@
 			<div class="flex items-center space-x-2 dialog-input-elem">
 				<Checkbox id="inscription-limit-checkbox" 
 					bind:checked={hasInscriptionLimit} 
-					on:click={() => {
+					onclick={() => {
 						if (hasInscriptionLimit) {
 							inscription_limit = 16;
 						} else if (!hasInscriptionLimit) {
@@ -213,7 +213,7 @@
 			<div class="flex items-center space-x-2 dialog-input-elem">
 				<Checkbox id="inscription-stop-checkbox" 
 					bind:checked={isInscriptionStop} 
-					on:click={() => {
+					onclick={() => {
 						if (!isInscriptionStop) {
 							inscription_stop = null;
 						} else {
@@ -235,7 +235,7 @@
 
 		{/if}
 
-			<Button disabled={submitDisabled} on:click={submit}>Créer l'événement</Button>
+			<Button disabled={submitDisabled} onclick={submit}>Créer l'événement</Button>
 		</form>
 	</div>
 </main>

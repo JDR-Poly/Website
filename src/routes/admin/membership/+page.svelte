@@ -11,7 +11,8 @@
 	export let form: ActionData;
 	
 	let waitingForResult = false;
-	let errorMails: undefined | string[]
+	let errorMails: undefined | string[];
+	let periodsNumber = "1";
 </script>
 
 <svelte:head>
@@ -44,16 +45,15 @@
 			};
 		}}
 	>	
-		<RadioGroup.RadioGroup value="1">
+		<RadioGroup.RadioGroup bind:value={periodsNumber} name="periodsNumber">
 			<div class="flex items-center space-x-2">
-				<RadioGroup.Item value="1" id="option-1" name="test1"/>
+				<RadioGroup.Item value="1" id="option-1" />
 				<Label for="option-1">1 semestre</Label>
 			</div>
 			<div class="flex items-center space-x-2">
-				<RadioGroup.Item value="2" id="option-2" name="test1"/>
+				<RadioGroup.Item value="2" id="option-2" />
 				<Label for="option-2">2 semestres</Label>
 			</div>
-			<RadioGroup.Input name="periodsNumber" />
 		</RadioGroup.RadioGroup>
 		<Label>Emails</Label>
 		<Textarea placeholder="test@gmail.com,dark.vador@jdrpoly.ch, informatique@jdrpoly.ch" name="emails" />

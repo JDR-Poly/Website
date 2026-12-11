@@ -66,8 +66,8 @@
         </div>
 
         <Dialog.Footer>
-            <Button on:click={() => openEditDialog.set(false)}>Annuler</Button>
-            <Button on:click={submitEdit}>Modifier</Button>
+            <Button onclick={() => openEditDialog.set(false)}>Annuler</Button>
+            <Button onclick={submitEdit}>Modifier</Button>
         </Dialog.Footer>
     </Dialog.Content>
 </Dialog.Root>

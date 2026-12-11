@@ -10,12 +10,12 @@
 	import * as Select from "$lib/components/ui/select";
 	import { Input } from "$lib/components/ui/input/index.js";
 	import { Button } from "$lib/components/ui/button";
-	import type { FormInputEvent } from "$lib/components/ui/input";
 
 	export let open: Writable<boolean>;
 	export let categories: string[];
 
 	let isImageProcessing = false;
+	let category = categories[0] ?? "";
 
 
 	function submit(event: Event) {
@@ -58,7 +58,7 @@
 		};
 	}
 
-	function onFileChange(event: FormInputEvent<Event>) {
+	function onFileChange(event: Event) {
 		const inputElement = event.target as HTMLInputElement;
 
 		if (inputElement.files && inputElement.files[0]) {
@@ -91,7 +91,7 @@
 	}
 </script>
 
-<Dialog.Root open={$open} onOpenChange={(openBoolean) => {if(!openBoolean && $open != false) ($open = false)}} closeOnEscape={true}>
+<Dialog.Root open={$open} onOpenChange={(openBoolean) => {if(!openBoolean && $open != false) ($open = false)}}>
 	<Dialog.Content>
 		<form method="POST" action="?/addCommittee" use:enhance={postData} id="addFormButton" enctype="multipart/form-data">
 			<Dialog.Header>
@@ -101,16 +101,15 @@
 			<div class="grid gap-4 py-4">
 				<div class="grid grid-cols-4 items-center gap-4">
 					<Label for="status" class="text-right">Catégorie</Label>
-					<Select.Root>
+					<Select.Root type="single" bind:value={category} name="category">
 						<Select.Trigger class="col-span-3" id="category">
-							<Select.Value placeholder="Catégorie" />
+							{category || "Catégorie"}
 						</Select.Trigger>
 						<Select.Content>
-							{#each categories as category}
-								<Select.Item value={category}>{category}</Select.Item>
+							{#each categories as categoryOption}
+								<Select.Item value={categoryOption}>{categoryOption}</Select.Item>
 							{/each}
 						</Select.Content>
-						<Select.Input name="category" />
 					</Select.Root>
 				</div>
 				<div class="grid grid-cols-4 items-center gap-4">
@@ -132,17 +131,17 @@
 						class="col-span-3"
 						type="file"
 						name="image"
-						on:change={onFileChange}
+						onchange={onFileChange}
 					/>
 				</div>
 			</div>
 			<Dialog.Footer>
 				<Button
-					on:click={() => {
+					onclick={() => {
 						$open = false;
 					}}>Annuler</Button
 				>
-				<Button type="submit" on:click={submit}>Ajouter</Button>
+				<Button type="submit" onclick={submit}>Ajouter</Button>
 			</Dialog.Footer>
 		</form>
 	</Dialog.Content>

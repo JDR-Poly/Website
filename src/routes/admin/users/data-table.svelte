@@ -10,7 +10,7 @@
 	import { writable } from "svelte/store";
 	import * as Table from "$lib/components/ui/table";
 	import { Button } from "$lib/components/ui/button";
-	import { ArrowUpDown } from "lucide-svelte";
+	import { ArrowUpDown } from "@lucide/svelte";
 	import { getTranslatedRoleName } from "$utils";
 
 	export let users: User[];
@@ -45,7 +45,7 @@
 		}),
 		table.column({
 			accessor: "role",
-			cell: ({ value }) => getTranslatedRoleName(value as string),
+			cell: ({ value }) => getTranslatedRoleName(value.name),
 			header: "Rôle",
 		}),
 		table.column({
@@ -69,7 +69,7 @@
 									{#if cell.id === "id"}
 										<Button
 											variant="ghost"
-											on:click={() => {
+											onclick={() => {
 												if (sortOrder === "asc") {
 													sortOrder = "desc";
 												} else {
@@ -121,7 +121,7 @@
 	<Button
 		variant="outline"
 		size="sm"
-		on:click={() => {
+		onclick={() => {
 			location.hash = "#page-start"
 			page--;
 			updateUsers();
@@ -132,7 +132,7 @@
 		variant="outline"
 		size="sm"
 		disabled={lastPage}
-		on:click={() => {
+		onclick={() => {
 			page++;
 			updateUsers();
 			location.hash = "#page-start"

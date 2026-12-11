@@ -30,7 +30,6 @@
 
 <Dialog.Root 
 	open={$open}
-	onOutsideClick={() => ($open = false)}
 	onOpenChange={(newOpen) => {if(!newOpen && $open) {$open = false}}} 
 > 
 	<!-- onOpenChange is here only because clicking on the 'x' button to close the dialog doesn't update the
@@ -53,11 +52,11 @@
 	</div>
 	<Dialog.Footer>
 		<Button
-			on:click={() => {
+			onclick={() => {
 				$open = false;
 			}}>Annuler</Button
 		>
-		<Button on:click={() => {
+		<Button onclick={() => {
 			$open = false;
 			editHonorMember()
 		}}>Modifier</Button>

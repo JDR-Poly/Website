@@ -10,7 +10,7 @@
 	export let label: string;
 </script>
 
-<button on:click={action} {disabled} aria-label={label}>
+<button onclick={action} {disabled} aria-label={label}>
 	{text}
 	<Icon {icon} {inline} />
 </button>

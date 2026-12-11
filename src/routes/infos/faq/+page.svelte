@@ -67,7 +67,7 @@
 				<!-- Barre "Titre + flèche" -->
 				<button
 					class="qna-question"
-					on:click={() => toggleItem(i)}
+					onclick={() => toggleItem(i)}
 					aria-expanded={$openIndexes.includes(i)}
 				>
 					<!-- Le texte de la question -->

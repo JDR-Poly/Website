@@ -11,7 +11,7 @@
 	import * as Table from "$lib/components/ui/table";
 	import { addPagination, addSortBy, addTableFilter } from "svelte-headless-table/plugins";
 	import { Button } from "$lib/components/ui/button";
-	import { ArrowUpDown } from "lucide-svelte";
+	import { ArrowUpDown } from "@lucide/svelte";
 	import { Input } from "$lib/components/ui/input";
 
 	export let events: Event[];
@@ -104,7 +104,7 @@
 							<Subscribe attrs={cell.attrs()} let:attrs props={cell.props()} let:props>
 								<Table.Head {...attrs}>
 									{#if cell.id === "id" || cell.id === "Date"}
-										<Button variant="ghost" on:click={props.sort.toggle}>
+										<Button variant="ghost" onclick={props.sort.toggle}>
 											<Render of={cell.render()} />
 											<ArrowUpDown class={"ml-2 h-4 w-4"} />
 										</Button>
@@ -148,13 +148,13 @@
 	<Button
 		variant="outline"
 		size="sm"
-		on:click={() => ($pageIndex = $pageIndex - 1)}
+		onclick={() => ($pageIndex = $pageIndex - 1)}
 		disabled={!$hasPreviousPage}>Previous</Button
 	>
 	<Button
 		variant="outline"
 		size="sm"
 		disabled={!$hasNextPage}
-		on:click={() => ($pageIndex = $pageIndex + 1)}>Next</Button
+		onclick={() => ($pageIndex = $pageIndex + 1)}>Next</Button
 	>
 </div>

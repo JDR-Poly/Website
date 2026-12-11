@@ -89,18 +89,18 @@
 	Ajouter :
 	<RadioGroup.RadioGroup 
 		bind:value={periodsNumber}
+		name="periodsNumber"
 	>
 		{#each options as option, i}
 			<div class="flex items-center space-x-2">
-				<RadioGroup.Item value={(i+1).toString()} id={option} name={option}/>
+				<RadioGroup.Item value={(i+1).toString()} id={option}/>
 				<Label for={option}>{option}</Label>
 			</div>
 		{/each}
-		<RadioGroup.Input name="periodsNumber" />
 	</RadioGroup.RadioGroup>
 	
 {/if}
 
 <br />
 	
-<Button variant="outline" disabled={!roleName} on:click={() => submitChange()}>Changer</Button>
+<Button variant="outline" disabled={!roleName} onclick={() => submitChange()}>Changer</Button>

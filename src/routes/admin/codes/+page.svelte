@@ -29,12 +29,12 @@
 
 	// Form fields
 	let email = "";
-	let selectedPeriod: { value: number, label: string } | undefined = undefined;
+	let selectedPeriod: string | undefined = undefined;
 
 	//Post parameters
 	const year = now.getFullYear() + (is_first_year_half ? -1 : 0);
 	let semesters: Semesters;
-	$: semesters = show_1_period ? 'spring' : (selectedPeriod?.value === 2 ? 'all' : 'autumn');
+	$: semesters = show_1_period ? 'spring' : (selectedPeriod === "2" ? 'all' : 'autumn');
 	$: period_dates = periodFromYearSemesters(year, semesters);
 
 	const dateFormater = new Intl.DateTimeFormat("fr-FR", {
@@ -43,16 +43,16 @@
 	});
 
 	const periodOptions = show_1_period ? [
-		{ value: 1, label: "1 Semestre" }
+		{ value: "1", label: "1 Semestre" }
 	] : [
-		{ value: 1, label: "1 Semestre" },
-		{ value: 2, label: "2 Semestres" },
+		{ value: "1", label: "1 Semestre" },
+		{ value: "2", label: "2 Semestres" },
 	];
 
 	function openCreateModal() {
 		// Reset form
 		email = "";
-		selectedPeriod = periodOptions[periodOptions.length - 1];
+		selectedPeriod = periodOptions[periodOptions.length - 1].value;
 		dialogOpen = true;
 	}
 
@@ -113,7 +113,7 @@
 			<DataTable {codes}>
 				<div slot="actions">
 					{#if hasRolePermission(UserPermission.GRANT_ROLE_MEMBER, data.user?.role)}
-						<Button on:click={openCreateModal}>
+						<Button onclick={openCreateModal}>
 							Envoyez un code membre
 						</Button>
 					{/if}
@@ -146,9 +146,10 @@
 			<div class="grid grid-cols-4 items-center gap-4">
 				<Label for="period" class="text-right">Semestres</Label>
 				<div class="col-span-3">
-					<Select.Root bind:selected={selectedPeriod}>
+					<Select.Root type="single" bind:value={selectedPeriod}>
 						<Select.Trigger class="w-full">
-							<Select.Value placeholder="Sélectionner les semestres"/>
+							{periodOptions.find((option) => option.value === selectedPeriod)?.label ??
+								"Sélectionner les semestres"}
 						</Select.Trigger>
 						<Select.Content>
 							{#each periodOptions as option}
@@ -165,10 +166,10 @@
 			</div>
 		</div>
 		<Dialog.Footer>
-			<Button variant="outline" on:click={() => (dialogOpen = false)}>
+			<Button variant="outline" onclick={() => (dialogOpen = false)}>
 				Annuler
 			</Button>
-			<Button on:click={handleCreateCode} disabled={isSubmitting}>
+			<Button onclick={handleCreateCode} disabled={isSubmitting}>
 				{isSubmitting ? "Création..." : "Créer"}
 			</Button>
 		</Dialog.Footer>
