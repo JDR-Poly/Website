@@ -68,9 +68,12 @@ export async function send_or_extend_membership(email: string, semesters: Semest
  */
 export async function validate_code(user_id: Id, email: string, code: string) {
 	return await db
-		.one("SELECT id, validation_token, period, year FROM membership_code WHERE validation_token=$1", [
-			code,
-		])
+		.one(
+			`SELECT id, validation_token, period, year FROM membership_code
+			WHERE validation_token=$1
+			AND email_sent > NOW() - ($2 * INTERVAL '1 DAY')`,
+			[code, global_settings.code_validity_days],
+		)
 		.then(async (res) => {
 			return extend_membership(user_id, email, res.period, res.year, true).then(async (period) => {
 				await delete_code(res.id); //Delete now invalid code
