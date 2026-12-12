@@ -129,7 +129,9 @@
 			<Button type="submit" variant={"outline"}>Chercher</Button>
 		</form>
 
-		<DataTable {users} pageSize={data.pageSize} />
+		{#key users}
+			<DataTable {users} pageSize={data.pageSize} />
+		{/key}
 	</div>
 </main>
 

@@ -56,7 +56,7 @@
 		{/each}
 		{#if data.actions}
 			{#each data.actions as ddaction}
-				<button onclick={ddaction.action()} class="drop-link drop-element">
+				<button onclick={() => ddaction.action()} class="drop-link drop-element">
 					{#if ddaction.element.prefix_icon}
 						<Icon
 							icon={ddaction.element.prefix_icon}

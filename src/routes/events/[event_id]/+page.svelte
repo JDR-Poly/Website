@@ -330,7 +330,7 @@
 				<IconButton
 					icon="material-symbols:edit"
 					action={() => openEditDialog.set(true)}
-					label="Supprimer l'événement"
+					label="Modifier l'événement"
 					inline={true}
 				/>
 			</div>

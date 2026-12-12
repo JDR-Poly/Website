@@ -23,6 +23,11 @@ async function preloadTransporter() {
 	//The !building trick prevent call to env ($env/dynamic/private) while doing prerendering and building, thus preventing a crash.
 	if (building) return;
 
+	if (process.env.MAIL_DISABLED === "true") {
+		logger.info("Mail delivery disabled by MAIL_DISABLED, not creating a transporter");
+		return;
+	}
+
 	if (import.meta.env.PROD) {
 		const testTransporter = createTransport({
 			host: MAIL_HOST,
@@ -54,6 +59,11 @@ async function preloadTransporter() {
 }
 
 async function sendMail(to: string, subject: string, html: string): Promise<SMTPSentMessageInfo | Error> {
+	if (process.env.MAIL_DISABLED === "true") {
+		logger.info(`Mail delivery disabled, skipping "${subject}" to ${to}`);
+		return { accepted: [to], rejected: [] } as unknown as SMTPSentMessageInfo;
+	}
+
 	try {
 		const result = await transporter.sendMail({
 			from: '"JDR-Poly Info" <no-reply@jdrpoly.ch>',
