@@ -20,8 +20,9 @@ jobs:
 
       - run: npm ci
 
-      # The build reads the same configuration as a developer machine.
-      - run: cp .env.example .env
+      # Only the static values are needed to build, and the image build takes
+      # them from build.env too (the version comes from a build argument).
+      - run: echo "PUBLIC_WEBSITE_VERSION=v.ci" >> build.env
 
       - run: npm run lint
       - run: npm run check
