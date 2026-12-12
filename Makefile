@@ -2,7 +2,11 @@ docker:
 	docker build -t jdrpoly-web .
 
 db:
-	@export $(grep -v '^#' .env | xargs) > /dev/null && docker compose --project-directory ./dev up -d db
+	npm run db:up
+	npm run db:migrate
 
 db_down:
-	@docker compose --project-directory ./dev down db
+	npm run db:down
+
+db_reset:
+	npm run db:reset

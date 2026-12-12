@@ -1,0 +1,32 @@
+# Local development database only. The application itself runs on the host
+# (`npm run dev`), so there is no app service here.
+#
+# Values are interpolated from .env, with the same defaults as .env.example,
+# so `npm run db:up` works even before .env exists.
+name: jdrpoly-dev
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    command: ["postgres", "-c", "log_statement=all"]
+    environment:
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
+      - POSTGRES_DB=${DB_NAME:-jdrpoly_dev}
+      - PGDATA=/data/postgres
+    volumes:
+      - db:/data/postgres
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    healthcheck:
+      # check over TCP: during the first-boot initdb the temporary server only
+      # listens on the unix socket, and pg_isready would report healthy too early
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  db:
+    name: jdrpoly-dev-db-data

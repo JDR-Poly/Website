@@ -1,6 +1,7 @@
 static/data/*
 build/*
 .env*
+!.env.example
 
 # Logs
 logs
