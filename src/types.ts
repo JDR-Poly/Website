@@ -1,6 +1,6 @@
 /** @format */
 
-import type { Role } from "$lib/userPermissions";
+import type { Role } from "#lib/userPermissions.js";
 
 /**
  * An event is a schelduled soiree
@@ -82,7 +82,7 @@ type MembershipCode = {
 	email_sent: Date;
 };
 
-type Semesters = 'autumn' | 'spring' | 'all'; // semesters of an academic year
+type Semesters = "autumn" | "spring" | "all"; // semesters of an academic year
 type Id = number;
 type DateString = string; //A date stored as string
 
@@ -90,12 +90,23 @@ type DateString = string; //A date stored as string
  * Global settings
  */
 type GlobalSettings = {
-	gsheet_id: string,
-	gsheet_sync_enabled: boolean,
-	code_validity_days: number,
-	discord_link: string,
-	telegram_link: string,
-	instagram_link: string
-}
+	gsheet_id: string;
+	gsheet_sync_enabled: boolean;
+	code_validity_days: number;
+	discord_link: string;
+	telegram_link: string;
+	instagram_link: string;
+};
 
-export type { User, Event, Id, Semesters, DateString, Committee, HonorMember, Book, MembershipCode, GlobalSettings };
+export type {
+	User,
+	Event,
+	Id,
+	Semesters,
+	DateString,
+	Committee,
+	HonorMember,
+	Book,
+	MembershipCode,
+	GlobalSettings,
+};

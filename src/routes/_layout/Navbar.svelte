@@ -2,9 +2,9 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
 	import Dropdown from "./Dropdown.svelte";
-	import IconButton from "$components/IconButton.svelte";
-	import { goto, invalidateAll } from "$app/navigation";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import IconButton from "#components/IconButton.svelte";
+	import { goto, refreshAll } from "$app/navigation";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "../$types";
 
 	export let data: PageData;
@@ -14,7 +14,7 @@
 	async function logout() {
 		await fetch("/api/auth/logout", { method: "POST" });
 		await goto("/");
-		invalidateAll();
+		refreshAll();
 	}
 
 	function closeNavBar() {
@@ -23,7 +23,7 @@
 </script>
 
 <div class="topnav" class:responsive>
-	<a href="/" on:click={closeNavBar}>
+	<a href="/" onclick={closeNavBar}>
 		<img src="/images/logo-white.svg" alt="Logo JDR-Poly" id="svg" width="150" height="64" />
 	</a>
 
@@ -35,12 +35,12 @@
 		/>
 	</div>
 
-	<a href="/" class="nav-link nav-button" on:click={closeNavBar}>
+	<a href="/" class="nav-link nav-button" onclick={closeNavBar}>
 		<Icon icon="material-symbols:home-outline" style="font-size: 24px;margin-right: 2px;" />
 		<p>Accueil</p>
 	</a>
 
-	<a href="/events" class="nav-link nav-button" on:click={closeNavBar}>
+	<a href="/events" class="nav-link nav-button" onclick={closeNavBar}>
 		<Icon icon="material-symbols:event-outline-rounded" style="font-size: 24px;margin-right: 2px;" />
 		<p>Événements</p>
 	</a>
@@ -69,7 +69,7 @@
 					},
 					link: "/infos/plan",
 				},
-				
+
 				{
 					element: {
 						prefix_icon: "material-symbols:description-outline",
@@ -122,7 +122,7 @@
 		}}
 	/>
 
-	<a href="/books" class="nav-link nav-button" on:click={closeNavBar}>
+	<a href="/books" class="nav-link nav-button" onclick={closeNavBar}>
 		<Icon icon="material-symbols:book" style="font-size: 24px;margin-right: 2px;" />
 		<p>Bibliothèque</p>
 	</a>
@@ -164,7 +164,7 @@
 			/>
 		{/if}
 		{#if hasRolePermission(UserPermission.SETTINGS_PANEL, data.user?.role)}
-			<a href="/admin/settings" class="nav-link nav-button" on:click={closeNavBar}>
+			<a href="/admin/settings" class="nav-link nav-button" onclick={closeNavBar}>
 				<Icon icon="material-symbols:build" style="font-size: 24px;margin-right: 2px;" />
 				<p>Settings</p>
 			</a>
@@ -214,7 +214,7 @@
 			/>
 		</div>
 	{:else}
-		<a class="log-button nav-button" href="/auth/login" on:click={closeNavBar}>
+		<a class="log-button nav-button" href="/auth/login" onclick={closeNavBar}>
 			<Icon
 				icon="material-symbols:login-rounded"
 				style="font-size: 24px;margin-right: 4px; color:white;s"
@@ -244,7 +244,7 @@
 		align-content: center;
 		align-items: center;
 	}
-	
+
 	.topnav {
 		background-color: #030528;
 		overflow: hidden;

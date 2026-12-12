@@ -1,7 +1,7 @@
 /** @format */
 
 import type { RequestEvent } from "@sveltejs/kit";
-import { global_settings } from "$lib/server/settings";
+import { global_settings } from "#lib/server/settings.js";
 
 /** @type {import('./$types').LayoutServerLoad} */
 export async function load({ locals }: RequestEvent) {

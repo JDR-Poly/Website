@@ -1,11 +1,11 @@
 <!-- @format -->
 <script lang="ts">
 	import type { PageData } from "./$types";
-	import type { Event } from "$gtypes";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
-	import { page } from "$app/stores";
+	import type { Event } from "#gtypes";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
+	import { page } from "$app/state";
 	import { goto } from "$app/navigation";
-	import IconButton from "$components/IconButton.svelte";
+	import IconButton from "#components/IconButton.svelte";
 	import DataTable from "./data-table.svelte";
 
 	export let data: PageData;
@@ -16,7 +16,7 @@
 <main>
 	<div class="container mx-auto py-10">
 		<h2>Événements :</h2>
-		<DataTable {events}/>
+		<DataTable {events} />
 	</div>
 
 	{#if hasRolePermission(UserPermission.CREATE_EVENT, data.user?.role)}

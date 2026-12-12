@@ -1,12 +1,12 @@
 <!-- @format -->
 <script lang="ts">
-	import type { User } from "$gtypes";
-	import { error } from "$lib/stores";
-	import { page } from "$app/stores";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import type { User } from "#gtypes";
+	import { error } from "#lib/stores.js";
+	import { page } from "$app/state";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "./$types";
 	import DataTable from "./data-table.svelte";
-	import { Button } from "$lib/components/ui/button";
+	import { Button } from "#lib/components/ui/button/index.js";
 
 	export let data: PageData;
 
@@ -53,7 +53,7 @@
 	async function search(number: number, index: number): Promise<User[]> {
 		try {
 			loaded = false;
-			let userListURL = new URL($page.url.origin + "/api/users/search");
+			let userListURL = new URL(page.url.origin + "/api/users/search");
 			userListURL.searchParams.append("number", number as any);
 			userListURL.searchParams.append("index", index as any);
 			userListURL.searchParams.append("searchText", searchText);
@@ -76,8 +76,7 @@
 		}
 	}
 
-	let canSeeEmail =
-		data.authenticated && hasRolePermission(UserPermission.SEE_MAIL, data.user.role);
+	let canSeeEmail = data.authenticated && hasRolePermission(UserPermission.SEE_MAIL, data.user?.role);
 	let loaded = true;
 </script>
 
@@ -90,7 +89,8 @@
 		<h2>Utilisateurs</h2>
 
 		<form
-			on:submit|preventDefault={async () => {
+			onsubmit={async (event) => {
+				event.preventDefault();
 				index = 0;
 				loaded = false;
 				users = await search(100, index);
@@ -102,7 +102,7 @@
 		>
 			<div
 				class="searchBar mr-4"
-				on:focusout={(event) => {
+				onfocusout={(event) => {
 					setTimeout(() => {
 						selectedIndex = -1;
 						usersSearchBar = [];
@@ -113,23 +113,23 @@
 					type="text"
 					placeholder="Chercher un utilisateur"
 					bind:value={searchText}
-					on:input={inputChange}
-					on:keydown={onKeypressInput}
+					oninput={inputChange}
+					onkeydown={onKeypressInput}
 				/>
 				<div class="searchBar-items">
 					{#each usersSearchBar as result, i}
-						<a href="/users/profile/{result.id}"
-							><div class={i == selectedIndex ? "searchBar-active" : ""}>
+						<a href="/users/profile/{result.id}">
+							<div class={i == selectedIndex ? "searchBar-active" : ""}>
 								<strong>{result.name}</strong>
-							</div></a
-						>
+							</div>
+						</a>
 					{/each}
 				</div>
 			</div>
 			<Button type="submit" variant={"outline"}>Chercher</Button>
 		</form>
 
-		<DataTable {users} pageSize={data.pageSize}/>
+		<DataTable {users} pageSize={data.pageSize} />
 	</div>
 </main>
 

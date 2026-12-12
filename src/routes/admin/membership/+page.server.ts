@@ -1,15 +1,15 @@
 /** @format */
 
-import { sendMail } from "$lib/server/mailClient";
-import { updateMemberPeriod } from "$lib/server/memberPeriod";
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, Roles, UserPermission } from "$lib/userPermissions";
+import { sendMail } from "#lib/server/mailClient.js";
+import { updateMemberPeriod } from "#lib/server/memberPeriod.js";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, Roles, UserPermission } from "#lib/userPermissions.js";
 import type { Actions, PageServerLoad } from "./$types";
 import { v4 as uuid } from "uuid";
 import { error, fail, redirect } from "@sveltejs/kit";
 import { readFile } from "fs/promises";
-import { Period } from "$lib/publicMemberPeriod";
-import { __envDir } from "$lib/utils";
+import { Period } from "#lib/publicMemberPeriod.js";
+import { __envDir } from "#lib/utils.js";
 
 export const load = (async ({ locals }) => {
 	if (!locals.authenticated || !hasRolePermission(UserPermission.GRANT_ROLE_MEMBER, locals.user?.role)) {
@@ -61,7 +61,7 @@ export const actions = {
 
 		//Add periods to users with account
 		users.forEach((user) => {
-			let period = new Period(user.member_start, user.member_stop);
+			const period = new Period(user.member_start, user.member_stop);
 			period.addSemesters(periodsNumber);
 
 			user.role = Roles[user.role];
@@ -85,7 +85,7 @@ export const actions = {
 async function createAndSendMemberCodes(emails: string[], periodsNumber: number): Promise<string[]> {
 	const mailsError: string[] = [];
 	const promises: Promise<string>[] = [];
-	let mailContent = await readFile(__envDir + "mails/memberCode.html", { encoding: "utf8" });
+	const mailContent = await readFile(__envDir + "mails/memberCode.html", { encoding: "utf8" });
 	emails.forEach((email) => {
 		try {
 			const code = uuid();
@@ -99,7 +99,7 @@ async function createAndSendMemberCodes(emails: string[], periodsNumber: number)
 			);
 
 			const promise = (async () => {
-				let userContent = mailContent.replace("%CODE%", code);
+				const userContent = mailContent.replace("%CODE%", code);
 				const res = await sendMail(email, "JDR-Poly: Code de membre", userContent);
 				if (res instanceof Error) return email;
 				else return "";

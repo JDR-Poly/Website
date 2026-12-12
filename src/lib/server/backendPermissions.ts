@@ -1,6 +1,6 @@
 /** @format */
 
-import type { Id } from "$gtypes";
+import type { Id } from "#gtypes";
 import { Role, Roles } from "../userPermissions";
 import { db } from "./postgresClient";
 

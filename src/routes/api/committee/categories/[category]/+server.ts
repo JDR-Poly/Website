@@ -1,9 +1,9 @@
 /** @format */
 
 import { error, json } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import type { RequestHandler } from "./$types";
-import { logger } from "$lib/server/logger";
+import { logger } from "#lib/server/logger.js";
 
 /**
  * Get all the committees of a category

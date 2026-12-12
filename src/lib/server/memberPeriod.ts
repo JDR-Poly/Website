@@ -1,12 +1,12 @@
 /** @format */
 
-import type { Id } from "$gtypes";
+import type { Id } from "#gtypes";
 import { sendMail } from "./mailClient";
 import { db } from "./postgresClient";
 import { readFile } from "fs";
-import type { Period } from "$lib/publicMemberPeriod";
-import { __envDir } from "$lib/utils";
-import { Role, Roles } from "$lib/userPermissions";
+import type { Period } from "#lib/publicMemberPeriod.js";
+import { __envDir } from "#lib/utils.js";
+import { Role, Roles } from "#lib/userPermissions.js";
 import { logger } from "./logger";
 
 /**

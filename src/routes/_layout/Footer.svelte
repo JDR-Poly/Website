@@ -1,15 +1,12 @@
 <!-- @format -->
 <script lang="ts">
 	import { applyAction, enhance } from "$app/forms";
-	import { error, info } from "$lib/stores";
+	import { error, info } from "#lib/stores.js";
 	import { Turnstile } from "svelte-turnstile";
 	import Icon from "@iconify/svelte";
-	import { Textarea } from "$lib/components/ui/textarea";
-	import Input from "$components/ui/input/input.svelte";
-	import {
-		PUBLIC_TURNSTILE_KEY,
-		PUBLIC_WEBSITE_VERSION,
-	} from '$env/static/public';
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
+	import Input from "#components/ui/input/input.svelte";
+	import { PUBLIC_TURNSTILE_KEY, PUBLIC_WEBSITE_VERSION } from "$app/env/public";
 
 	export let discord_link: string = "";
 	export let telegram_link: string = "";
@@ -25,19 +22,18 @@
 	<div id="contact" class="block md:flex">
 		<div
 			id="form"
-			class="max-md:border-b-2 max-md:pb-8 md:border-r-2 border-cprimary w-full md:w-3/5 md:pr-12"
+			class="w-full border-cprimary max-md:border-b-2 max-md:pb-8 md:w-3/5 md:border-r-2 md:pr-12"
 		>
 			<!-- Nouveau paragraphe avec le lien Q&A -->
 			<p class="questions-link">
-				Vous avez des questions ? 
+				Vous avez des questions ?
 				<a href="/infos/faq" target="_blank" rel="noopener noreferrer">Consulter notre Q&A</a>
-			  </p>
-			  
-			  
+			</p>
+
 			<form
 				method="POST"
 				action="/contact?/sendMail"
-				use:enhance={({}) => {
+				use:enhance={() => {
 					return async ({ result, update }) => {
 						if (result.type == "success") {
 							$info = "Le mail a correctement été envoyé.";
@@ -50,11 +46,11 @@
 					};
 				}}
 			>
-				<div id="info" class="flex my-2">
+				<div id="info" class="my-2 flex">
 					<Input type="email" placeholder="Email" class="mx-0.5" bind:value={email} name="email" />
 					<Input type="text" placeholder="Nom" class="mx-0.5" bind:value={name} name="name" />
 				</div>
-				<div id="textarea" class="h-fit mb-3">
+				<div id="textarea" class="mb-3 h-fit">
 					<Textarea name="text" bind:value={message} placeholder="Message" class="h-40" />
 				</div>
 
@@ -72,21 +68,21 @@
 					<Icon
 						icon="material-symbols:mail-outline"
 						inline={true}
-						class="inline-block mr-2 icon-bigger"
+						class="icon-bigger mr-2 inline-block"
 					/>
 					<a href="mailto:comite@jdrpoly.ch">comite@jdrpoly.ch</a>
 				</div>
 				<!-- Telegram -->
 				{#if telegram_link}
 					<div class="mb-3">
-						<Icon icon="mdi:telegram" inline={true} class="inline-block mr-2 icon-bigger" />
+						<Icon icon="mdi:telegram" inline={true} class="icon-bigger mr-2 inline-block" />
 						<a href={telegram_link} target="_blank" rel="noopener noreferrer">@jdrpoly</a>
 					</div>
 				{/if}
 				<!-- Instagram -->
 				{#if instagram_link}
 					<div class="mb-3">
-						<Icon icon="mdi:instagram" inline={true} class="inline-block mr-2 icon-bigger" />
+						<Icon icon="mdi:instagram" inline={true} class="icon-bigger mr-2 inline-block" />
 						<a href={instagram_link} target="_blank" rel="noopener noreferrer">
 							Suivez-nous sur Instagram
 						</a>
@@ -95,11 +91,7 @@
 				<!-- Discord -->
 				{#if discord_link}
 					<div>
-						<Icon
-							icon="mdi:discord"
-							inline={true}
-							class="inline-block mr-2 icon-bigger"
-						/>
+						<Icon icon="mdi:discord" inline={true} class="icon-bigger mr-2 inline-block" />
 						<a href={discord_link} target="_blank" rel="noopener noreferrer">
 							Rejoignez notre Discord
 						</a>
@@ -109,9 +101,15 @@
 			<!-- Catégorie "Social" -->
 			<section class="pt-5 pl-8">
 				<h3 class="md-3">Bugs ou améliorations</h3>
-				Si vous rencontrez un bug ou avez une améliorations à proposer, n'hesitez pas
-				à nous contacter par issue sur notre
-				<a href="https://github.com/JDR-Poly/Website/issues" target="_blank" rel="noopener noreferrer">github</a>.
+				Si vous rencontrez un bug ou avez une améliorations à proposer, n'hesitez pas à nous contacter par
+				issue sur notre
+				<a
+					href="https://github.com/JDR-Poly/Website/issues"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					github
+				</a>.
 			</section>
 		</div>
 	</div>
@@ -120,15 +118,16 @@
 			© JDR-Poly 2015-2025. All rights reserved. | Home page design: Inspired by <a
 				href="http://html5up.net/"
 				target="_blank"
-				rel="noreferrer">HTML5 UP</a
+				rel="noreferrer"
 			>
+				HTML5 UP
+			</a>
 		</p>
 		<p class="font-bold">
 			version: {PUBLIC_WEBSITE_VERSION}
 		</p>
 	</div>
 </footer>
-
 
 <style lang="scss">
 	footer {
@@ -165,42 +164,39 @@
 		/* Slightly bigger font, all in one line */
 		font-size: 1.3rem;
 		font-weight: bold;
-		color: black;           /* Text in black */
-		margin-bottom: 1rem;    /* Space below the line */
+		color: black; /* Text in black */
+		margin-bottom: 1rem; /* Space below the line */
 
 		a {
-			color: blue;          /* Link in blue */
+			color: blue; /* Link in blue */
 			text-decoration: underline;
-			font-weight: normal;  /* Regular weight for the link text */
+			font-weight: normal; /* Regular weight for the link text */
 
 			&:hover {
-			color: darkblue;    /* Slightly darker blue on hover */
+				color: darkblue; /* Slightly darker blue on hover */
 			}
 		}
 	}
 
-
-
 	#links {
-	section {
+		section {
 			margin-bottom: 2em; // Adds space between sections
 
 			h3 {
-			font-weight: 600;
-			line-height: 1.65;
-			font-size: 27px;
-			letter-spacing: 0.025em;
+				font-weight: 600;
+				line-height: 1.65;
+				font-size: 27px;
+				letter-spacing: 0.025em;
 			}
 
 			a {
-			border-bottom: dotted 1px;
-			text-decoration: none;
-			letter-spacing: 0.1em;
-			font-size: 18px;
+				border-bottom: dotted 1px;
+				text-decoration: none;
+				letter-spacing: 0.1em;
+				font-size: 18px;
 			}
 		}
 	}
-
 
 	#bottom {
 		text-align: center;
@@ -215,5 +211,4 @@
 	:global(.icon-bigger) {
 		font-size: 35px;
 	}
-
 </style>

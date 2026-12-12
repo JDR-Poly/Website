@@ -1,6 +1,6 @@
 <!-- @format -->
 <script lang="ts">
-	import type { Event } from "$gtypes";
+	import type { Event } from "#gtypes";
 	import ImageB64 from "./ImageB64.svelte";
 
 	export let event: Event;
@@ -31,7 +31,9 @@
 		background-color: $secondary;
 		padding: 2em 2em 7em 2em;
 		color: black;
-		box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+		box-shadow:
+			0 4px 8px 0 rgba(0, 0, 0, 0.2),
+			0 6px 20px 0 rgba(0, 0, 0, 0.19);
 		color: #353535;
 		position: relative;
 		border-radius: 8px;

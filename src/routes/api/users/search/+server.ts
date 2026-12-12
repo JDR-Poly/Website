@@ -1,8 +1,8 @@
 /** @format */
 
 import { error, json } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import type { RequestHandler } from "./$types";
 
 /**

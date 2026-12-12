@@ -2,18 +2,18 @@
 <script lang="ts">
 	import Category from "./Category.svelte";
 	import { writable, type Readable } from "svelte/store";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import type { PageData } from "./$types";
-	import IconButton from "$components/IconButton.svelte";
-	import { page } from "$app/stores";
-	import * as Accordion from "$lib/components/ui/accordion/index.js";
-	import Add from './Add.svelte'
+	import IconButton from "#components/IconButton.svelte";
+	import { page } from "$app/state";
+	import * as Accordion from "#lib/components/ui/accordion/index.js";
+	import Add from "./Add.svelte";
 
 	export let data: PageData;
 
 	const openAddDialog = writable(false);
 
-	let openAccordions = writable([data.categories[0]])
+	let openAccordions = writable([data.categories[0]]);
 </script>
 
 <svelte:head>
@@ -24,16 +24,16 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Comité | JDR-Poly" />
 	<meta property="og:description" content="Comité de JDR-Poly, commission de l'Agepoly." />
 </svelte:head>
 
 <main>
 	<h2>Comité :</h2>
-	<Accordion.Root  class="w-full" value={$openAccordions}>
+	<Accordion.Root type="multiple" class="w-full" value={$openAccordions}>
 		{#each data.categories as category}
-			<Category {category} {openAccordions} {data}/>
+			<Category {category} {openAccordions} {data} />
 		{/each}
 	</Accordion.Root>
 </main>

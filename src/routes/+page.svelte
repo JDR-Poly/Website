@@ -1,14 +1,14 @@
 <!-- @format -->
 <script lang="ts">
-	import EventCard from "$components/EventCard.svelte";
+	import EventCard from "#components/EventCard.svelte";
 	import Icon from "@iconify/svelte";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 
 	import { fade } from "svelte/transition";
-	import type { Event } from "$gtypes";
-	import { error, info, warning } from "$lib/stores";
+	import type { Event } from "#gtypes";
+	import { error, info, warning } from "#lib/stores.js";
 	import { onMount } from "svelte";
-	import { goto, invalidateAll, replaceState } from "$app/navigation";
+	import { goto, refreshAll } from "$app/navigation";
 
 	async function loadEvents() {
 		return fetch("/api/events?limit=4")
@@ -27,16 +27,15 @@
 	async function validate_code(code: string) {
 		await fetch("/api/codes/validate", {
 			method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({
-					code
-				}),
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({
+				code,
+			}),
 		})
 			.then((res) => {
-				if (res.ok)
-					$info = "Code membre validé !";
+				if (res.ok) $info = "Code membre validé !";
 				else {
 					switch (res.status) {
 						case 404:
@@ -48,22 +47,23 @@
 						default:
 							$error = "Erreur validation, veuillez valider code à la main";
 							break;
-					};
+					}
 				}
 			})
 			.catch(() => {
 				$error = "Erreur validation de code";
-			})
+			});
 	}
 
 	onMount(() => {
-		const code = $page.url.searchParams.get("code");
+		const url = new URL(page.url.href);
+		const code = url.searchParams.get("code");
 		if (code) {
 			validate_code(code);
-			$page.url.searchParams.delete("code");
-			replaceState($page.url, {})
+			url.searchParams.delete("code");
+			goto(url, { shallow: true, replace: true, state: {} });
 		}
-	})
+	});
 </script>
 
 <svelte:head>
@@ -77,7 +77,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Accueil | JDR-Poly" />
 	<meta
 		property="og:description"
@@ -206,9 +206,14 @@
 	}
 
 	#main {
-		background-image: url("/images/main/dark-tl.svg"), url("/images/main/dark-tr.svg"),
-			url("/images/main/dark-bl.svg"), url("/images/main/dark-br.svg");
-		background-position: top left, top right, bottom left, bottom right;
+		background-image:
+			url("/images/main/dark-tl.svg"), url("/images/main/dark-tr.svg"), url("/images/main/dark-bl.svg"),
+			url("/images/main/dark-br.svg");
+		background-position:
+			top left,
+			top right,
+			bottom left,
+			bottom right;
 		background-repeat: no-repeat;
 		background-size: 25em;
 		padding: 7em 0 0 0;

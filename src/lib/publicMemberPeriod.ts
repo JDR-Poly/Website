@@ -1,6 +1,6 @@
 /** @format */
 
-import type { DateString, Semesters } from "$gtypes";
+import type { DateString, Semesters } from "#gtypes";
 
 /**
  * A period represent the time between which
@@ -45,8 +45,7 @@ class Period {
 	}
 
 	overlaps(period: Period): boolean {
-		if (this.stop < period.start || period.stop < this.start)
-			return false;
+		if (this.stop < period.start || period.stop < this.start) return false;
 		return true;
 	}
 
@@ -65,8 +64,8 @@ class Period {
 }
 
 export function periodFromYearSemesters(year: number, semesters: Semesters): Period {
-	const start = semesters === 'spring' ? new Date((year+1), 0, 0) : new Date(year, 7, 0);
-	const stop = semesters === 'autumn' ? new Date((year+1), 0, 30) : new Date((year+1), 7, 30);
+	const start = semesters === "spring" ? new Date(year + 1, 0, 0) : new Date(year, 7, 0);
+	const stop = semesters === "autumn" ? new Date(year + 1, 0, 30) : new Date(year + 1, 7, 30);
 	return new Period(start, stop);
 }
 

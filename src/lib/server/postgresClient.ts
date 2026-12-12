@@ -1,21 +1,21 @@
 /** @format */
 
 import pgPromise from "pg-promise";
-import { env } from "$env/dynamic/private";
+import { DB_IP, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER } from "$app/env/private";
 import { schedule } from "node-cron";
 import { logger } from "./logger";
-import { building } from "$app/environment";
+import { building } from "$app/env";
 
 const pgp = pgPromise();
 
 //The !building trick prevent call to env ($env/dynamic/private) while doing prerendering, thus preventing a crash.
 const creditentials = !building
 	? {
-			host: env.DB_IP,
-			port: parseInt(env.DB_PORT || "5432"),
-			database: env.DB_NAME,
-			user: env.DB_USER,
-			password: env.DB_PASSWORD,
+			host: DB_IP,
+			port: parseInt(DB_PORT || "5432"),
+			database: DB_NAME,
+			user: DB_USER,
+			password: DB_PASSWORD,
 			max: 50,
 		}
 	: {

@@ -1,18 +1,18 @@
 <!-- @format -->
 <script lang="ts">
 	import type { PageData } from "./$types";
-	import type { MembershipCode, Semesters } from "$gtypes";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import type { MembershipCode, Semesters } from "#gtypes";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import DataTable from "./data-table.svelte";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import * as Select from "$lib/components/ui/select";
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Label } from "$lib/components/ui/label";
-	import { error, info, warning } from "$lib/stores";
-	import { invalidateAll } from "$app/navigation";
-	import { validateEmail } from "$lib/validate";
-	import { Period, periodFromYearSemesters } from "$lib/publicMemberPeriod";
+	import * as Dialog from "#lib/components/ui/dialog/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { error, info, warning } from "#lib/stores.js";
+	import { refreshAll } from "$app/navigation";
+	import { validateEmail } from "#lib/validate.js";
+	import { Period, periodFromYearSemesters } from "#lib/publicMemberPeriod.js";
 
 	export let data: PageData;
 
@@ -29,12 +29,12 @@
 
 	// Form fields
 	let email = "";
-	let selectedPeriod: { value: number, label: string } | undefined = undefined;
+	let selectedPeriod: string | undefined = undefined;
 
 	//Post parameters
 	const year = now.getFullYear() + (is_first_year_half ? -1 : 0);
 	let semesters: Semesters;
-	$: semesters = show_1_period ? 'spring' : (selectedPeriod?.value === 2 ? 'all' : 'autumn');
+	$: semesters = show_1_period ? "spring" : selectedPeriod === "2" ? "all" : "autumn";
 	$: period_dates = periodFromYearSemesters(year, semesters);
 
 	const dateFormater = new Intl.DateTimeFormat("fr-FR", {
@@ -42,17 +42,17 @@
 		timeZone: "Europe/Paris",
 	});
 
-	const periodOptions = show_1_period ? [
-		{ value: 1, label: "1 Semestre" }
-	] : [
-		{ value: 1, label: "1 Semestre" },
-		{ value: 2, label: "2 Semestres" },
-	];
+	const periodOptions = show_1_period
+		? [{ value: "1", label: "1 Semestre" }]
+		: [
+				{ value: "1", label: "1 Semestre" },
+				{ value: "2", label: "2 Semestres" },
+			];
 
 	function openCreateModal() {
 		// Reset form
 		email = "";
-		selectedPeriod = periodOptions[periodOptions.length - 1];
+		selectedPeriod = periodOptions[periodOptions.length - 1].value;
 		dialogOpen = true;
 	}
 
@@ -88,11 +88,9 @@
 			} else {
 				dialogOpen = false;
 				// Reload the page to show the new code
-				invalidateAll();
-				if (response.status === 201)
-					$info = "Code envoyé avec succès!";
-				else
-					$info = "Statut membre octroyé directement!";
+				refreshAll();
+				if (response.status === 201) $info = "Code envoyé avec succès!";
+				else $info = "Statut membre octroyé directement!";
 			}
 		} catch (err) {
 			$error = "Erreur lors de la création du code";
@@ -113,9 +111,7 @@
 			<DataTable {codes}>
 				<div slot="actions">
 					{#if hasRolePermission(UserPermission.GRANT_ROLE_MEMBER, data.user?.role)}
-						<Button on:click={openCreateModal}>
-							Envoyez un code membre
-						</Button>
+						<Button onclick={openCreateModal}>Envoyez un code membre</Button>
 					{/if}
 				</div>
 			</DataTable>
@@ -146,29 +142,30 @@
 			<div class="grid grid-cols-4 items-center gap-4">
 				<Label for="period" class="text-right">Semestres</Label>
 				<div class="col-span-3">
-					<Select.Root bind:selected={selectedPeriod}>
+					<Select.Root type="single" bind:value={selectedPeriod}>
 						<Select.Trigger class="w-full">
-							<Select.Value placeholder="Sélectionner les semestres"/>
+							{periodOptions.find((option) => option.value === selectedPeriod)?.label ??
+								"Sélectionner les semestres"}
 						</Select.Trigger>
 						<Select.Content>
 							{#each periodOptions as option}
-							<Select.Item value={option.value} label={option.label}>
-								{option.label}
-							</Select.Item>
+								<Select.Item value={option.value} label={option.label}>
+									{option.label}
+								</Select.Item>
 							{/each}
 						</Select.Content>
 					</Select.Root>
 				</div>
 			</div>
 			<div class="flex items-center justify-end space-x-4 py-4">
-				<Label class="text-right">{dateFormater.format(period_dates.start)} - {dateFormater.format(period_dates.stop)}</Label>
+				<Label class="text-right">
+					{dateFormater.format(period_dates.start)} - {dateFormater.format(period_dates.stop)}
+				</Label>
 			</div>
 		</div>
 		<Dialog.Footer>
-			<Button variant="outline" on:click={() => (dialogOpen = false)}>
-				Annuler
-			</Button>
-			<Button on:click={handleCreateCode} disabled={isSubmitting}>
+			<Button variant="outline" onclick={() => (dialogOpen = false)}>Annuler</Button>
+			<Button onclick={handleCreateCode} disabled={isSubmitting}>
 				{isSubmitting ? "Création..." : "Créer"}
 			</Button>
 		</Dialog.Footer>

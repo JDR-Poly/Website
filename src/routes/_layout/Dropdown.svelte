@@ -33,7 +33,7 @@
 <div class="dropdown" class:responsive>
 	<button
 		class="drop-btn drop-element"
-		on:click={() => {
+		onclick={() => {
 			if (responsive) {
 				open = !open;
 			}
@@ -47,7 +47,7 @@
 	</button>
 	<div class="drop-content" class:closed={!open}>
 		{#each data.links as element}
-			<a href={element.link} class="drop-link drop-element" on:click={closeNavBar}>
+			<a href={element.link} class="drop-link drop-element" onclick={closeNavBar}>
 				{#if element.element.prefix_icon}
 					<Icon icon={element.element.prefix_icon} style="font-size: 24px; margin-right: 2px;" />
 				{/if}
@@ -56,7 +56,7 @@
 		{/each}
 		{#if data.actions}
 			{#each data.actions as ddaction}
-				<button on:click={ddaction.action()} class="drop-link drop-element">
+				<button onclick={ddaction.action()} class="drop-link drop-element">
 					{#if ddaction.element.prefix_icon}
 						<Icon
 							icon={ddaction.element.prefix_icon}

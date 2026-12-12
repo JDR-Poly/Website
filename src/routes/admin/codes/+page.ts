@@ -1,6 +1,6 @@
 /** @format */
 
-import type { MembershipCode } from "$gtypes";
+import type { MembershipCode } from "#gtypes";
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ fetch }) => {

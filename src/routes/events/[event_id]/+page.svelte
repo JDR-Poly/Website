@@ -1,25 +1,24 @@
 <!-- @format -->
 <script lang="ts">
-	import { error, warning, info } from "$lib/stores";
-	import { page } from "$app/stores";
-	import { hasRolePermission, Role, Roles, UserPermission } from "$lib/userPermissions";
+	import { error, warning, info } from "#lib/stores.js";
+	import { page } from "$app/state";
+	import { hasRolePermission, Role, Roles, UserPermission } from "#lib/userPermissions.js";
 	import { goto } from "$app/navigation";
-	import { error as messageError } from "$lib/stores";
-	import type { User } from "$gtypes";
+	import { error as messageError } from "#lib/stores.js";
+	import type { User } from "#gtypes";
 	import Edit from "./Edit.svelte";
 	import { writable } from "svelte/store";
-	import ImageB64 from "$components/ImageB64.svelte";
+	import ImageB64 from "#components/ImageB64.svelte";
 	import type { PageData } from "./$types";
-	import IconButton from "$components/IconButton.svelte";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import Button from "$components/ui/button/button.svelte";
-
+	import IconButton from "#components/IconButton.svelte";
+	import * as Dialog from "#lib/components/ui/dialog/index.js";
+	import Button from "#components/ui/button/button.svelte";
 
 	export let data: PageData;
 
 	let openDeleteConfirmDialog = writable(false);
 	const openEditDialog = writable(false);
-	const { event_id } = $page.params;
+	const { event_id } = page.params;
 
 	function translateRole(role?: Role) {
 		if (!role?.name) return "ERROR";
@@ -71,8 +70,8 @@
 			});
 	}
 
-	function eventHasUser(): Boolean {
-		if(!data.authenticated) return false
+	function eventHasUser(): boolean {
+		if (!data.authenticated) return false;
 		return data.subscribed.map((v) => v.id).includes(data.user!.id);
 	}
 
@@ -105,7 +104,7 @@
 	 */
 	async function search(number: number, index: number): Promise<User[]> {
 		try {
-			let userListURL = new URL($page.url.origin + "/api/users/search");
+			let userListURL = new URL(page.url.origin + "/api/users/search");
 			userListURL.searchParams.append("number", number as any);
 			userListURL.searchParams.append("index", index as any);
 			userListURL.searchParams.append("searchText", searchUserToAdd);
@@ -147,7 +146,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content={`${data.event.title} | JDR-Poly`} />
 	<meta
 		property="og:description"
@@ -234,7 +233,7 @@
 									icon="material-symbols:close"
 									action={() => {
 										let urlForceDeleteSubscribedUser = new URL(
-											$page.url.origin + "/api/admin/events/" + event_id + "/subscribe",
+											page.url.origin + "/api/admin/events/" + event_id + "/subscribe",
 										);
 										urlForceDeleteSubscribedUser.searchParams.append(
 											"userId",
@@ -259,7 +258,7 @@
 					{#if hasRolePermission(UserPermission.SUBSCRIBE_USER_TO_EVENT, data.user?.role)}
 						<div
 							id="addUser"
-							on:focusout={(event) => {
+							onfocusout={(event) => {
 								setTimeout(() => {
 									usersResult = [];
 								}, 500);
@@ -269,14 +268,14 @@
 								type="text"
 								placeholder="Utilisateur à ajouter"
 								bind:value={searchUserToAdd}
-								on:input={inputChange}
+								oninput={inputChange}
 							/>
 							<div class="searchBar-items">
 								{#each usersResult as result}
 									<button
-										on:click={() => {
+										onclick={() => {
 											let urlForceAddUser = new URL(
-												$page.url.origin +
+												page.url.origin +
 													"/api/admin/events/" +
 													event_id +
 													"/subscribe",
@@ -303,8 +302,10 @@
 												.catch((err) => {
 													$error = err.message;
 												});
-										}}><strong>{result.name}</strong></button
+										}}
 									>
+										<strong>{result.name}</strong>
+									</button>
 								{/each}
 							</div>
 						</div>
@@ -345,22 +346,35 @@
 			{/if}
 			<Edit event={data.event} open={openEditDialog} />
 
-			<Dialog.Root open={$openDeleteConfirmDialog} onOutsideClick={() => ($openDeleteConfirmDialog = false)}>
+			<Dialog.Root
+				open={$openDeleteConfirmDialog}
+				onOpenChange={(value) => {
+					if (!value) $openDeleteConfirmDialog = false;
+				}}
+			>
 				<Dialog.Content>
 					<Dialog.Header>
 						<Dialog.Title>Supprimer ?</Dialog.Title>
-						<Dialog.Description>Êtes vous sûr de vouloir supprimer cet événement?</Dialog.Description>
+						<Dialog.Description>
+							Êtes vous sûr de vouloir supprimer cet événement?
+						</Dialog.Description>
 					</Dialog.Header>
 					<Dialog.Footer>
 						<Button
-							on:click={() => {
+							onclick={() => {
 								$openDeleteConfirmDialog = false;
-							}}>Annuler</Button
+							}}
 						>
-						<Button on:click={() => {
-							$openDeleteConfirmDialog = false;
-							deleteEvent(data.event.id);
-						}}>Oui</Button>
+							Annuler
+						</Button>
+						<Button
+							onclick={() => {
+								$openDeleteConfirmDialog = false;
+								deleteEvent(data.event.id);
+							}}
+						>
+							Oui
+						</Button>
 					</Dialog.Footer>
 				</Dialog.Content>
 			</Dialog.Root>

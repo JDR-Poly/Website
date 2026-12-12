@@ -1,11 +1,11 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, Roles, UserPermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, Roles, UserPermission } from "#lib/userPermissions.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { __envDir, getByteArrayFromBase64 } from "$lib/utils";
-import type { DateString } from "$gtypes";
+import { __envDir, getByteArrayFromBase64 } from "#lib/utils.js";
+import type { DateString } from "#gtypes";
 
 /**
  * Create an event

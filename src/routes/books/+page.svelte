@@ -2,14 +2,14 @@
 <script lang="ts">
 	import Add from "./Add.svelte";
 	import { writable } from "svelte/store";
-	import { error, warning } from "$lib/stores";
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+	import { error, warning } from "#lib/stores.js";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 	import { __sortByItemOrder } from "./+page";
-	import type { Book } from "$gtypes";
+	import type { Book } from "#gtypes";
 	import type { PageData } from "./$types";
-	import IconButton from "$components/IconButton.svelte";
+	import IconButton from "#components/IconButton.svelte";
 	import Icon from "@iconify/svelte";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import Edit from "./Edit.svelte";
 
 	let openAddDialog = writable(false);
@@ -80,7 +80,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Livres | JDR-Poly" />
 	<meta property="og:description" content="Livres de jeux de rôle empruntable." />
 </svelte:head>

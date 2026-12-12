@@ -2,12 +2,12 @@
 
 import type { RequestEvent, Actions } from "./$types";
 import { error, fail } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { updateMemberPeriod } from "$lib/server/memberPeriod";
-import { Period } from "$lib/publicMemberPeriod";
-import { Role, Roles } from "$lib/userPermissions";
-import type { Id } from "$gtypes";
-import { AlreadyMemberError, InvalidMemberCodeError, validate_code } from "$lib/server/membership";
+import { db } from "#lib/server/postgresClient.js";
+import { updateMemberPeriod } from "#lib/server/memberPeriod.js";
+import { Period } from "#lib/publicMemberPeriod.js";
+import { Role, Roles } from "#lib/userPermissions.js";
+import type { Id } from "#gtypes";
+import { AlreadyMemberError, InvalidMemberCodeError, validate_code } from "#lib/server/membership.js";
 
 type UserDb = {
 	id: Id;
@@ -27,39 +27,45 @@ export const actions = {
 		const form = await request.formData();
 
 		const token: string = form.get("validation_token") as string;
-		if (!locals.user) { throw error(500, { message: "user not found"}) }
-		if (!locals.user.email) { throw error(500, "email missing in user found") }
+		if (!locals.user) {
+			throw error(500, { message: "user not found" });
+		}
+		if (!locals.user.email) {
+			throw error(500, "email missing in user found");
+		}
 
 		const user = {
 			email: locals.user.email,
 			...locals.user,
 			role: Roles[locals.user.role.name],
-		}
+		};
 
-		const res = await db
-			.any("SELECT validation_token, periods FROM members_code WHERE validation_token=$1", [
-			token,
-		]);
+		const res = await db.any(
+			"SELECT validation_token, periods FROM members_code WHERE validation_token=$1",
+			[token],
+		);
 
 		if (res && res.length > 0) {
-			const tokenResult = res[0]
-			
-			await db.none("DELETE FROM members_code WHERE validation_token=$1", [tokenResult.validation_token]); //Delete now invalid token
+			const tokenResult = res[0];
+
+			await db.none("DELETE FROM members_code WHERE validation_token=$1", [
+				tokenResult.validation_token,
+			]); //Delete now invalid token
 
 			//Calculate new member period
-			let period = new Period(user?.member_start, user?.member_stop);
+			const period = new Period(user?.member_start, user?.member_stop);
 			period.addSemesters(tokenResult.periods);
-			updateMemberPeriod({id: user.id, email: user.email, role: user.role}, period);
+			updateMemberPeriod({ id: user.id, email: user.email, role: user.role }, period);
 
 			return {
 				success: true,
-				message: "période membre étendue avec succés"
-			}
+				message: "période membre étendue avec succés",
+			};
 		}
 
 		return await validate_code(locals.user.id, locals.user.email, token)
 			.then((period) => {
-				return {period, success: true};
+				return { period, success: true };
 			})
 			.catch((err) => {
 				switch (err.constructor) {
@@ -70,6 +76,6 @@ export const actions = {
 					default:
 						throw error(500);
 				}
-			})
+			});
 	},
 } satisfies Actions;

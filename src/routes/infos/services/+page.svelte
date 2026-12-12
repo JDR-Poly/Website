@@ -1,7 +1,8 @@
 <!-- @format -->
 <script lang="ts">
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 </script>
+
 <!-- @format -->
 <svelte:head>
 	<!-- Primary Meta Tags -->
@@ -11,7 +12,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Services | JDR-Poly" />
 	<meta property="og:description" content="Services proposées, salles à disposition." />
 </svelte:head>
@@ -25,6 +26,7 @@
 		quelques jours en avance. Les salles sont disponibles pour utilisation de 19h à 22h.
 	</p>
 </main>
+
 <style lang="scss">
 	main {
 		width: 70%;

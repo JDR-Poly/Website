@@ -1,17 +1,18 @@
 <!-- @format -->
 <script lang="ts">
-	import { error } from "$lib/stores";
+	import { error } from "#lib/stores.js";
 	import { applyAction, enhance } from "$app/forms";
-	import * as RadioGroup from "$lib/components/ui/radio-group";
-	import { Label } from "$lib/components/ui/label";
-	import { Textarea } from "$lib/components/ui/textarea";
-	import { Button } from "$lib/components/ui/button";
-	import type { PageData, ActionData } from './$types';
+	import * as RadioGroup from "#lib/components/ui/radio-group/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import type { PageData, ActionData } from "./$types";
 
 	export let form: ActionData;
-	
+
 	let waitingForResult = false;
-	let errorMails: undefined | string[]
+	let errorMails: undefined | string[];
+	let periodsNumber = "1";
 </script>
 
 <svelte:head>
@@ -20,20 +21,23 @@
 
 <main>
 	<h2>Envoyer des codes membres</h2>
-	<div class="bg-orange-100 border-l-4 border-orange-500 text-orange-700 p-4" role="alert">
+	<div class="border-l-4 border-orange-500 bg-orange-100 p-4 text-orange-700" role="alert">
 		<p class="font-bold">Attention!</p>
-		<p>Du aux modifications du système de membres (DB), ce form n'est plus garanti de fonctionner correctement.</p>
+		<p>
+			Du aux modifications du système de membres (DB), ce form n'est plus garanti de fonctionner
+			correctement.
+		</p>
 	</div>
 	<form
 		method="POST"
-		use:enhance={({}) => {
+		use:enhance={() => {
 			waitingForResult = true;
 
-			return async ({ result, update }) => {				
+			return async ({ result, update }) => {
 				waitingForResult = false;
 				if (result.type == "success") {
 					errorMails = form?.errorMails;
-										
+
 					if (errorMails == null || errorMails.length > 0) {
 						update();
 					}
@@ -43,17 +47,16 @@
 				await applyAction(result);
 			};
 		}}
-	>	
-		<RadioGroup.RadioGroup value="1">
+	>
+		<RadioGroup.RadioGroup bind:value={periodsNumber} name="periodsNumber">
 			<div class="flex items-center space-x-2">
-				<RadioGroup.Item value="1" id="option-1" name="test1"/>
+				<RadioGroup.Item value="1" id="option-1" />
 				<Label for="option-1">1 semestre</Label>
 			</div>
 			<div class="flex items-center space-x-2">
-				<RadioGroup.Item value="2" id="option-2" name="test1"/>
+				<RadioGroup.Item value="2" id="option-2" />
 				<Label for="option-2">2 semestres</Label>
 			</div>
-			<RadioGroup.Input name="periodsNumber" />
 		</RadioGroup.RadioGroup>
 		<Label>Emails</Label>
 		<Textarea placeholder="test@gmail.com,dark.vador@jdrpoly.ch, informatique@jdrpoly.ch" name="emails" />

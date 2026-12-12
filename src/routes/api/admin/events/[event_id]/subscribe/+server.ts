@@ -1,10 +1,10 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { error } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { logger } from "$lib/server/logger";
+import { logger } from "#lib/server/logger.js";
 
 //This file handle admin force put/delete of users from event
 

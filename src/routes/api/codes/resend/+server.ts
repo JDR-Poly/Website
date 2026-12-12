@@ -1,10 +1,10 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { send_membership_code } from "$lib/server/membership";
+import { send_membership_code } from "#lib/server/membership.js";
 
 /**
  * Resend a membership code email
@@ -31,11 +31,11 @@ export const POST = (async ({ request, locals }) => {
 			RETURNING validation_token, email, email_sent;`,
 			{ id },
 		)
-		.then(({validation_token, email, email_sent}) => {
-			send_membership_code(email, validation_token)
+		.then(({ validation_token, email, email_sent }) => {
+			send_membership_code(email, validation_token);
 
 			return json({
-				email_sent: email_sent
+				email_sent: email_sent,
 			});
 		})
 		.catch((err) => {

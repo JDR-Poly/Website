@@ -1,15 +1,15 @@
 <!-- @format -->
 <script lang="ts">
-	import { hasRolePermission, UserPermission } from "$lib/userPermissions";
-	import { page } from "$app/stores";
+	import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
+	import { page } from "$app/state";
 	import Add from "./Add.svelte";
 	import { writable } from "svelte/store";
-	import type { HonorMember } from "$gtypes";
-	import { error, warning } from "$lib/stores";
+	import type { HonorMember } from "#gtypes";
+	import { error, warning } from "#lib/stores.js";
 	import type { PageData } from "./$types";
 	import { __sortByItemOrder } from "./+page";
 	import Edit from "./Edit.svelte";
-	import IconButton from "$components/IconButton.svelte";
+	import IconButton from "#components/IconButton.svelte";
 
 	export let data: PageData;
 	const openAddDialog = writable(false);
@@ -75,7 +75,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content="Documents officiels | JDR-Poly" />
 	<meta property="og:description" content="Règlement JDR-Poly, liste des membres d'honneur, organigrame." />
 </svelte:head>

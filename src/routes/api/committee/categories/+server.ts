@@ -8,6 +8,6 @@ const CATEGORIES = ["2022-2023", "2023-2024", "2024-2025", "2025-2026", "2026-20
 /**
  * Get all the years of the committee
  */
-export const GET = (({}) => {
+export const GET = (() => {
 	return json({ categories: CATEGORIES });
 }) satisfies RequestHandler;

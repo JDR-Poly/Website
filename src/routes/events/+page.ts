@@ -1,6 +1,6 @@
 /** @format */
 
-import type { Event } from "$gtypes";
+import type { Event } from "#gtypes";
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ fetch }) => {

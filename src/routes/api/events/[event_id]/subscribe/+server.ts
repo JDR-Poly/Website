@@ -1,7 +1,7 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { UserPermission, hasRolePermission } from "$lib/userPermissions";
+import { db } from "#lib/server/postgresClient.js";
+import { UserPermission, hasRolePermission } from "#lib/userPermissions.js";
 import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 
@@ -62,7 +62,7 @@ export const POST = (async ({ params, locals }) => {
 				throw error(403);
 			if (event.inscription_limit && event.subscribed_size >= event.inscription_limit)
 				throw error(403, "Can not subscribe when event is full");
-			let now = Date.now();
+			const now = Date.now();
 			if (event.inscription_start && now < Date.parse(event.inscription_start))
 				throw error(403, "Inscription are not yet open");
 			if (event.inscription_stop && now >= Date.parse(event.inscription_stop))

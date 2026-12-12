@@ -2,8 +2,8 @@
 
 import type { RequestEvent, Actions } from "./$types";
 import { error, fail } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { sendMailValidationToken } from "$lib/server/mailClient";
+import { db } from "#lib/server/postgresClient.js";
+import { sendMailValidationToken } from "#lib/server/mailClient.js";
 
 export const actions = {
 	/**
@@ -22,7 +22,7 @@ export const actions = {
 				(a) => a.email,
 			)
 			.then((email) => {
-				sendMailValidationToken(locals.user?.id!, email, url.origin);
+				sendMailValidationToken(locals.user!.id, email, url.origin);
 				return { success: true };
 			})
 			.catch((err) => {

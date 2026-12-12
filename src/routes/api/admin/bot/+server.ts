@@ -1,10 +1,10 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import type { RequestHandler } from "./$types";
 import { error, json } from "@sveltejs/kit";
-import { hasRolePermission, isRoleMember, Roles, UserPermission } from "$lib/userPermissions";
-import type { Id } from "$gtypes";
+import { hasRolePermission, isRoleMember, Roles, UserPermission } from "#lib/userPermissions.js";
+import type { Id } from "#gtypes";
 
 interface UserInformationForBot {
 	userId: Id;
@@ -37,10 +37,13 @@ export const GET = (async ({ locals, url }) => {
 	const sqlMatcher = discordId ? ["discord_id", discordId] : email ? ["email", email] : ["id", id];
 
 	return db
-		.one(`SELECT id, email, role, member_stop, discord_id FROM users_memberships_view WHERE $1~ = $2`, sqlMatcher)
+		.one(
+			`SELECT id, email, role, member_stop, discord_id FROM users_memberships_view WHERE $1~ = $2`,
+			sqlMatcher,
+		)
 		.then((res) => {
-			let isMember = isRoleMember(Roles[res.role]);
-			let data: UserInformationForBot = {
+			const isMember = isRoleMember(Roles[res.role]);
+			const data: UserInformationForBot = {
 				userId: res.id,
 				member: isMember,
 				email: res.email,

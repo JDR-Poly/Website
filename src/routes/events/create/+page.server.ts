@@ -1,6 +1,6 @@
 /** @format */
 
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { redirect } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 

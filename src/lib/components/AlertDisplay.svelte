@@ -1,7 +1,7 @@
 <!-- @format -->
 <script lang="ts">
 	import { fly } from "svelte/transition";
-	import { error, warning, info } from "$lib/stores";
+	import { error, warning, info } from "#lib/stores.js";
 	import IconButton from "./IconButton.svelte";
 
 	let idCounter = 0;

@@ -4,12 +4,19 @@ import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { cubicOut } from "svelte/easing";
 import type { TransitionConfig } from "svelte/transition";
-import type { DateString } from "$gtypes";
-import { Roles } from "./userPermissions";
+import type { DateString } from "#gtypes";
+import { Roles, type Role } from "./userPermissions";
 
 export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type WithoutChild<T> = T extends { child?: any } ? Omit<T, "child"> : T;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type WithoutChildren<T> = T extends { children?: any } ? Omit<T, "children"> : T;
+export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>;
+export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
 
 type FlyAndScaleParams = {
 	y?: number;
@@ -91,7 +98,11 @@ function parseToLocalDateStringWithoutMilis(date: DateString): string {
 	return newDate.toISOString().slice(0, -8);
 }
 
-function getTranslatedRoleName(name: string): string {
+function getTranslatedRoleName(role: Role | string): string {
+	// API payloads disagree on this: /api/users/search returns the stored role
+	// name, while /api/users/[id] maps it through Roles and sends the object.
+	const name = typeof role === "string" ? role : role?.name;
+
 	switch (name) {
 		case Roles.ADMIN.name:
 			return "Administrateur";

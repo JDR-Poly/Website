@@ -1,7 +1,7 @@
 /** @format */
 
-import { load_settings, update_settings, global_settings } from "$lib/server/settings";
-import { hasRolePermission, UserPermission } from "$lib/userPermissions";
+import { load_settings, update_settings, global_settings } from "#lib/server/settings.js";
+import { hasRolePermission, UserPermission } from "#lib/userPermissions.js";
 import { error, fail, redirect } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from "./$types";
 
@@ -29,10 +29,14 @@ export const actions = {
 		const gsheet_id = form.get("gsheet_id")?.toString() || global_settings.gsheet_id;
 
 		const _gsheet_sync_enabled = form.get("gsheet_sync_enabled")?.toString();
-		const gsheet_sync_enabled = _gsheet_sync_enabled ? _gsheet_sync_enabled === "true" : global_settings.gsheet_sync_enabled
+		const gsheet_sync_enabled = _gsheet_sync_enabled
+			? _gsheet_sync_enabled === "true"
+			: global_settings.gsheet_sync_enabled;
 
 		const _code_validity_days = form.get("code_validity_days")?.toString();
-		const code_validity_days = _code_validity_days ? parseInt(_code_validity_days) : global_settings.code_validity_days
+		const code_validity_days = _code_validity_days
+			? parseInt(_code_validity_days)
+			: global_settings.code_validity_days;
 
 		const discord_link = form.get("discord_link")?.toString();
 		const telegram_link = form.get("telegram_link")?.toString();
@@ -49,13 +53,14 @@ export const actions = {
 				gsheet_id,
 				gsheet_sync_enabled,
 				code_validity_days,
-				discord_link: ((discord_link === undefined) ? global_settings.discord_link : discord_link),
-				telegram_link: ((telegram_link === undefined) ? global_settings.telegram_link : telegram_link),
-				instagram_link: ((instagram_link === undefined) ? global_settings.instagram_link : instagram_link),
+				discord_link: discord_link === undefined ? global_settings.discord_link : discord_link,
+				telegram_link: telegram_link === undefined ? global_settings.telegram_link : telegram_link,
+				instagram_link:
+					instagram_link === undefined ? global_settings.instagram_link : instagram_link,
 			});
 			return { success: true };
 		} catch (err: any) {
 			return fail(500, { message: err.message });
 		}
-	}
+	},
 } satisfies Actions;

@@ -1,12 +1,12 @@
 <!-- @format -->
 <script lang="ts">
 	import type { Writable } from "svelte/store";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import { error } from "$lib/stores";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import { Input } from "$lib/components/ui/input/index.js";
-	import { Button } from "$lib/components/ui/button";
-	import * as Select from "$lib/components/ui/select";
+	import * as Dialog from "#lib/components/ui/dialog/index.js";
+	import { error } from "#lib/stores.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
 	import Icon from "@iconify/svelte";
 
 	export let open: Writable<boolean>;
@@ -37,7 +37,12 @@
 	let status = "Disponible";
 </script>
 
-<Dialog.Root open={$open} onOutsideClick={() => ($open = false)}>
+<Dialog.Root
+	open={$open}
+	onOpenChange={(value) => {
+		if (!value) $open = false;
+	}}
+>
 	<Dialog.Content>
 		<Dialog.Header>
 			<Dialog.Title>Ajouter un livre</Dialog.Title>
@@ -46,9 +51,9 @@
 		<div class="grid gap-4 py-4">
 			<div class="grid grid-cols-4 items-center gap-4">
 				<Label for="status" class="text-right">Disponible</Label>
-				<Select.Root>
+				<Select.Root type="single" bind:value={status}>
 					<Select.Trigger class="col-span-3" id="status">
-						<Select.Value placeholder="Disponibilité" />
+						{status || "Disponibilité"}
 					</Select.Trigger>
 					<Select.Content>
 						{#each statusList as statusOption}
@@ -71,11 +76,13 @@
 		</div>
 		<Dialog.Footer>
 			<Button
-				on:click={() => {
+				onclick={() => {
 					$open = false;
-				}}>Annuler</Button
+				}}
 			>
-			<Button on:click={uploadNewBook}>Ajouter</Button>
+				Annuler
+			</Button>
+			<Button onclick={uploadNewBook}>Ajouter</Button>
 		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>

@@ -1,9 +1,9 @@
 /** @format */
 
 import { error, redirect } from "@sveltejs/kit";
-import { db } from "$lib/server/postgresClient";
-import { env } from "$env/dynamic/private";
-import { env as envpub } from "$env/dynamic/public";
+import { db } from "#lib/server/postgresClient.js";
+import { DISCORD_CLIENT_SECRET } from "$app/env/private";
+import { PUBLIC_DISCORD_CLIENT_ID, PUBLIC_DISCORD_REDIRECT_URI } from "$app/env/public";
 import type { RequestHandler } from "./$types";
 import axios from "axios";
 
@@ -17,8 +17,8 @@ export const GET = (async ({ url, cookies, locals }) => {
 	if (state == null || state != validate_state) throw error(403, "invalid state");
 
 	const auth = {
-		client_id: envpub.PUBLIC_DISCORD_CLIENT_ID,
-		client_secret: env.DISCORD_CLIENT_SECRET,
+		client_id: PUBLIC_DISCORD_CLIENT_ID,
+		client_secret: DISCORD_CLIENT_SECRET,
 	};
 	const form_header = {
 		"Content-Type": "application/x-www-form-urlencoded",
@@ -30,7 +30,7 @@ export const GET = (async ({ url, cookies, locals }) => {
 			new URLSearchParams({
 				...auth,
 				grant_type: "authorization_code",
-				redirect_uri: envpub.PUBLIC_DISCORD_REDIRECT_URI,
+				redirect_uri: PUBLIC_DISCORD_REDIRECT_URI,
 				code: code!,
 			}),
 			{ headers: form_header },

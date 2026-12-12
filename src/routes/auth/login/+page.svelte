@@ -1,29 +1,32 @@
 <!-- @format -->
 <script lang="ts">
 	import { applyAction, enhance } from "$app/forms";
-	import { warning, info, error } from "$lib/stores";
-	import { goto, invalidateAll } from "$app/navigation";
-	import { Input } from "$lib/components/ui/input";
+	import { warning, info, error } from "#lib/stores.js";
+	import { goto, refreshAll } from "$app/navigation";
+	import { Input } from "#lib/components/ui/input/index.js";
 	import { Turnstile } from "svelte-turnstile";
-	import { page } from "$app/stores";
-	import { Button } from "$lib/components/ui/button";
-	import InfiniteProgress from "$components/InfiniteProgress.svelte";
-	import {
-		PUBLIC_TURNSTILE_KEY,
-	} from '$env/static/public';
+	import { page } from "$app/state";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import InfiniteProgress from "#components/InfiniteProgress.svelte";
+	import { PUBLIC_TURNSTILE_KEY } from "$app/env/public";
 
 	let lastName = "";
 	let firstName = "";
 	let email = "";
 	let password = "";
 
-	enum form {
-		LOGIN = "Connexion",
-		REGISTER = "Inscription",
-		PASSWORD_LOST = "Récupération",
-	}
+	// A TS enum here is invisible to the Svelte 5 template analysis, which
+	// resolves `form` in the markup as a global and crashes at runtime with
+	// "form is not defined". A plain const object is tracked normally.
+	const form = {
+		LOGIN: "Connexion",
+		REGISTER: "Inscription",
+		PASSWORD_LOST: "Récupération",
+	} as const;
 
-	let formType = form.LOGIN;
+	type FormType = (typeof form)[keyof typeof form];
+
+	let formType: FormType = form.LOGIN;
 
 	const EMAIL_REGEX = new RegExp("^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:.[a-zA-Z0-9-]+)*$");
 
@@ -38,7 +41,7 @@
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={$page.url.href} />
+	<meta property="og:url" content={page.url.href} />
 	<meta property="og:title" content={`${formType} | JDR-Poly`} />
 	<meta property="og:description" content={formType} />
 </svelte:head>
@@ -58,7 +61,7 @@
 					<form
 						method="POST"
 						action="?/login"
-						use:enhance={({}) => {
+						use:enhance={() => {
 							loading = true;
 							const timeoutId = setTimeout(() => {
 								loading = false;
@@ -70,11 +73,9 @@
 									$warning = `${result.data?.message}`;
 									applyAction(result);
 								} else if (result.type == "success") {
-									const code = $page.url.searchParams.get("code");
-									if (code)
-										goto(`/?code=${code}`, { invalidateAll: true });
-									else
-										goto("/", { invalidateAll: true });
+									const code = page.url.searchParams.get("code");
+									if (code) goto(`/?code=${code}`, { refreshAll: true });
+									else goto("/", { refreshAll: true });
 								}
 							};
 						}}
@@ -85,7 +86,7 @@
 							type="email"
 							bind:value={email}
 							placeholder="Mail"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 						<Input
 							id="password"
@@ -93,7 +94,7 @@
 							type="password"
 							bind:value={password}
 							placeholder="Mot de Passe"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						{#if loading}
@@ -104,8 +105,10 @@
 							<Button
 								type="submit"
 								disabled={!email || !password || email.match(EMAIL_REGEX) == null}
-								class="w-full">Se connecter</Button
+								class="w-full"
 							>
+								Se connecter
+							</Button>
 						</div>
 					</form>
 				{:else if formType == form.REGISTER}
@@ -113,7 +116,7 @@
 						class="register-input"
 						method="POST"
 						action="?/register"
-						use:enhance={({}) => {
+						use:enhance={() => {
 							loading = true;
 							const timeoutId = setTimeout(() => {
 								loading = false;
@@ -125,11 +128,9 @@
 									$warning = `${result.data?.message}`;
 									applyAction(result);
 								} else if (result.type == "success") {
-									const code = $page.url.searchParams.get("code");
-									if (code)
-										goto(`/?code=${code}`, { invalidateAll: true });
-									else
-										goto("/", { invalidateAll: true });
+									const code = page.url.searchParams.get("code");
+									if (code) goto(`/?code=${code}`, { refreshAll: true });
+									else goto("/", { refreshAll: true });
 								}
 							};
 						}}
@@ -141,7 +142,7 @@
 							bind:value={email}
 							placeholder="Mail"
 							required
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						<Input
@@ -150,7 +151,7 @@
 							type="text"
 							bind:value={lastName}
 							placeholder="Nom"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 						<Input
 							id="firstname"
@@ -159,7 +160,7 @@
 							bind:value={firstName}
 							placeholder="Prénom"
 							required
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						<Input
@@ -169,11 +170,11 @@
 							bind:value={password}
 							placeholder="Mot de Passe"
 							required
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 						/>
 
 						<Turnstile siteKey={PUBLIC_TURNSTILE_KEY} theme="light" />
-						
+
 						{#if loading}
 							<InfiniteProgress />
 						{/if}
@@ -186,7 +187,8 @@
 									!firstName ||
 									email.match(EMAIL_REGEX) == null}
 								class="w-full"
-								>S'inscrire
+							>
+								S'inscrire
 							</Button>
 						</div>
 					</form>
@@ -194,7 +196,7 @@
 					<form
 						method="POST"
 						action="?/resetPassword"
-						use:enhance={({}) => {
+						use:enhance={() => {
 							loading = true;
 							const timeoutId = setTimeout(() => {
 								loading = false;
@@ -219,7 +221,7 @@
 							type="email"
 							bind:value={email}
 							placeholder="Mail"
-							class="my-4 py-6 bg-inherit border-slate-400 focus:border-transparent focus-visible:ring-1"
+							class="my-4 border-slate-400 bg-inherit py-6 focus:border-transparent focus-visible:ring-1"
 							required
 						/>
 
@@ -232,7 +234,8 @@
 								type="submit"
 								class="w-full"
 								disabled={!email || email.match(EMAIL_REGEX) == null}
-								>Demander un nouveau mot de passe
+							>
+								Demander un nouveau mot de passe
 							</Button>
 						</div>
 					</form>
@@ -241,19 +244,19 @@
 			<div id="login-divider"><span><p>ou</p></span></div>
 			<div id="other-form">
 				{#if formType != form.REGISTER}
-					<Button on:click={() => (formType = form.REGISTER)} class="w-full bg-[#031c57] my-1"
-						>S'inscrire</Button
-					>
+					<Button onclick={() => (formType = form.REGISTER)} class="my-1 w-full bg-[#031c57]">
+						S'inscrire
+					</Button>
 				{/if}
 				{#if formType != form.LOGIN}
-					<Button on:click={() => (formType = form.LOGIN)} class="w-full bg-[#031c57] my-1"
-						>Se connecter</Button
-					>
+					<Button onclick={() => (formType = form.LOGIN)} class="my-1 w-full bg-[#031c57]">
+						Se connecter
+					</Button>
 				{/if}
 				{#if formType != form.PASSWORD_LOST}
-					<a on:click={() => (formType = form.PASSWORD_LOST)} href="/auth/login"
-						>Mot de passe perdu ?</a
-					>
+					<a onclick={() => (formType = form.PASSWORD_LOST)} href="/auth/login">
+						Mot de passe perdu ?
+					</a>
 				{/if}
 			</div>
 		</div>

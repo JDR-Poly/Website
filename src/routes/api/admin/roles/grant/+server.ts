@@ -1,13 +1,13 @@
 /** @format */
 
 import { error, json } from "@sveltejs/kit";
-import { hasRolePermission, Role, Roles, UserPermission } from "$lib/userPermissions";
-import { getUserRole } from "$lib/server/backendPermissions";
+import { hasRolePermission, Role, Roles, UserPermission } from "#lib/userPermissions.js";
+import { getUserRole } from "#lib/server/backendPermissions.js";
 import type { RequestHandler } from "./$types";
-import { db } from "$lib/server/postgresClient";
-import { Period } from "$lib/publicMemberPeriod";
-import { updateMemberPeriod } from "$lib/server/memberPeriod";
-import { extend_membership } from "$lib/server/membership";
+import { db } from "#lib/server/postgresClient.js";
+import { Period } from "#lib/publicMemberPeriod.js";
+import { updateMemberPeriod } from "#lib/server/memberPeriod.js";
+import { extend_membership } from "#lib/server/membership.js";
 
 /**
  * See all the roles that the user can grant
@@ -68,11 +68,7 @@ export const PATCH = (async ({ request, locals, url }) => {
 			// Update period of user
 			let member_start, member_stop;
 			if (body.semesters) {
-				const res = await extend_membership(
-					user.id, user.email,
-					body.semesters,
-					body.year
-				);
+				const res = await extend_membership(user.id, user.email, body.semesters, body.year);
 				member_start = res.member_start;
 				member_stop = res.member_stop;
 			}
@@ -97,7 +93,7 @@ export const PATCH = (async ({ request, locals, url }) => {
 			});
 		})
 		.catch((err) => {
-			if (err.constraint && err.constraint === 'membership_pkey')
+			if (err.constraint && err.constraint === "membership_pkey")
 				throw error(400, "invalid overlapping member period");
 			throw error(500, err.message);
 		});

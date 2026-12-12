@@ -1,13 +1,13 @@
 <!-- @format -->
 <script lang="ts">
-	import { info, error } from "$lib/stores";
+	import { info, error } from "#lib/stores.js";
 	import { enhance, applyAction } from "$app/forms";
-	import { Input } from "$lib/components/ui/input";
-	import { Label } from "$lib/components/ui/label";
-	import { Button } from "$lib/components/ui/button";
-	import { Switch } from "$lib/components/ui/switch";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Switch } from "#lib/components/ui/switch/index.js";
 	import type { PageData } from "./$types";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 
 	export let data: PageData;
 
@@ -45,7 +45,7 @@
 					$error = "Failed to update settings.";
 				}
 				await applyAction(result);
-				invalidateAll();
+				refreshAll();
 			};
 		}}
 	>
@@ -53,12 +53,7 @@
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="gsheet_id" class="text-right">Google Sheet ID</Label>
 			<div class="col-span-3 max-w-md">
-				<Input
-					type="text"
-					id="gsheet_id"
-					name="gsheet_id"
-					bind:value={gsheet_id}
-				/>
+				<Input type="text" id="gsheet_id" name="gsheet_id" bind:value={gsheet_id} />
 			</div>
 		</div>
 
@@ -73,7 +68,7 @@
 
 		<!-- Code validity days input -->
 		<div class="grid grid-cols-4 items-center gap-4">
-			<Label for="code_validity_days" class="text-right"> Code Validity (days) </Label>
+			<Label for="code_validity_days" class="text-right">Code Validity (days)</Label>
 			<div class="col-span-3" style="max-width: 150px;">
 				<Input
 					type="number"
@@ -89,12 +84,7 @@
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="discord_link" class="text-right">Discord Link</Label>
 			<div class="col-span-3 max-w-md">
-				<Input
-					type="text"
-					id="discord_link"
-					name="discord_link"
-					bind:value={discord_link}
-				/>
+				<Input type="text" id="discord_link" name="discord_link" bind:value={discord_link} />
 			</div>
 		</div>
 
@@ -102,24 +92,14 @@
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="telegram_link" class="text-right">Telegram Link</Label>
 			<div class="col-span-3 max-w-md">
-				<Input
-					type="text"
-					id="telegram_link"
-					name="telegram_link"
-					bind:value={telegram_link}
-				/>
+				<Input type="text" id="telegram_link" name="telegram_link" bind:value={telegram_link} />
 			</div>
 		</div>
 		<!-- Instagram link input -->
 		<div class="grid grid-cols-4 items-center gap-4">
 			<Label for="instagram_link" class="text-right">Instagram Link</Label>
 			<div class="col-span-3 max-w-md">
-				<Input
-					type="text"
-					id="instagram_link"
-					name="instagram_link"
-					bind:value={instagram_link}
-				/>
+				<Input type="text" id="instagram_link" name="instagram_link" bind:value={instagram_link} />
 			</div>
 		</div>
 

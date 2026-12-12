@@ -1,17 +1,22 @@
 /** @format */
 
-import { createTestAccount, createTransport, type Transporter, getTestMessageUrl } from "nodemailer";
-import type { Id } from "$gtypes";
+import {
+	createTestAccount,
+	createTransport,
+	type SMTPSentMessageInfo,
+	type Transporter,
+	getTestMessageUrl,
+} from "nodemailer";
+import type { Id } from "#gtypes";
 import { v4 as uuid } from "uuid";
 import { db } from "./postgresClient";
 import { readFile } from "fs";
-import { env } from "$env/dynamic/private";
-import { __envDir } from "$lib/utils";
+import { MAIL_HOST, MAIL_PASSWORD, MAIL_PORT, MAIL_USER } from "$app/env/private";
+import { __envDir } from "#lib/utils.js";
 import { logger } from "./logger";
-import { building } from "$app/environment";
-import type SMTPTransport from "nodemailer/lib/smtp-transport";
+import { building } from "$app/env";
 
-let transporter: Transporter<SMTPTransport.SentMessageInfo>;
+let transporter: Transporter<SMTPSentMessageInfo>;
 let ethereal = false;
 
 async function preloadTransporter() {
@@ -20,12 +25,12 @@ async function preloadTransporter() {
 
 	if (import.meta.env.PROD) {
 		const testTransporter = createTransport({
-			host: env.MAIL_HOST,
-			port: parseInt(env.MAIL_PORT || "465"),
-			secure: env.MAIL_PORT === "465" || env.MAIL_PORT === undefined,
+			host: MAIL_HOST,
+			port: parseInt(MAIL_PORT || "465"),
+			secure: MAIL_PORT === "465" || MAIL_PORT === undefined,
 			auth: {
-				user: env.MAIL_USER,
-				pass: env.MAIL_PASSWORD,
+				user: MAIL_USER,
+				pass: MAIL_PASSWORD,
 			},
 		});
 		testTransporter.verify(async (error) => {
@@ -48,11 +53,7 @@ async function preloadTransporter() {
 	}
 }
 
-async function sendMail(
-	to: string,
-	subject: string,
-	html: string,
-): Promise<SMTPTransport.SentMessageInfo | Error> {
+async function sendMail(to: string, subject: string, html: string): Promise<SMTPSentMessageInfo | Error> {
 	try {
 		const result = await transporter.sendMail({
 			from: '"JDR-Poly Info" <no-reply@jdrpoly.ch>',
@@ -87,7 +88,7 @@ async function sendMailValidationToken(userId: Id, mail: string, origin: string)
 	});
 }
 
-async function generateEtheralTransporter(): Promise<Transporter> {
+async function generateEtheralTransporter(): Promise<Transporter<SMTPSentMessageInfo>> {
 	const testAccount = await createTestAccount(); //Generate email using ethereal
 	transporter = createTransport({
 		host: "smtp.ethereal.email",

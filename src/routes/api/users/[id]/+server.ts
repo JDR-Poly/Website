@@ -1,9 +1,9 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import type { RequestHandler } from "./$types";
 import { error, json } from "@sveltejs/kit";
-import { hasRolePermission, Roles, UserPermission } from "$lib/userPermissions";
+import { hasRolePermission, Roles, UserPermission } from "#lib/userPermissions.js";
 
 export const GET = (async ({ params, locals }) => {
 	if (!locals.authenticated) throw error(401);
@@ -19,10 +19,9 @@ export const GET = (async ({ params, locals }) => {
 			? "email, "
 			: "";
 	const discordSQLText =
-		locals.authenticated && (
-			hasRolePermission(UserPermission.SEE_USER_DISCORD, locals.user?.role)
-			|| locals.user?.id === Number(id)
-		)
+		locals.authenticated &&
+		(hasRolePermission(UserPermission.SEE_USER_DISCORD, locals.user?.role) ||
+			locals.user?.id === Number(id))
 			? "discord_id, discord_username, "
 			: "";
 

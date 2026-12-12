@@ -1,16 +1,16 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
+import { db } from "#lib/server/postgresClient.js";
 import { fail, redirect } from "@sveltejs/kit";
 import { compare } from "bcrypt";
 import { v4 as uuid } from "uuid";
 import type { RequestEvent } from "./$types";
 import { hash } from "bcrypt";
-import { sendMail, sendMailValidationToken } from "$lib/server/mailClient";
+import { sendMail, sendMailValidationToken } from "#lib/server/mailClient.js";
 import { readFile } from "fs/promises";
-import { __envDir } from "$lib/utils";
+import { __envDir } from "#lib/utils.js";
 import type { PageServerLoad } from "./$types";
-import { validateToken } from "$lib/server/utilsServer";
+import { validateToken } from "#lib/server/utilsServer.js";
 
 export const load = (({ locals, url }) => {
 	if (locals.authenticated && locals.user?.is_email_validated) {
@@ -91,7 +91,7 @@ export const actions = {
 		]);
 		if (conflictUser.length > 0) return fail(409, { message: "Cet utilisateur existe déjà." });
 
-		let id = await db.one(
+		const id = await db.one(
 			`INSERT INTO users(email, name, password, role, is_email_validated) 
 			VALUES ($1, $2, $3, 'USER', FALSE) RETURNING id`,
 			[email, username, await hash(password!, 15)],
@@ -158,23 +158,23 @@ export const actions = {
 	},
 };
 
-function validateEmail(email?: string): Boolean {
+function validateEmail(email?: string): boolean {
 	if (!email) return false;
 	return new RegExp("^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:.[a-zA-Z0-9-]+)*$").test(email);
 }
 
-function validateUsername(username?: string): Boolean {
+function validateUsername(username?: string): boolean {
 	return username != null && username.length > 2;
 }
 
-function validatePassword(password?: string): Boolean {
+function validatePassword(password?: string): boolean {
 	return password != null && password.length > 6;
 }
 
 const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNPQRSTUVWXYZ123456789%!$*#@?a";
 function generatePassword(length: number) {
 	let password = "";
-	for (var i = 0, n = charset.length; i < length; ++i) {
+	for (let i = 0, n = charset.length; i < length; ++i) {
 		password += charset.charAt(Math.floor(Math.random() * n));
 	}
 	return password;

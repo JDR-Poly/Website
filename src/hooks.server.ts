@@ -1,12 +1,13 @@
 /** @format */
 
-import { db } from "$lib/server/postgresClient";
-import { error as throwError, type Handle, type HandleServerError } from "@sveltejs/kit";
-import { Roles } from "$lib/userPermissions";
-import type { User } from "$gtypes";
-import { logger } from "$lib/server/logger";
-import { preload_settings } from "$lib/server/settings";
-import { preloadGSheet } from "$lib/server/gsheetClient";
+import { db } from "#lib/server/postgresClient.js";
+import { error as throwError } from "@sveltejs/kit";
+import type { Handle, HandleServerError } from "@sveltejs/kit/hooks";
+import { Roles } from "#lib/userPermissions.js";
+import type { User } from "#gtypes";
+import { logger } from "#lib/server/logger.js";
+import { preload_settings } from "#lib/server/settings.js";
+import { preloadGSheet } from "#lib/server/gsheetClient.js";
 
 //Handle is fired before each request, it handles authentification already connected clients.
 export const handle: Handle = async function ({ event, resolve }) {
@@ -47,29 +48,36 @@ export const handle: Handle = async function ({ event, resolve }) {
 			throw throwError(500, err.message);
 		});
 
-	//Transfer data to sveltekit
-	event.locals = {
-		authenticated: true,
-		user: user,
-	};
+	//Transfer data to sveltekit (locals itself is readonly in SvelteKit 3)
+	event.locals.authenticated = true;
+	event.locals.user = user;
 	return resolve(event);
 };
 
-export const handleError: HandleServerError = ({ error, event }) => {
-	const newError = error as App.Error;
+export const handleError: HandleServerError = ({ error, event, kind }) => {
+	// Errors created with error(...) already match App.Error.
+	if (kind === "app") {
+		return error;
+	}
+
 	if (event.route.id === null) {
-		//On route not found, redirect to page 404
+		// On route not found, keep the URL so the page can show it.
 		return {
 			status: 404,
 			message: event.url.href,
 		};
-	} else {
-		logger.error(newError);
-		return {
-			status: newError.status,
-			message: "Internal error",
-		};
 	}
+
+	// Framework errors (404, 405, ...) are safe to show as-is.
+	if (kind === "framework") {
+		return error;
+	}
+
+	logger.error(error);
+	return {
+		status: 500,
+		message: "Internal error",
+	};
 };
 
 // Preload some data
