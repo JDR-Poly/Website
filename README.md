@@ -35,9 +35,16 @@ PUBLIC_DISCORD_REDIRECT_URI=
 `In a DEV environment, MAIL_HOST, MAIL_PORT, MAIL_USER and MAIL_PASSWORD are optional`
 `TURNSTILE_SECRET is the secret for cloudflare turnstile`
 
-3. Create a postgresql database (can be done with though docker with `make db` and stopped with `make db_down`)
+3. Create a postgresql database named `jdrpoly_dev` (can be done with though docker with `make db` and stopped with `make db_down`)
 4. Manually run the migration using `npm run migrator up`
-5. Run using `npm run dev`
+5. Populate it with the development fixtures using `npm run db:seed`
+6. Run using `npm run dev`
+
+The seed is idempotent and only touches the rows it owns. It refuses to run
+when `NODE_ENV=production`, and when the database name does not end in `_dev`
+or `_test` — pass `--force` to override that check. It prints the seeded admin
+credentials at the end; the defaults are stored in `scripts/seed/fixtures.mjs`
+and can be overridden with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`.
 
 ## How to build and run
 

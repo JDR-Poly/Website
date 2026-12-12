@@ -8,6 +8,7 @@
 		"package": "vite package",
 		"preview": "env-cmd vite preview",
 		"migrator": "node -r dotenv/config migrator.js",
+		"db:seed": "node -r dotenv/config scripts/seed.mjs",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
